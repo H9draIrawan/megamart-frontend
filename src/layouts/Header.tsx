@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import Logo from "@/assets/images/logo.png";
 
 function Header() {
 	const navigate = useNavigate();
@@ -7,7 +8,7 @@ function Header() {
 		<header className="border-b border-gray-200 bg-white">
 			<div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-4 sm:gap-4">
 				<img
-					src="src/assets/images/logo.png"
+					src={Logo}
 					alt="MegaMart logo"
 					className="h-10 w-10 shrink-0 object-contain"
 				/>
