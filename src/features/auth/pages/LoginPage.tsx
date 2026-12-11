@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Footer from "@/layouts/Footer";
 import Header from "@/layouts/Header";
+import { Link } from "react-router-dom";
 
 function LoginPage() {
 	return (
@@ -64,13 +65,13 @@ function LoginPage() {
 
 								<Button
 									type="submit"
-									className="h-11 w-full rounded-lg text-sm font-semibold text-[#353535] bg-white border-gray-300"
+									className="h-11 w-full rounded-lg text-sm font-semibold text-[#353535] bg-white border-gray-300 hover:border-0 hover:bg-gray-100"
 								>
 									Sign in
 								</Button>
 							</form>
 
-							<div className="my-5 flex items-center gap-3 text-xs text-[#9aa1ab]">
+							<div className="my-5 flex items-center gap-3 text-lg text-[#9aa1ab]">
 								<span className="h-px flex-1 bg-[#eceef1]" />
 								or
 								<span className="h-px flex-1 bg-[#eceef1]" />
@@ -78,9 +79,12 @@ function LoginPage() {
 
 							<p className="mt-7 text-center text-sm text-[#7d8289]">
 								Need an account?{" "}
-								<a href="#" className="font-medium text-[#4a67c7]">
+								<Link
+									to={"/auth/register"}
+									className="font-medium text-[#4a67c7]"
+								>
 									Create one
-								</a>
+								</Link>
 							</p>
 						</div>
 					</div>

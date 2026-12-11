@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Logo from "@/assets/images/logo.png";
 
 function Header() {
@@ -12,12 +12,12 @@ function Header() {
 					alt="MegaMart logo"
 					className="h-10 w-10 shrink-0 object-contain"
 				/>
-				<a
-					href="#"
+				<Link
+					to={"/home"}
 					className="shrink-0 text-xl font-bold tracking-tight sm:text-2xl"
 				>
 					MegaMart
-				</a>
+				</Link>
 
 				<button
 					className="ml-auto flex shrink-0 items-center gap-2 rounded-full px-2 py-2 text-xs font-medium text-gray-600 transition-colors hover:bg-slate-50 sm:px-3"
