@@ -5,6 +5,7 @@ import { authRoutes } from "../features/auth/routes/authRoutes";
 import { homeRoutes } from "../features/home/routes/homeRoutes";
 import { productRoutes } from "../features/product/routes/productRoutes";
 import { cartRoutes } from "@/features/cart/routes/cartRoutes";
+import { dashboardRoutes } from "@/features/dashboard/routes/dashboardRoutes";
 
 export const AppRoutes = createBrowserRouter([
 	{
@@ -29,6 +30,10 @@ export const AppRoutes = createBrowserRouter([
 			{
 				path: "carts",
 				children: [...cartRoutes],
+			},
+			{
+				path: "dashboard",
+				children: [...dashboardRoutes],
 			},
 		],
 	},
