@@ -4,6 +4,7 @@ import NotFound from "../pages/NotFound";
 import { authRoutes } from "../features/auth/routes/authRoutes";
 import { homeRoutes } from "../features/home/routes/homeRoutes";
 import { productRoutes } from "../features/product/routes/productRoutes";
+import { cartRoutes } from "@/features/cart/routes/cartRoutes";
 
 export const AppRoutes = createBrowserRouter([
 	{
@@ -27,9 +28,7 @@ export const AppRoutes = createBrowserRouter([
 			},
 			{
 				path: "carts",
-			},
-			{
-				path: "checkout",
+				children: [...cartRoutes],
 			},
 		],
 	},
