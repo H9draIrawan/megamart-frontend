@@ -3,6 +3,7 @@ import { ProtectedRoutes } from "./ProtectedRoutes";
 import NotFound from "../pages/NotFound";
 import { authRoutes } from "../features/auth/routes/authRoutes";
 import { homeRoutes } from "../features/home/routes/homeRoutes";
+import { productRoutes } from "../features/product/routes/productRoutes";
 
 export const AppRoutes = createBrowserRouter([
 	{
@@ -22,6 +23,7 @@ export const AppRoutes = createBrowserRouter([
 		children: [
 			{
 				path: "products",
+				children: [...productRoutes],
 			},
 			{
 				path: "carts",
