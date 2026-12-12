@@ -1,7 +1,7 @@
 import OverviewPage from "../pages/OverviewPage";
-import UserPage from "../pages/UserPage";
-import OrderPage from "../pages/OrderPage";
-import ProductPage from "../pages/ProductPage";
+import ReadUserPage from "../pages/ReadUserPage";
+import ReadOrderPage from "../pages/ReadOrderPage";
+import ReadProductPage from "../pages/ReadProductPage";
 import { Navigate } from "react-router-dom";
 
 export const dashboardRoutes = [
@@ -15,14 +15,59 @@ export const dashboardRoutes = [
 	},
 	{
 		path: "users",
-		element: <UserPage />,
+		children: [
+			{
+				index: true,
+				element: <Navigate to={"read"} />,
+			},
+			{
+				path: "read",
+				element: <ReadUserPage />,
+			},
+			{
+				path: "create",
+			},
+			{
+				path: "update",
+			},
+		],
 	},
 	{
 		path: "products",
-		element: <ProductPage />,
+		children: [
+			{
+				index: true,
+				element: <Navigate to={"read"} />,
+			},
+			{
+				path: "read",
+				element: <ReadProductPage />,
+			},
+			{
+				path: "create",
+			},
+			{
+				path: "update",
+			},
+		],
 	},
 	{
 		path: "orders",
-		element: <OrderPage />,
+		children: [
+			{
+				index: true,
+				element: <Navigate to={"read"} />,
+			},
+			{
+				path: "read",
+				element: <ReadOrderPage />,
+			},
+			{
+				path: "create",
+			},
+			{
+				path: "update",
+			},
+		],
 	},
 ];

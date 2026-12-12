@@ -31,14 +31,86 @@ interface User {
 }
 
 const users: User[] = [
-	{ id: "USR-2001", name: "Natali Craig", email: "natali.craig@example.com", role: "Admin", joined: "Jan 12, 2025", status: "Active", avatar: "NC", color: "bg-slate-700" },
-	{ id: "USR-2002", name: "Kate Morrison", email: "kate.morrison@example.com", role: "Editor", joined: "Feb 03, 2025", status: "Active", avatar: "KM", color: "bg-sky-700" },
-	{ id: "USR-2003", name: "Drew Cano", email: "drew.cano@example.com", role: "Viewer", joined: "Feb 18, 2025", status: "Invited", avatar: "DC", color: "bg-red-700" },
-	{ id: "USR-2004", name: "Orlando Diggs", email: "orlando.diggs@example.com", role: "Editor", joined: "Mar 01, 2025", status: "Active", avatar: "OD", color: "bg-amber-700" },
-	{ id: "USR-2005", name: "Andi Lane", email: "andi.lane@example.com", role: "Viewer", joined: "Mar 14, 2025", status: "Suspended", avatar: "AL", color: "bg-rose-700" },
-	{ id: "USR-2006", name: "Mina Patel", email: "mina.patel@example.com", role: "Editor", joined: "Apr 02, 2025", status: "Active", avatar: "MP", color: "bg-violet-700" },
-	{ id: "USR-2007", name: "Rafael Costa", email: "rafael.costa@example.com", role: "Viewer", joined: "Apr 19, 2025", status: "Invited", avatar: "RC", color: "bg-teal-700" },
-	{ id: "USR-2008", name: "Jules Turner", email: "jules.turner@example.com", role: "Admin", joined: "May 08, 2025", status: "Active", avatar: "JT", color: "bg-indigo-700" },
+	{
+		id: "USR-2001",
+		name: "Natali Craig",
+		email: "natali.craig@example.com",
+		role: "Admin",
+		joined: "Jan 12, 2025",
+		status: "Active",
+		avatar: "NC",
+		color: "bg-slate-700",
+	},
+	{
+		id: "USR-2002",
+		name: "Kate Morrison",
+		email: "kate.morrison@example.com",
+		role: "Editor",
+		joined: "Feb 03, 2025",
+		status: "Active",
+		avatar: "KM",
+		color: "bg-sky-700",
+	},
+	{
+		id: "USR-2003",
+		name: "Drew Cano",
+		email: "drew.cano@example.com",
+		role: "Viewer",
+		joined: "Feb 18, 2025",
+		status: "Invited",
+		avatar: "DC",
+		color: "bg-red-700",
+	},
+	{
+		id: "USR-2004",
+		name: "Orlando Diggs",
+		email: "orlando.diggs@example.com",
+		role: "Editor",
+		joined: "Mar 01, 2025",
+		status: "Active",
+		avatar: "OD",
+		color: "bg-amber-700",
+	},
+	{
+		id: "USR-2005",
+		name: "Andi Lane",
+		email: "andi.lane@example.com",
+		role: "Viewer",
+		joined: "Mar 14, 2025",
+		status: "Suspended",
+		avatar: "AL",
+		color: "bg-rose-700",
+	},
+	{
+		id: "USR-2006",
+		name: "Mina Patel",
+		email: "mina.patel@example.com",
+		role: "Editor",
+		joined: "Apr 02, 2025",
+		status: "Active",
+		avatar: "MP",
+		color: "bg-violet-700",
+	},
+	{
+		id: "USR-2007",
+		name: "Rafael Costa",
+		email: "rafael.costa@example.com",
+		role: "Viewer",
+		joined: "Apr 19, 2025",
+		status: "Invited",
+		avatar: "RC",
+		color: "bg-teal-700",
+	},
+	{
+		id: "USR-2008",
+		name: "Jules Turner",
+		email: "jules.turner@example.com",
+		role: "Admin",
+		joined: "May 08, 2025",
+		status: "Active",
+		avatar: "JT",
+		color: "bg-indigo-700",
+	},
 ];
 
 const statusStyles: Record<UserStatus, string> = {
@@ -56,7 +128,9 @@ const tableActions = [
 const userColumns: TableColumn<User>[] = [
 	{
 		key: "select",
-		header: <Checkbox aria-label="Select all users" className="size-3.5 rounded-sm" />,
+		header: (
+			<Checkbox aria-label="Select all users" className="size-3.5 rounded-sm" />
+		),
 		headerClassName: "w-12 px-5",
 		cellClassName: "px-5",
 		render: (user) => (
@@ -129,7 +203,7 @@ const userColumns: TableColumn<User>[] = [
 
 const pageSize = 5;
 
-function UserPage() {
+function ReadUserPage() {
 	const [search, setSearch] = useState("");
 	const [currentPage, setCurrentPage] = useState(1);
 	const filteredUsers = users.filter((user) =>
@@ -175,4 +249,4 @@ function UserPage() {
 	);
 }
 
-export default UserPage;
+export default ReadUserPage;

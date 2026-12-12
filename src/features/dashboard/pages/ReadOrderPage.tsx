@@ -139,10 +139,7 @@ const orderColumns: TableColumn<Order>[] = [
 	{
 		key: "select",
 		header: (
-			<Checkbox
-				aria-label="Select all"
-				className="size-3.5 rounded-sm"
-			/>
+			<Checkbox aria-label="Select all" className="size-3.5 rounded-sm" />
 		),
 		headerClassName: "w-12 px-5",
 		cellClassName: "px-5",
@@ -229,7 +226,7 @@ const orderColumns: TableColumn<Order>[] = [
 	},
 ];
 
-function OrderPage() {
+function ReadOrderPage() {
 	const [search, setSearch] = useState("");
 	const [currentPage, setCurrentPage] = useState(1);
 	const filteredOrders = orders.filter((order) =>
@@ -274,4 +271,4 @@ function OrderPage() {
 	);
 }
 
-export default OrderPage;
+export default ReadOrderPage;

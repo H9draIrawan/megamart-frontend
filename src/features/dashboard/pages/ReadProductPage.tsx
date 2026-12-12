@@ -30,14 +30,70 @@ interface Product {
 }
 
 const products: Product[] = [
-	{ id: "PRD-1001", name: "Wireless Headphones", category: "Electronics", price: "$89.00", stock: 124, status: "Active" },
-	{ id: "PRD-1002", name: "Travel Backpack", category: "Accessories", price: "$64.50", stock: 8, status: "Low stock" },
-	{ id: "PRD-1003", name: "Ceramic Coffee Mug", category: "Home", price: "$18.00", stock: 76, status: "Active" },
-	{ id: "PRD-1004", name: "Running Shoes", category: "Apparel", price: "$112.00", stock: 0, status: "Out of stock" },
-	{ id: "PRD-1005", name: "Desk Lamp", category: "Home", price: "$42.00", stock: 31, status: "Active" },
-	{ id: "PRD-1006", name: "Smart Watch", category: "Electronics", price: "$159.00", stock: 6, status: "Low stock" },
-	{ id: "PRD-1007", name: "Cotton T-Shirt", category: "Apparel", price: "$24.00", stock: 58, status: "Active" },
-	{ id: "PRD-1008", name: "Leather Wallet", category: "Accessories", price: "$49.00", stock: 0, status: "Out of stock" },
+	{
+		id: "PRD-1001",
+		name: "Wireless Headphones",
+		category: "Electronics",
+		price: "$89.00",
+		stock: 124,
+		status: "Active",
+	},
+	{
+		id: "PRD-1002",
+		name: "Travel Backpack",
+		category: "Accessories",
+		price: "$64.50",
+		stock: 8,
+		status: "Low stock",
+	},
+	{
+		id: "PRD-1003",
+		name: "Ceramic Coffee Mug",
+		category: "Home",
+		price: "$18.00",
+		stock: 76,
+		status: "Active",
+	},
+	{
+		id: "PRD-1004",
+		name: "Running Shoes",
+		category: "Apparel",
+		price: "$112.00",
+		stock: 0,
+		status: "Out of stock",
+	},
+	{
+		id: "PRD-1005",
+		name: "Desk Lamp",
+		category: "Home",
+		price: "$42.00",
+		stock: 31,
+		status: "Active",
+	},
+	{
+		id: "PRD-1006",
+		name: "Smart Watch",
+		category: "Electronics",
+		price: "$159.00",
+		stock: 6,
+		status: "Low stock",
+	},
+	{
+		id: "PRD-1007",
+		name: "Cotton T-Shirt",
+		category: "Apparel",
+		price: "$24.00",
+		stock: 58,
+		status: "Active",
+	},
+	{
+		id: "PRD-1008",
+		name: "Leather Wallet",
+		category: "Accessories",
+		price: "$49.00",
+		stock: 0,
+		status: "Out of stock",
+	},
 ];
 
 const statusStyles: Record<ProductStatus, string> = {
@@ -55,7 +111,12 @@ const tableActions = [
 const productColumns: TableColumn<Product>[] = [
 	{
 		key: "select",
-		header: <Checkbox aria-label="Select all products" className="size-3.5 rounded-sm" />,
+		header: (
+			<Checkbox
+				aria-label="Select all products"
+				className="size-3.5 rounded-sm"
+			/>
+		),
 		headerClassName: "w-12 px-5",
 		cellClassName: "px-5",
 		render: (product) => (
@@ -130,7 +191,7 @@ const productColumns: TableColumn<Product>[] = [
 
 const pageSize = 5;
 
-function ProductPage() {
+function ReadProductPage() {
 	const [search, setSearch] = useState("");
 	const [currentPage, setCurrentPage] = useState(1);
 	const filteredProducts = products.filter((product) =>
@@ -176,4 +237,4 @@ function ProductPage() {
 	);
 }
 
-export default ProductPage;
+export default ReadProductPage;
