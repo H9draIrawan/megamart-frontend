@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
+import { Label } from "@/components/ui/label";
 
 interface FormFieldProps {
 	id: string;
@@ -11,12 +12,12 @@ interface FormFieldProps {
 function FormField({ id, label, children, icon: Icon }: FormFieldProps) {
 	return (
 		<div className="space-y-1">
-			<label
+			<Label
 				htmlFor={id}
 				className="block text-[9px] font-medium text-slate-500"
 			>
 				{label}
-			</label>
+			</Label>
 			<div className={Icon ? "relative" : undefined}>
 				{Icon && (
 					<Icon

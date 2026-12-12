@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Upload } from "lucide-react";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 
 interface UploadFieldProps {
 	id: string;
@@ -22,13 +24,13 @@ function UploadField({
 
 	return (
 		<div className="space-y-1">
-			<label
+			<Label
 				htmlFor={id}
 				className="block text-[9px] font-medium text-slate-500"
 			>
 				{label}
-			</label>
-			<label
+			</Label>
+			<Label
 				htmlFor={id}
 				className={`flex min-h-20 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-slate-200 bg-slate-50/50 px-4 py-4 text-center transition hover:border-blue-300 hover:bg-blue-50/40 ${dropzoneClassName}`}
 			>
@@ -39,8 +41,8 @@ function UploadField({
 					{fileName || "Tap to upload file"}
 				</span>
 				<span className="text-[9px] text-slate-400">{helperText}</span>
-			</label>
-			<input
+			</Label>
+			<Input
 				id={id}
 				name={name}
 				type="file"

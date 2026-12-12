@@ -1,6 +1,14 @@
 import { useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export type ProductSortOption = "Featured" | "Price: low to high" | "Top rated";
+
+const sortOptions: ProductSortOption[] = [
+	"Featured",
+	"Price: low to high",
+	"Top rated",
+];
 
 type ProductToolbarProps = {
 	value: ProductSortOption;
@@ -11,6 +19,26 @@ type ProductToolbarProps = {
 	categories?: string[];
 	onCategoryChange?: (value: string) => void;
 };
+
+type ToolbarSelectProps = {
+	value: string;
+	options: string[];
+	onChange: (value: string) => void;
+};
+
+function ToolbarSelect({ value, options, onChange }: ToolbarSelectProps) {
+	return (
+		<select
+			value={value}
+			onChange={(event) => onChange(event.target.value)}
+			className="h-10 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-sky-400"
+		>
+			{options.map((option) => (
+				<option key={option}>{option}</option>
+			))}
+		</select>
+	);
+}
 
 function ProductToolbar({
 	value,
@@ -39,10 +67,10 @@ function ProductToolbar({
 				</p>
 			</div>
 			<div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-				<label className="sr-only" htmlFor="product-search">
+				<Label className="sr-only" htmlFor="product-search">
 					Search products
-				</label>
-				<input
+				</Label>
+				<Input
 					id="product-search"
 					type="search"
 					value={currentSearchValue}
@@ -53,40 +81,34 @@ function ProductToolbar({
 						}
 						onSearchChange?.(event.target.value);
 					}}
-					className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none focus:border-sky-400"
+					className="h-10 w-full border-gray-200 bg-white px-3 text-sm text-gray-700 focus-visible:border-sky-400 focus-visible:ring-0 sm:w-56"
 				/>
-				<label className="flex items-center gap-2 text-sm text-gray-500">
+				<Label className="flex items-center gap-2 text-sm text-gray-500">
 					Category
-					<select
+					<ToolbarSelect
 						value={currentCategoryValue}
-						onChange={(event) => {
+						options={["All categories", ...categories]}
+						onChange={(selectedCategory) => {
 							if (categoryValue === undefined) {
-								setLocalCategoryValue(event.target.value);
+								setLocalCategoryValue(selectedCategory);
 							}
-							onCategoryChange?.(event.target.value);
+							onCategoryChange?.(selectedCategory);
 						}}
-						className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none focus:border-sky-400"
-					>
-						<option>All categories</option>
-						{categories.map((category) => (
-							<option key={category}>{category}</option>
-						))}
-					</select>
-				</label>
-				<label className="flex items-center gap-2 text-sm text-gray-500">
+					/>
+				</Label>
+				<Label className="flex items-center gap-2 text-sm text-gray-500">
 					Sort by
-					<select
+					<ToolbarSelect
 						value={value}
-						onChange={(event) =>
-							onChange(event.target.value as ProductSortOption)
-						}
-						className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none focus:border-sky-400"
-					>
-						<option>Featured</option>
-						<option>Price: low to high</option>
-						<option>Top rated</option>
-					</select>
-				</label>
+						options={sortOptions}
+						onChange={(selectedValue) => {
+							const selectedOption = sortOptions.find(
+								(option) => option === selectedValue,
+							);
+							if (selectedOption) onChange(selectedOption);
+						}}
+					/>
+				</Label>
 			</div>
 		</div>
 	);

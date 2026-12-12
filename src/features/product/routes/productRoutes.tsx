@@ -1,5 +1,6 @@
-import AllPage from "../pages/AllPage";
+import ProductAllPage from "../pages/ProductAllPage";
 import ProductPage from "../pages/ProductPage";
+import ProductDetailPage from "../pages/ProductDetailPage";
 
 export const productRoutes = [
 	{
@@ -8,6 +9,10 @@ export const productRoutes = [
 	},
 	{
 		path: "all",
-		element: <AllPage />,
+		element: <ProductAllPage />,
+	},
+	{
+		path: ":id",
+		element: <ProductDetailPage />,
 	},
 ];

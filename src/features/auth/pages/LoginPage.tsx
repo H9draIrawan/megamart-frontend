@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Link } from "react-router-dom";
 import Footer from "@/layouts/Footer";
 import Header from "@/layouts/Header";
 import AuthDivider from "../components/AuthDivider";
@@ -36,6 +37,14 @@ function LoginPage() {
 						autoComplete="current-password"
 						placeholder="Enter your password"
 					/>
+					<div className="flex justify-between gap-4 text-sm font-medium">
+						<Link
+							to="/auth/activate"
+							className="text-[#4a67c7] hover:underline"
+						>
+							Forgot password
+						</Link>
+					</div>
 					<label className="flex items-center gap-2 text-sm text-[#4b5563]">
 						<Checkbox
 							aria-label="Remember me"

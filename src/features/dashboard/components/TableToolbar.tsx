@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export interface TableToolbarAction {
 	ariaLabel: string;
@@ -36,7 +37,7 @@ function TableToolbar({
 					<Icon size={iconSize} />
 				</Button>
 			))}
-			<label className="ml-auto flex h-8 w-55 items-center gap-2 rounded-md border border-slate-200 px-2.5 text-slate-400">
+			<Label className="ml-auto flex h-8 w-55 items-center gap-2 rounded-md border border-slate-200 px-2.5 text-slate-400">
 				<Search size={14} />
 				<Input
 					aria-label={searchPlaceholder}
@@ -44,7 +45,7 @@ function TableToolbar({
 					placeholder={searchPlaceholder}
 					onChange={(event) => onSearchChange?.(event.target.value)}
 				/>
-			</label>
+			</Label>
 		</div>
 	);
 }

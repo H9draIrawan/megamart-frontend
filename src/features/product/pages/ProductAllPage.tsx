@@ -72,7 +72,7 @@ const products: Product[] = [
 	},
 ];
 
-function AllPage() {
+function ProductAllPage() {
 	const [sortOption, setSortOption] = useState<ProductSortOption>("Featured");
 	const [currentPage, setCurrentPage] = useState(1);
 	const productsPerPage = 4;
@@ -120,4 +120,4 @@ function AllPage() {
 	);
 }
 
-export default AllPage;
+export default ProductAllPage;

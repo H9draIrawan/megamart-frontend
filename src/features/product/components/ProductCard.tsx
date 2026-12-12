@@ -1,4 +1,6 @@
+import { Button } from "@/components/ui/button";
 import { Heart } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export type Product = {
 	name: string;
@@ -15,8 +17,23 @@ type ProductCardProps = {
 };
 
 function ProductCard({ product }: ProductCardProps) {
+	const navigate = useNavigate();
+
 	return (
-		<article className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+		<article
+			onDoubleClick={(event) => {
+				if (event.target instanceof Element && event.target.closest("button")) {
+					return;
+				}
+
+				const productId = product.name
+					.toLowerCase()
+					.replace(/[^a-z0-9]+/g, "-")
+					.replace(/^-|-$/g, "");
+				navigate(`/products/${productId}`);
+			}}
+			className="group cursor-pointer overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+		>
 			<div className="relative aspect-4/3 overflow-hidden bg-gray-50 p-4">
 				<img
 					src={product.image}
@@ -26,13 +43,13 @@ function ProductCard({ product }: ProductCardProps) {
 				<span className="absolute left-3 top-3 rounded-full bg-sky-600 px-2.5 py-1 text-[10px] font-bold text-white">
 					{product.discount}
 				</span>
-				<button
+				<Button
 					type="button"
 					aria-label={`Add ${product.name} to wishlist`}
 					className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-white text-gray-400 shadow-sm transition hover:text-rose-500"
 				>
 					<Heart className="h-4 w-4" />
-				</button>
+				</Button>
 			</div>
 			<div className="p-4">
 				<p className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
@@ -54,12 +71,12 @@ function ProductCard({ product }: ProductCardProps) {
 						{product.oldPrice}
 					</span>
 				</div>
-				<button
+				<Button
 					type="button"
 					className="mt-4 w-full rounded-lg border border-sky-600 py-2 text-xs font-semibold text-sky-700 transition hover:bg-sky-600 hover:text-white"
 				>
 					Add to cart
-				</button>
+				</Button>
 			</div>
 		</article>
 	);
