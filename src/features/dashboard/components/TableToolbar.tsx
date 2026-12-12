@@ -1,0 +1,52 @@
+import type { LucideIcon } from "lucide-react";
+import { Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+export interface TableToolbarAction {
+	ariaLabel: string;
+	icon: LucideIcon;
+	iconSize?: number;
+	onClick?: () => void;
+}
+
+interface TableToolbarProps {
+	actions: TableToolbarAction[];
+	searchPlaceholder?: string;
+	onSearchChange?: (value: string) => void;
+}
+
+function TableToolbar({
+	actions,
+	searchPlaceholder = "Search",
+	onSearchChange,
+}: TableToolbarProps) {
+	return (
+		<div className="flex items-center gap-2 border-b border-slate-100 px-5 py-2">
+			{actions.map(({ ariaLabel, icon: Icon, iconSize = 15, onClick }) => (
+				<Button
+					key={ariaLabel}
+					type="button"
+					aria-label={ariaLabel}
+					variant="ghost"
+					size="icon"
+					className="rounded-md text-slate-600 hover:bg-slate-100"
+					onClick={onClick}
+				>
+					<Icon size={iconSize} />
+				</Button>
+			))}
+			<label className="ml-auto flex h-8 w-55 items-center gap-2 rounded-md border border-slate-200 px-2.5 text-slate-400">
+				<Search size={14} />
+				<Input
+					aria-label={searchPlaceholder}
+					className="h-auto min-w-0 flex-1 border-0 bg-transparent p-0 text-[12px] shadow-none outline-none placeholder:text-slate-300 focus-visible:ring-0 md:text-[12px]"
+					placeholder={searchPlaceholder}
+					onChange={(event) => onSearchChange?.(event.target.value)}
+				/>
+			</label>
+		</div>
+	);
+}
+
+export default TableToolbar;

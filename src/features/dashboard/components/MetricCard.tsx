@@ -1,3 +1,5 @@
+import { Card } from "@/components/ui/card";
+
 interface MetricCardProps {
 	label: string;
 	value: string;
@@ -7,8 +9,8 @@ interface MetricCardProps {
 
 function MetricCard({ label, value, change, blue }: MetricCardProps) {
 	return (
-		<div
-			className={`relative h-15.5 overflow-hidden rounded-[13px] px-2.75 py-2.5 text-white sm:h-14.25 lg:h-17.5 lg:px-3.75 lg:py-3 ${blue ? "bg-linear-to-br from-[#329cff] to-[#1879ff]" : "bg-[#202020]"}`}
+		<Card
+			className={`relative h-15.5 gap-0 overflow-hidden rounded-[13px] border-0 px-2.75 py-2.5 text-white shadow-none sm:h-14.25 lg:h-17.5 lg:px-3.75 lg:py-3 ${blue ? "bg-linear-to-br from-[#329cff] to-[#1879ff]" : "bg-[#202020]"}`}
 		>
 			<div className="text-[8px] opacity-90">{label}</div>
 			<span className="absolute right-2.5 top-2.5 grid h-4.25 w-4.25 place-items-center rounded-full bg-white/15 text-[10px]">
@@ -20,7 +22,7 @@ function MetricCard({ label, value, change, blue }: MetricCardProps) {
 			<div className="absolute bottom-3.5 right-2.5 text-[8px] opacity-90">
 				{change}
 			</div>
-		</div>
+		</Card>
 	);
 }
 

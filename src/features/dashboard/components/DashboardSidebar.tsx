@@ -14,14 +14,18 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { useLocation, useNavigate } from "react-router-dom";
 
 function DashboardSidebar() {
 	const navigation = [
-		{ icon: LayoutDashboard, label: "Overview" },
-		{ icon: UsersRound, label: "Users" },
-		{ icon: Package, label: "Products" },
-		{ icon: ShoppingBag, label: "Orders" },
+		{ icon: LayoutDashboard, label: "overview" },
+		{ icon: UsersRound, label: "users" },
+		{ icon: Package, label: "products" },
+		{ icon: ShoppingBag, label: "orders" },
 	];
+
+	const { pathname } = useLocation();
+	const navigate = useNavigate();
 
 	return (
 		<Sidebar className="bg-white" aria-label="Dashboard navigation">
@@ -29,14 +33,20 @@ function DashboardSidebar() {
 				<SidebarGroup>
 					<SidebarGroupLabel>Dashboard</SidebarGroupLabel>
 					<SidebarMenu>
-						{navigation.map(({ icon: Icon, label }, index) => (
-							<SidebarMenuItem key={label}>
-								<SidebarMenuButton isActive={index === 0} tooltip={label}>
-									<Icon size={18} strokeWidth={index === 0 ? 2.2 : 1.8} />
-									<span>{label}</span>
-								</SidebarMenuButton>
-							</SidebarMenuItem>
-						))}
+						{navigation.map(({ icon: Icon, label }) => {
+							const isActive = pathname === `/dashboard/${label}`;
+							return (
+								<SidebarMenuItem
+									key={label}
+									onClick={() => navigate(`/dashboard/${label}`)}
+								>
+									<SidebarMenuButton isActive={isActive} tooltip={label}>
+										<Icon size={18} strokeWidth={isActive ? 2.2 : 1.8} />
+										<span>{label}</span>
+									</SidebarMenuButton>
+								</SidebarMenuItem>
+							);
+						})}
 					</SidebarMenu>
 				</SidebarGroup>
 			</SidebarContent>
