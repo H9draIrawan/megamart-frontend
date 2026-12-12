@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Footer from "../../../layouts/Footer";
 import Header from "../../../layouts/Header";
-import NavPath from "../components/NavPath";
+import ProductHeader from "../components/ProductHeader";
 import type { Product } from "../components/ProductCard";
 import ProductGrid from "../components/ProductGrid";
 import ProductHero from "../components/ProductHero";
@@ -93,7 +93,7 @@ function ProductPage() {
 		<div className="min-h-screen bg-(--bg-primary) text-(--text-primary) transition-colors">
 			<Header />
 			<main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-				<NavPath />
+				<ProductHeader />
 				<ProductHero />
 				<ProductToolbar value={sortOption} onChange={setSortOption} />
 				<ProductGrid products={visibleProducts} />

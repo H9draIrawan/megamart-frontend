@@ -7,6 +7,7 @@ import {
 	MoreHorizontal,
 	Plus,
 	SlidersHorizontal,
+	Trash2,
 } from "lucide-react";
 import type { TableColumn } from "../components/TableList";
 import TableList from "../components/TableList";
@@ -16,8 +17,9 @@ import TableToolbar from "../components/TableToolbar";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
+import { useNavigate } from "react-router-dom";
 
-type UserStatus = "Active" | "Invited" | "Suspended";
+type UserStatus = "Active" | "Pending" | "Suspended" | "Deleted";
 
 interface User {
 	id: string;
@@ -30,7 +32,7 @@ interface User {
 	color: string;
 }
 
-const users: User[] = [
+const initialUsers: User[] = [
 	{
 		id: "USR-2001",
 		name: "Natali Craig",
@@ -57,7 +59,7 @@ const users: User[] = [
 		email: "drew.cano@example.com",
 		role: "Viewer",
 		joined: "Feb 18, 2025",
-		status: "Invited",
+		status: "Pending",
 		avatar: "DC",
 		color: "bg-red-700",
 	},
@@ -97,7 +99,7 @@ const users: User[] = [
 		email: "rafael.costa@example.com",
 		role: "Viewer",
 		joined: "Apr 19, 2025",
-		status: "Invited",
+		status: "Pending",
 		avatar: "RC",
 		color: "bg-teal-700",
 	},
@@ -115,17 +117,14 @@ const users: User[] = [
 
 const statusStyles: Record<UserStatus, string> = {
 	Active: "bg-emerald-50 text-emerald-600",
-	Invited: "bg-amber-50 text-amber-600",
+	Pending: "bg-amber-50 text-amber-600",
 	Suspended: "bg-slate-100 text-slate-500",
+	Deleted: "bg-rose-50 text-rose-600",
 };
 
-const tableActions = [
-	{ ariaLabel: "Add user", icon: Plus, iconSize: 16 },
-	{ ariaLabel: "Filter users", icon: SlidersHorizontal },
-	{ ariaLabel: "Sort users", icon: ArrowUpDown },
-];
-
-const userColumns: TableColumn<User>[] = [
+const createUserColumns = (
+	onDelete: (user: User) => void,
+): TableColumn<User>[] => [
 	{
 		key: "select",
 		header: (
@@ -187,16 +186,33 @@ const userColumns: TableColumn<User>[] = [
 		key: "actions",
 		header: "",
 		headerClassName: "w-9",
-		render: () => (
-			<Button
-				type="button"
-				aria-label="More user options"
-				variant="ghost"
-				size="icon"
-				className="size-7 text-slate-400"
-			>
-				<MoreHorizontal size={16} />
-			</Button>
+		render: (user) => (
+			<div className="flex items-center justify-end gap-1 pr-2">
+				{(user.status === "Pending" ||
+					user.status === "Suspended" ||
+					user.status === "Deleted") && (
+					<Button
+						type="button"
+						aria-label={`Delete ${user.name}`}
+						title={`Delete ${user.name}`}
+						variant="ghost"
+						size="icon"
+						className="size-7 text-rose-500 hover:bg-rose-50 hover:text-rose-600"
+						onClick={() => onDelete(user)}
+					>
+						<Trash2 size={15} />
+					</Button>
+				)}
+				<Button
+					type="button"
+					aria-label="More user options"
+					variant="ghost"
+					size="icon"
+					className="size-7 text-slate-400"
+				>
+					<MoreHorizontal size={16} />
+				</Button>
+			</div>
 		),
 	},
 ];
@@ -204,18 +220,71 @@ const userColumns: TableColumn<User>[] = [
 const pageSize = 5;
 
 function ReadUserPage() {
+	const navigate = useNavigate();
+	const [users, setUsers] = useState(initialUsers);
 	const [search, setSearch] = useState("");
 	const [currentPage, setCurrentPage] = useState(1);
-	const filteredUsers = users.filter((user) =>
-		`${user.id} ${user.name} ${user.email} ${user.role} ${user.status}`
-			.toLowerCase()
-			.includes(search.toLowerCase()),
+	const [sortDirection, setSortDirection] = useState<"asc" | "desc" | null>(
+		null,
 	);
+	const [isFilterOpen, setIsFilterOpen] = useState(false);
+	const [roleFilter, setRoleFilter] = useState("All");
+	const [statusFilter, setStatusFilter] = useState("All");
+	const filteredUsers = users
+		.filter((user) =>
+			`${user.id} ${user.name} ${user.email} ${user.role} ${user.status}`
+				.toLowerCase()
+				.includes(search.toLowerCase()),
+		)
+		.filter((user) => roleFilter === "All" || user.role === roleFilter)
+		.filter((user) => statusFilter === "All" || user.status === statusFilter)
+		.sort((a, b) => {
+			if (!sortDirection) return 0;
+			const comparison = a.name.localeCompare(b.name);
+			return sortDirection === "asc" ? comparison : -comparison;
+		});
 	const pageCount = Math.max(1, Math.ceil(filteredUsers.length / pageSize));
 	const visibleUsers = filteredUsers.slice(
 		(currentPage - 1) * pageSize,
 		currentPage * pageSize,
 	);
+	const userColumns = createUserColumns((userToDelete) => {
+		const remainingCount = filteredUsers.filter(
+			(user) => user.id !== userToDelete.id,
+		).length;
+		setUsers((currentUsers) =>
+			currentUsers.filter((user) => user.id !== userToDelete.id),
+		);
+		setCurrentPage((page) =>
+			Math.min(page, Math.max(1, Math.ceil(remainingCount / pageSize))),
+		);
+	});
+
+	const tableActions = [
+		{
+			ariaLabel: "Add user",
+			icon: Plus,
+			iconSize: 16,
+			onClick: () => navigate("/dashboard/users/create", { replace: true }),
+		},
+		{
+			ariaLabel: isFilterOpen ? "Close user filters" : "Filter users",
+			icon: SlidersHorizontal,
+			iconSize: 16,
+			onClick: () => setIsFilterOpen((open) => !open),
+		},
+		{
+			ariaLabel:
+				sortDirection === "asc"
+					? "Sort users descending"
+					: "Sort users ascending",
+			icon: ArrowUpDown,
+			onClick: () => {
+				setSortDirection((current) => (current === "asc" ? "desc" : "asc"));
+				setCurrentPage(1);
+			},
+		},
+	];
 
 	return (
 		<SidebarProvider className="min-h-screen bg-[#f5f5f5]">
@@ -231,11 +300,61 @@ function ReadUserPage() {
 							setCurrentPage(1);
 						}}
 					/>
+					{isFilterOpen && (
+						<div className="flex flex-wrap items-end gap-3 border-b border-slate-200 px-5 py-3">
+							<label className="flex min-w-32 flex-col gap-1.5">
+								<span className="font-medium text-slate-600">Role</span>
+								<select
+									value={roleFilter}
+									onChange={(event) => {
+										setRoleFilter(event.target.value);
+										setCurrentPage(1);
+									}}
+									className="h-8 rounded-md border border-slate-200 bg-white px-2 outline-none focus:border-slate-400"
+								>
+									<option>All</option>
+									<option>Admin</option>
+									<option>Editor</option>
+									<option>Viewer</option>
+								</select>
+							</label>
+							<label className="flex min-w-36 flex-col gap-1.5">
+								<span className="font-medium text-slate-600">Status</span>
+								<select
+									value={statusFilter}
+									onChange={(event) => {
+										setStatusFilter(event.target.value);
+										setCurrentPage(1);
+									}}
+									className="h-8 rounded-md border border-slate-200 bg-white px-2 outline-none focus:border-slate-400"
+								>
+									<option>All</option>
+									<option>Active</option>
+									<option>Pending</option>
+									<option>Suspended</option>
+									<option>Deleted</option>
+								</select>
+							</label>
+							<Button
+								type="button"
+								variant="outline"
+								className="h-8"
+								onClick={() => {
+									setRoleFilter("All");
+									setStatusFilter("All");
+									setCurrentPage(1);
+								}}
+							>
+								Reset
+							</Button>
+						</div>
+					)}
 					<TableList
 						columns={userColumns}
 						data={visibleUsers}
 						getRowKey={(user) => user.id}
 						minWidth="min-w-170"
+						onRowDoubleClick={() => navigate("/dashboard/users/update")}
 					/>
 					<TablePagination
 						currentPage={currentPage}

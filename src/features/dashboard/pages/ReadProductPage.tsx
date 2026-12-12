@@ -8,7 +8,9 @@ import {
 	Package,
 	Plus,
 	SlidersHorizontal,
+	Trash2,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import type { TableColumn } from "../components/TableList";
 import TableList from "../components/TableList";
 import TablePagination from "../components/TablePagination";
@@ -29,7 +31,7 @@ interface Product {
 	status: ProductStatus;
 }
 
-const products: Product[] = [
+const initialProducts: Product[] = [
 	{
 		id: "PRD-1001",
 		name: "Wireless Headphones",
@@ -108,7 +110,9 @@ const tableActions = [
 	{ ariaLabel: "Sort products", icon: ArrowUpDown },
 ];
 
-const productColumns: TableColumn<Product>[] = [
+const createProductColumns = (
+	onDelete: (product: Product) => void,
+): TableColumn<Product>[] => [
 	{
 		key: "select",
 		header: (
@@ -175,16 +179,29 @@ const productColumns: TableColumn<Product>[] = [
 		key: "actions",
 		header: "",
 		headerClassName: "w-9",
-		render: () => (
-			<Button
-				type="button"
-				aria-label="More product options"
-				variant="ghost"
-				size="icon"
-				className="size-7 text-slate-400"
-			>
-				<MoreHorizontal size={16} />
-			</Button>
+		render: (product) => (
+			<div className="flex items-center justify-end gap-1 pr-2">
+				<Button
+					type="button"
+					aria-label={`Delete ${product.name}`}
+					title={`Delete ${product.name}`}
+					variant="ghost"
+					size="icon"
+					className="size-7 text-rose-500 hover:bg-rose-50 hover:text-rose-600"
+					onClick={() => onDelete(product)}
+				>
+					<Trash2 size={15} />
+				</Button>
+				<Button
+					type="button"
+					aria-label="More product options"
+					variant="ghost"
+					size="icon"
+					className="size-7 text-slate-400"
+				>
+					<MoreHorizontal size={16} />
+				</Button>
+			</div>
 		),
 	},
 ];
@@ -192,6 +209,8 @@ const productColumns: TableColumn<Product>[] = [
 const pageSize = 5;
 
 function ReadProductPage() {
+	const navigate = useNavigate();
+	const [products, setProducts] = useState(initialProducts);
 	const [search, setSearch] = useState("");
 	const [currentPage, setCurrentPage] = useState(1);
 	const filteredProducts = products.filter((product) =>
@@ -204,6 +223,17 @@ function ReadProductPage() {
 		(currentPage - 1) * pageSize,
 		currentPage * pageSize,
 	);
+	const productColumns = createProductColumns((productToDelete) => {
+		const remainingCount = filteredProducts.filter(
+			(product) => product.id !== productToDelete.id,
+		).length;
+		setProducts((currentProducts) =>
+			currentProducts.filter((product) => product.id !== productToDelete.id),
+		);
+		setCurrentPage((page) =>
+			Math.min(page, Math.max(1, Math.ceil(remainingCount / pageSize))),
+		);
+	});
 
 	return (
 		<SidebarProvider className="min-h-screen bg-[#f5f5f5]">
@@ -224,6 +254,7 @@ function ReadProductPage() {
 						data={visibleProducts}
 						getRowKey={(product) => product.id}
 						minWidth="min-w-170"
+						onRowDoubleClick={() => navigate("/dashboard/products/update")}
 					/>
 					<TablePagination
 						currentPage={currentPage}

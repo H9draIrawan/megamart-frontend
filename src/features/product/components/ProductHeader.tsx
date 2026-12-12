@@ -9,7 +9,7 @@ import {
 	BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb.tsx";
 
-function NavPath() {
+function ProductHeader() {
 	const { pathname } = useLocation();
 	const segments = pathname.split("/").filter(Boolean);
 
@@ -48,4 +48,4 @@ function NavPath() {
 	);
 }
 
-export default NavPath;
+export default ProductHeader;

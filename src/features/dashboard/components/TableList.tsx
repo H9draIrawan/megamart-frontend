@@ -22,6 +22,7 @@ interface TableListProps<T> {
 	getRowKey: (row: T, index: number) => Key;
 	minWidth?: string;
 	rowClassName?: string;
+	onRowDoubleClick?: (row: T) => void;
 }
 
 function TableList<T>({
@@ -30,6 +31,7 @@ function TableList<T>({
 	getRowKey,
 	minWidth = "min-w-190",
 	rowClassName = "h-14.5 border-b border-slate-50 text-slate-800 hover:bg-slate-50/70",
+	onRowDoubleClick,
 }: TableListProps<T>) {
 	return (
 		<Table className={`w-full ${minWidth} border-collapse text-left`}>
@@ -47,7 +49,22 @@ function TableList<T>({
 			</TableHeader>
 			<TableBody>
 				{data.map((row, index) => (
-					<TableRow key={getRowKey(row, index)} className={rowClassName}>
+					<TableRow
+						key={getRowKey(row, index)}
+						className={`${rowClassName}${onRowDoubleClick ? " cursor-pointer" : ""}`}
+						onDoubleClick={(event) => {
+							if (!onRowDoubleClick) return;
+							if (
+								event.target instanceof Element &&
+								event.target.closest(
+									'button, input, select, textarea, a, [role="checkbox"]',
+								)
+							) {
+								return;
+							}
+							onRowDoubleClick(row);
+						}}
+					>
 						{columns.map((column) => (
 							<TableCell
 								key={column.key}

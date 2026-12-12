@@ -1,58 +1,49 @@
-import {
-	createContext,
-	useCallback,
-	useContext,
-	useEffect,
-	useMemo,
-	useState,
-	type ReactNode,
-} from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 
-export type Theme = "light" | "dark";
+type Theme = "light" | "dark";
 
 interface ThemeContextValue {
 	theme: Theme;
-	setTheme: (theme: Theme) => void;
 	toggleTheme: () => void;
 }
 
-const STORAGE_KEY = "theme";
-
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-function getInitialTheme(): Theme {
-	if (typeof window === "undefined") return "light";
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+	const [theme, setTheme] = useState<Theme>(() => {
+		const savedTheme = localStorage.getItem("theme") as Theme | null;
 
-	const storedTheme = window.localStorage.getItem(STORAGE_KEY);
-	return storedTheme === "dark" || storedTheme === "light"
-		? storedTheme
-		: "light";
-}
+		if (savedTheme === "light" || savedTheme === "dark") {
+			return savedTheme;
+		}
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-	const [theme, setTheme] = useState<Theme>(getInitialTheme);
+		return window.matchMedia("(prefers-color-scheme: dark)").matches
+			? "dark"
+			: "light";
+	});
 
 	useEffect(() => {
-		document.documentElement.classList.toggle("dark", theme === "dark");
-		window.localStorage.setItem(STORAGE_KEY, theme);
+		localStorage.setItem("theme", theme);
+		document.documentElement.dataset.theme = theme;
 	}, [theme]);
 
-	const toggleTheme = useCallback(() => {
+	const toggleTheme = () => {
 		setTheme((currentTheme) => (currentTheme === "light" ? "dark" : "light"));
-	}, []);
+	};
 
-	const value = useMemo(
-		() => ({ theme, setTheme, toggleTheme }),
-		[theme, toggleTheme],
+	return (
+		<ThemeContext.Provider value={{ theme, toggleTheme }}>
+			{children}
+		</ThemeContext.Provider>
 	);
-
-	return <ThemeContext value={value}>{children}</ThemeContext>;
 }
 
-export function useTheme(): ThemeContextValue {
+export function useTheme() {
 	const context = useContext(ThemeContext);
+
 	if (!context) {
-		throw new Error("useTheme harus digunakan di dalam ThemeProvider");
+		throw new Error("use Theme must be used within a Theme Provider");
 	}
+
 	return context;
 }

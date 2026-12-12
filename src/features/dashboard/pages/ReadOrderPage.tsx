@@ -6,7 +6,6 @@ import {
 	ArrowUpDown,
 	CalendarDays,
 	MoreHorizontal,
-	Plus,
 	SlidersHorizontal,
 } from "lucide-react";
 import type { TableColumn } from "../components/TableList";
@@ -128,7 +127,6 @@ const statusStyles: Record<OrderStatus, string> = {
 };
 
 const tableActions = [
-	{ ariaLabel: "Add order", icon: Plus, iconSize: 16 },
 	{ ariaLabel: "Filter orders", icon: SlidersHorizontal },
 	{ ariaLabel: "Sort orders", icon: ArrowUpDown },
 ];

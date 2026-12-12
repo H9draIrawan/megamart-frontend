@@ -3,6 +3,10 @@ import ReadUserPage from "../pages/ReadUserPage";
 import ReadOrderPage from "../pages/ReadOrderPage";
 import ReadProductPage from "../pages/ReadProductPage";
 import { Navigate } from "react-router-dom";
+import CreateUserPage from "../pages/CreateUserPage";
+import CreateProductPage from "../pages/CreateProductPage";
+import UpdateUserPage from "../pages/UpdateUserPage";
+import UpdateProductPage from "../pages/UpdateProductPage";
 
 export const dashboardRoutes = [
 	{
@@ -26,9 +30,11 @@ export const dashboardRoutes = [
 			},
 			{
 				path: "create",
+				element: <CreateUserPage />,
 			},
 			{
 				path: "update",
+				element: <UpdateUserPage />,
 			},
 		],
 	},
@@ -45,9 +51,11 @@ export const dashboardRoutes = [
 			},
 			{
 				path: "create",
+				element: <CreateProductPage />,
 			},
 			{
 				path: "update",
+				element: <UpdateProductPage />,
 			},
 		],
 	},
@@ -61,12 +69,6 @@ export const dashboardRoutes = [
 			{
 				path: "read",
 				element: <ReadOrderPage />,
-			},
-			{
-				path: "create",
-			},
-			{
-				path: "update",
 			},
 		],
 	},
