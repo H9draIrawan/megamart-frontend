@@ -3,13 +3,13 @@ import { useForm, type FieldErrors, type Resolver } from "react-hook-form";
 import { authService } from "../services/authService";
 import authValidator from "../validators/auth.validator";
 
-export type RegisterFormValues = {
+type formValues = {
 	username: string;
 	email: string;
 	password: string;
 };
 
-const registerResolver: Resolver<RegisterFormValues> = (values) => {
+const resolver: Resolver<formValues> = (values) => {
 	const { error, value } = authValidator.registerSchema.validate(values, {
 		abortEarly: false,
 	});
@@ -18,7 +18,7 @@ const registerResolver: Resolver<RegisterFormValues> = (values) => {
 		return { values: value, errors: {} };
 	}
 
-	const errors: FieldErrors<RegisterFormValues> = {};
+	const errors: FieldErrors<formValues> = {};
 
 	for (const detail of error.details) {
 		const field = detail.path[0];
@@ -41,8 +41,8 @@ const registerResolver: Resolver<RegisterFormValues> = (values) => {
 
 const useRegister = () => {
 	const [serverError, setServerError] = useState<string | null>(null);
-	const form = useForm<RegisterFormValues>({
-		resolver: registerResolver,
+	const form = useForm<formValues>({
+		resolver: resolver,
 		mode: "onChange",
 		reValidateMode: "onChange",
 		defaultValues: {
@@ -57,11 +57,11 @@ const useRegister = () => {
 		try {
 			await authService.register(values);
 		} catch (error) {
-			setServerError(
+			const message =
 				error instanceof Error
 					? error.message
-					: "An unexpected error occurred.",
-			);
+					: "An unexpected error occurred.";
+			setServerError(message);
 		}
 	});
 

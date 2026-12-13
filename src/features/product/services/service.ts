@@ -10,7 +10,7 @@ export const requestApi = async (
 	try {
 		const response = await axios.request({
 			...options,
-			url: `${env.apiUrl}${endpoint}`,
+			url: `${env.apiUrl}/api/v1/products/${endpoint}`,
 			withCredentials: true,
 			headers: {
 				"Content-Type": "application/json",

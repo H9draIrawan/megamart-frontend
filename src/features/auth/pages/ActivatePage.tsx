@@ -13,7 +13,7 @@ import AuthField from "../components/AuthField";
 import AuthMain from "../components/AuthMain";
 import AuthSwitchLink from "../components/AuthSwitchLink";
 
-function ActivationPage() {
+function ActivatePage() {
 	const [message, setMessage] = useState("");
 	const [activationCode, setActivationCode] = useState("");
 
@@ -57,7 +57,7 @@ function ActivationPage() {
 						label="Email address"
 						type="email"
 						autoComplete="email"
-						placeholder="johnsmith@gmail.com"
+						placeholder="Enter your email"
 					/>
 					<Button
 						type="button"
@@ -127,4 +127,4 @@ function ActivationPage() {
 	);
 }
 
-export default ActivationPage;
+export default ActivatePage;

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
 	useForm,
 	useFormState,
@@ -8,13 +9,13 @@ import {
 import { authService } from "../services/authService";
 import authValidator from "../validators/auth.validator";
 
-export type LoginFormValues = {
+type formValues = {
 	email: string;
 	password: string;
 	rememberMe: boolean;
 };
 
-const loginResolver: Resolver<LoginFormValues> = (values) => {
+const resolver: Resolver<formValues> = (values) => {
 	const { error, value } = authValidator.loginSchema.validate(values, {
 		abortEarly: false,
 	});
@@ -23,7 +24,7 @@ const loginResolver: Resolver<LoginFormValues> = (values) => {
 		return { values: value, errors: {} };
 	}
 
-	const errors: FieldErrors<LoginFormValues> = {};
+	const errors: FieldErrors<formValues> = {};
 
 	for (const detail of error.details) {
 		const field = detail.path[0];
@@ -46,8 +47,9 @@ const loginResolver: Resolver<LoginFormValues> = (values) => {
 
 const useLogin = () => {
 	const [serverError, setServerError] = useState<string | null>(null);
-	const form = useForm<LoginFormValues>({
-		resolver: loginResolver,
+	const navigate = useNavigate();
+	const form = useForm<formValues>({
+		resolver: resolver,
 		mode: "onChange",
 		reValidateMode: "onChange",
 		defaultValues: {
@@ -65,11 +67,15 @@ const useLogin = () => {
 		try {
 			await authService.login(values);
 		} catch (error) {
-			setServerError(
+			const message =
 				error instanceof Error
 					? error.message
-					: "An unexpected error occurred.",
-			);
+					: "An unexpected error occurred.";
+			if (message === "User not active") {
+				navigate("/auth/activate", { state: "activate-user" });
+				return;
+			}
+			setServerError(message);
 		}
 	});
 

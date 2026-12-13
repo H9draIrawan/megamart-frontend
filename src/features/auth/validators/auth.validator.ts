@@ -12,7 +12,24 @@ const loginSchema = Joi.object({
 	rememberMe: Joi.boolean().required(),
 });
 
+const resendOtpSchema = Joi.object({
+	email: Joi.string().trim().email().required(),
+	purpose: Joi.string().trim().required(),
+});
+
+const verifyOtpSchema = Joi.object({
+	otp: Joi.string().trim().required(),
+});
+
+const changePasswordSchema = Joi.object({
+	changeToken: Joi.string().trim().required(),
+	password: Joi.string().min(8).required(),
+});
+
 export default {
 	registerSchema,
 	loginSchema,
+	resendOtpSchema,
+	verifyOtpSchema,
+	changePasswordSchema,
 };
