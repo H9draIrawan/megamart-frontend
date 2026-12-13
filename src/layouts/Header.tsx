@@ -1,4 +1,6 @@
+import { CircleUserRound } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import Logo from "@/assets/images/logo.png";
 
 function Header() {
@@ -19,22 +21,14 @@ function Header() {
 					MegaMart
 				</Link>
 
-				<button
-					className="ml-auto flex shrink-0 items-center gap-2 rounded-full px-2 py-2 text-xs font-medium text-gray-600 transition-colors hover:bg-slate-50 sm:px-3"
+				<Button
+					variant="ghost"
+					className="ml-auto h-auto rounded-full px-2 text-xs text-gray-600 hover:bg-slate-50 sm:px-3"
 					onClick={() => navigate("/auth/login")}
 				>
-					<svg
-						className="h-5 w-5 text-sky-500"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="1.6"
-					>
-						<circle cx="12" cy="8" r="4" />
-						<path d="M5 21v-2a7 7 0 0 1 14 0v2" />
-					</svg>
+					<CircleUserRound className="size-5 text-sky-500" />
 					<span className="hidden sm:inline">Sign Up/Sign In</span>
-				</button>
+				</Button>
 			</div>
 		</header>
 	);
