@@ -10,6 +10,7 @@ type formValues = {
 };
 
 const resolver: Resolver<formValues> = (values) => {
+	console.log(values)
 	const { error, value } = authValidator.resendOtpSchema.validate(values, {
 		abortEarly: false,
 	});
@@ -37,7 +38,7 @@ const resolver: Resolver<formValues> = (values) => {
 	return { values: {}, errors };
 };
 
-const useResendOtp = () => {
+const useResendOtp = (state : string) => {
 	const [serverError, setServerError] = useState<string | null>(null);
 	const navigate = useNavigate();
 	const form = useForm<formValues>({
@@ -46,7 +47,7 @@ const useResendOtp = () => {
 		reValidateMode: "onChange",
 		defaultValues: {
 			email: "",
-			purpose: "",
+			purpose: state,
 		},
 	});
 

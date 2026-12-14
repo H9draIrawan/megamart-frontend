@@ -7,7 +7,6 @@ import AuthMain from "../components/AuthMain";
 import useResendOtp from "../hooks/user-resend-otp";
 import { Controller } from "react-hook-form";
 import { useLocation } from "react-router-dom";
-import { Input } from "@/components/ui/input";
 
 function ChooseUserPage() {
 	const { state } = useLocation();
@@ -16,7 +15,7 @@ function ChooseUserPage() {
 		control,
 		formState: { isSubmitting },
 		serverError,
-	} = useResendOtp();
+	} = useResendOtp(state);
 
 	return (
 		<div className="min-h-screen bg-(--bg-primary) text-(--text-primary) transition-colors">
@@ -34,13 +33,6 @@ function ChooseUserPage() {
 				</p>
 
 				<form className="mt-7 space-y-5" noValidate onSubmit={handleSubmit}>
-					<Controller
-						control={control}
-						name="purpose"
-						defaultValue={state}
-						render={({ field }) => <Input {...field} type="hidden" />}
-					/>
-
 					<Controller
 						control={control}
 						name="email"

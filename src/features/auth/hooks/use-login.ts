@@ -1,6 +1,9 @@
+import { userService } from "@/services/userService";
+import { loadedUser } from "@/stores/userSlice";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useForm, type FieldErrors, type Resolver } from "react-hook-form";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { authService } from "../services/authService";
 import authValidator from "../validators/auth.validator";
 
@@ -11,6 +14,7 @@ type formValues = {
 };
 
 const resolver: Resolver<formValues> = (values) => {
+	console.log(values)
 	const { error, value } = authValidator.loginSchema.validate(values, {
 		abortEarly: false,
 	});
@@ -43,6 +47,7 @@ const resolver: Resolver<formValues> = (values) => {
 const useLogin = () => {
 	const [serverError, setServerError] = useState<string | null>(null);
 	const navigate = useNavigate();
+	const dispatch = useDispatch();
 	const form = useForm<formValues>({
 		resolver: resolver,
 		mode: "onChange",
@@ -58,6 +63,9 @@ const useLogin = () => {
 		setServerError(null);
 		try {
 			await authService.login(values);
+			const user = await userService.getUserByMe();
+			dispatch(loadedUser(user));
+			navigate("/products", { replace: true });
 		} catch (error) {
 			const message =
 				error instanceof Error

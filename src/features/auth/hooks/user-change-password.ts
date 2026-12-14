@@ -40,7 +40,7 @@ const resolver: Resolver<formValues> = (values) => {
 	return { values: {}, errors };
 };
 
-const useChangePassword = () => {
+const useChangePassword = (state : string) => {
 	const [serverError, setServerError] = useState<string | null>(null);
 	const navigate = useNavigate();
 	const form = useForm<formValues>({
@@ -50,7 +50,7 @@ const useChangePassword = () => {
 		defaultValues: {
 			password: "",
 			confirmPassword: "",
-			changeToken: "",
+			changeToken: state,
 		},
 	});
 

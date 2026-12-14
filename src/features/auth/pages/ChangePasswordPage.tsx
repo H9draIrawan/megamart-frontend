@@ -7,7 +7,6 @@ import AuthField from "../components/AuthField";
 import AuthMain from "../components/AuthMain";
 import useChangePassword from "../hooks/user-change-password";
 import { useLocation } from "react-router-dom";
-import { Input } from "@/components/ui/input";
 
 function ChangePasswordPage() {
 	const { state } = useLocation();
@@ -16,7 +15,7 @@ function ChangePasswordPage() {
 		control,
 		formState: { isSubmitting },
 		serverError,
-	} = useChangePassword();
+	} = useChangePassword(state);
 	return (
 		<div className="min-h-screen bg-(--bg-primary) text-(--text-primary) transition-colors">
 			<Header />
@@ -34,21 +33,14 @@ function ChangePasswordPage() {
 				<form className="mt-7 space-y-5" noValidate onSubmit={handleSubmit}>
 					<Controller
 						control={control}
-						name="changeToken"
-						defaultValue={state}
-						render={({ field }) => <Input {...field} type="hidden" />}
-					/>
-
-					<Controller
-						control={control}
 						name="password"
 						render={({ field, fieldState }) => (
 							<AuthField
 								id="new-password"
 								name={field.name}
-								label="Password"
+								label="New Password"
 								type="password"
-								placeholder="Create a password"
+								placeholder="Enter new password"
 								field={field}
 								error={fieldState.error?.message}
 							/>
@@ -61,9 +53,9 @@ function ChangePasswordPage() {
 							<AuthField
 								id="confirm-password"
 								name={field.name}
-								label="Password"
+								label="Confirm Password"
 								type="password"
-								placeholder="Create a password"
+								placeholder="Enter confirm password"
 								field={field}
 								error={fieldState.error?.message}
 							/>

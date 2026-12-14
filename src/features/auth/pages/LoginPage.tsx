@@ -55,7 +55,7 @@ function LoginPage() {
 								name={field.name}
 								label="Password"
 								type="password"
-								placeholder="Create a password"
+								placeholder="Enter your password"
 								field={field}
 								error={fieldState.error?.message}
 							/>
