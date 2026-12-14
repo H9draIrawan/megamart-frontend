@@ -1,7 +1,8 @@
 import LoginPage from "../pages/LoginPage";
 import RegisterPage from "../pages/RegisterPage";
-import ActivatePage from "../pages/ActivatePage";
-import PasswordPage from "../pages/PasswordPage";
+import ChooseUserPage from "../pages/ChooseUserPage";
+import ChangePasswordPage from "../pages/ChangePasswordPage";
+import VerificationPage from "../pages/VerificationPage";
 
 export const authRoutes = [
 	{
@@ -13,11 +14,15 @@ export const authRoutes = [
 		element: <LoginPage />,
 	},
 	{
-		path: "activate",
-		element: <ActivatePage />,
+		path: "choose-user",
+		element: <ChooseUserPage />,
 	},
 	{
-		path: "password",
-		element: <PasswordPage />,
+		path: "verification",
+		element: <VerificationPage />,
+	},
+	{
+		path: "change-password",
+		element: <ChangePasswordPage />,
 	},
 ];

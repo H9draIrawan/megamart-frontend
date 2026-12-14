@@ -2,14 +2,16 @@ import { useState } from "react";
 import { useForm, type FieldErrors, type Resolver } from "react-hook-form";
 import { authService } from "../services/authService";
 import authValidator from "../validators/auth.validator";
+import { useNavigate } from "react-router-dom";
 
 type formValues = {
-	email: string;
-	purpose: string;
+	password: string;
+	confirmPassword: string;
+	changeToken: string;
 };
 
 const resolver: Resolver<formValues> = (values) => {
-	const { error, value } = authValidator.verifyOtpSchema.validate(values, {
+	const { error, value } = authValidator.changePasswordSchema.validate(values, {
 		abortEarly: false,
 	});
 
@@ -26,10 +28,12 @@ const resolver: Resolver<formValues> = (values) => {
 			message: detail.message,
 		};
 
-		if (field === "email" && !errors.email) {
-			errors.email = fieldError;
-		} else if (field === "purpose" && !errors.purpose) {
-			errors.purpose = fieldError;
+		if (field === "password" && !errors.password) {
+			errors.password = fieldError;
+		} else if (field === "confirmPassword" && !errors.confirmPassword) {
+			errors.confirmPassword = fieldError;
+		} else if (field === "changeToken" && !errors.changeToken) {
+			errors.changeToken = fieldError;
 		}
 	}
 
@@ -38,13 +42,15 @@ const resolver: Resolver<formValues> = (values) => {
 
 const useChangePassword = () => {
 	const [serverError, setServerError] = useState<string | null>(null);
+	const navigate = useNavigate();
 	const form = useForm<formValues>({
 		resolver: resolver,
 		mode: "onChange",
 		reValidateMode: "onChange",
 		defaultValues: {
-			email: "",
-			purpose: "",
+			password: "",
+			confirmPassword: "",
+			changeToken: "",
 		},
 	});
 
@@ -52,6 +58,7 @@ const useChangePassword = () => {
 		setServerError(null);
 		try {
 			await authService.changePassword(values);
+			navigate("/auth/login");
 		} catch (error) {
 			const message =
 				error instanceof Error

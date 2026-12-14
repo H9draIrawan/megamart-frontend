@@ -1,11 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-	useForm,
-	useFormState,
-	type FieldErrors,
-	type Resolver,
-} from "react-hook-form";
+import { useForm, type FieldErrors, type Resolver } from "react-hook-form";
 import { authService } from "../services/authService";
 import authValidator from "../validators/auth.validator";
 
@@ -58,9 +53,6 @@ const useLogin = () => {
 			rememberMe: false,
 		},
 	});
-	const { isSubmitting } = useFormState({
-		control: form.control,
-	});
 
 	const handleSubmit = form.handleSubmit(async (values) => {
 		setServerError(null);
@@ -72,7 +64,7 @@ const useLogin = () => {
 					? error.message
 					: "An unexpected error occurred.";
 			if (message === "User not active") {
-				navigate("/auth/activate", { state: "activate-user" });
+				navigate("/auth/choose-user", { state: "activate-user" });
 				return;
 			}
 			setServerError(message);
@@ -82,7 +74,6 @@ const useLogin = () => {
 	return {
 		...form,
 		handleSubmit,
-		isSubmitting,
 		serverError,
 	};
 };

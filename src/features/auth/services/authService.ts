@@ -26,22 +26,15 @@ export const authService = {
 		});
 	},
 
-	activate(data: Record<string, unknown>) {
-		return requestApi("/activate", {
-			method: "POST",
-			data,
-		});
-	},
-
 	verifyOtp(data: Record<string, unknown>) {
-		return requestApi("/password/verify-otp", {
+		return requestApi("/verify-otp", {
 			method: "POST",
 			data,
 		});
 	},
 
 	changePassword(data: Record<string, unknown>) {
-		return requestApi("/password/change-password", {
+		return requestApi("/change-password", {
 			method: "POST",
 			data,
 		});

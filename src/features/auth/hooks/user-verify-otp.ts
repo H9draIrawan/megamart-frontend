@@ -2,13 +2,13 @@ import { useState } from "react";
 import { useForm, type FieldErrors, type Resolver } from "react-hook-form";
 import { authService } from "../services/authService";
 import authValidator from "../validators/auth.validator";
+import { useNavigate } from "react-router-dom";
 
 type formValues = {
-	email: string;
-	purpose: string;
+	otp: string;
 };
 
-const resendOtpResolver: Resolver<formValues> = (values) => {
+const resolver: Resolver<formValues> = (values) => {
 	const { error, value } = authValidator.verifyOtpSchema.validate(values, {
 		abortEarly: false,
 	});
@@ -26,10 +26,8 @@ const resendOtpResolver: Resolver<formValues> = (values) => {
 			message: detail.message,
 		};
 
-		if (field === "email" && !errors.email) {
-			errors.email = fieldError;
-		} else if (field === "purpose" && !errors.purpose) {
-			errors.purpose = fieldError;
+		if (field === "otp" && !errors.otp) {
+			errors.otp = fieldError;
 		}
 	}
 
@@ -38,20 +36,25 @@ const resendOtpResolver: Resolver<formValues> = (values) => {
 
 const useVerifyOtp = () => {
 	const [serverError, setServerError] = useState<string | null>(null);
+	const navigate = useNavigate();
 	const form = useForm<formValues>({
-		resolver: resendOtpResolver,
+		resolver: resolver,
 		mode: "onChange",
 		reValidateMode: "onChange",
 		defaultValues: {
-			email: "",
-			purpose: "",
+			otp: "",
 		},
 	});
 
 	const handleSubmit = form.handleSubmit(async (values) => {
 		setServerError(null);
 		try {
-			await authService.verifyOtp(values);
+			const response = await authService.verifyOtp(values);
+			if (response?.data?.changeToken) {
+				navigate("/auth/change-password", {
+					state: response.data.changeToken,
+				});
+			} else navigate("/auth/login");
 		} catch (error) {
 			const message =
 				error instanceof Error

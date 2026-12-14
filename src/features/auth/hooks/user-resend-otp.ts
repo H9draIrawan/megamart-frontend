@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useForm, type FieldErrors, type Resolver } from "react-hook-form";
 import { authService } from "../services/authService";
 import authValidator from "../validators/auth.validator";
+import { useNavigate } from "react-router-dom";
 
 type formValues = {
 	email: string;
@@ -38,6 +39,7 @@ const resolver: Resolver<formValues> = (values) => {
 
 const useResendOtp = () => {
 	const [serverError, setServerError] = useState<string | null>(null);
+	const navigate = useNavigate();
 	const form = useForm<formValues>({
 		resolver: resolver,
 		mode: "onChange",
@@ -52,6 +54,7 @@ const useResendOtp = () => {
 		setServerError(null);
 		try {
 			await authService.resendOtp(values);
+			navigate("/auth/verification");
 		} catch (error) {
 			const message =
 				error instanceof Error

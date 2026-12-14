@@ -11,7 +11,12 @@ import AuthSwitchLink from "../components/AuthSwitchLink";
 import useLogin from "../hooks/use-login";
 
 function LoginPage() {
-	const { handleSubmit, control, isSubmitting, serverError } = useLogin();
+	const {
+		handleSubmit,
+		control,
+		formState: { isSubmitting },
+		serverError,
+	} = useLogin();
 
 	return (
 		<div className="min-h-screen bg-(--bg-primary) text-(--text-primary) transition-colors">
@@ -58,7 +63,7 @@ function LoginPage() {
 					/>
 					<div className="flex justify-between gap-4 text-sm font-medium">
 						<Link
-							to="/auth/activate"
+							to="/auth/choose-user"
 							state={"change-password"}
 							className="text-[#4a67c7] hover:underline"
 						>
