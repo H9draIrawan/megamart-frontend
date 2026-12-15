@@ -17,7 +17,7 @@ function ProductHeader() {
 		<Breadcrumb className="py-3 text-sm text-gray-500">
 			<BreadcrumbList className="gap-2">
 				<BreadcrumbItem>
-					<BreadcrumbLink href="/">Beranda</BreadcrumbLink>
+					<BreadcrumbLink href="/">Home</BreadcrumbLink>
 				</BreadcrumbItem>
 				{segments.map((segment, index) => {
 					const label = decodeURIComponent(segment)

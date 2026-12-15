@@ -9,21 +9,33 @@ import {
 	BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { useLocation } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { LogOut } from "lucide-react";
+import { authService } from "@/services/authService";
+import { useDispatch } from "react-redux";
+import { resetUser } from "@/stores/userSlice";
 
 function DashboardHeader() {
+	const dispatch = useDispatch();
 	const { pathname } = useLocation();
 	const segments = pathname.split("/").filter(Boolean);
-	const dashboardSegments = segments[0] === "dashboard" ? segments.slice(1) : segments;
+	const dashboardSegments =
+		segments[0] === "dashboard" ? segments.slice(1) : segments;
+
+	const handleLogout = async () => {
+		await authService.logout();
+		dispatch(resetUser());
+	};
 
 	return (
-		<header className="flex h-7 items-center gap-2 text-[9px] text-[#8c8c8c] sm:gap-5">
+		<header className="flex h-7 items-center gap-2 text-[9px] text-gray-600 sm:gap-5">
 			<SidebarTrigger className="size-7 shrink-0" />
 			<Breadcrumb>
-				<BreadcrumbList className="gap-2 text-[9px] text-[#8c8c8c]">
+				<BreadcrumbList className="gap-2 text-[9px] text-gray-600">
 					<BreadcrumbItem>
 						<BreadcrumbLink
 							href="/dashboard/overview"
-							className="text-[#8c8c8c]"
+							className="text-gray-600"
 						>
 							Dashboards
 						</BreadcrumbLink>
@@ -39,21 +51,16 @@ function DashboardHeader() {
 
 						return (
 							<Fragment key={href}>
-								<BreadcrumbSeparator className="text-[#8c8c8c]">
+								<BreadcrumbSeparator className="text-gray-300">
 									/
 								</BreadcrumbSeparator>
 								<BreadcrumbItem>
 									{isCurrent ? (
-										<BreadcrumbPage className="font-medium text-[#222]">
+										<BreadcrumbPage className="font-medium text-gray-900">
 											{label}
 										</BreadcrumbPage>
 									) : (
-										<BreadcrumbLink
-											href={href}
-											className="text-[#8c8c8c]"
-										>
-											{label}
-										</BreadcrumbLink>
+										<BreadcrumbLink href={href}>{label}</BreadcrumbLink>
 									)}
 								</BreadcrumbItem>
 							</Fragment>
@@ -61,6 +68,14 @@ function DashboardHeader() {
 					})}
 				</BreadcrumbList>
 			</Breadcrumb>
+			<Button
+				variant="ghost"
+				className="ml-auto h-auto rounded-full px-2 text-[9px] text-gray-600 hover:bg-slate-50 sm:px-3"
+				onClick={handleLogout}
+			>
+				<LogOut className="text-sky-500" />
+				<span className="hidden sm:inline">Logout</span>
+			</Button>
 		</header>
 	);
 }

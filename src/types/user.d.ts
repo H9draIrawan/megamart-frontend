@@ -1,10 +1,10 @@
 export type User = {
-	id?: string;
+	_id?: string;
 	username?: string;
 	email?: string;
 	phone?: string;
 	avatar?: string;
-	role?: "customer" | "admin";
+	role?: string;
 	createdAt?: Date;
 	updatedAt?: Date;
 };

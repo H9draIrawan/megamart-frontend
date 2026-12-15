@@ -8,6 +8,7 @@ import NotFound from "../pages/NotFound";
 import { BootstrapRoutes } from "./BootstrapRoutes";
 import { ProtectedRoutes } from "./ProtectedRoutes";
 import { PublicRoutes } from "./PublicRoutes";
+import { profileRoutes } from "@/features/profile/routes/profileRoutes";
 
 export const AppRoutes = createBrowserRouter([
 	{
@@ -40,6 +41,10 @@ export const AppRoutes = createBrowserRouter([
 					{
 						path: "carts",
 						children: [...cartRoutes],
+					},
+					{
+						path: "profile",
+						children: [...profileRoutes],
 					},
 					{
 						path: "dashboard",

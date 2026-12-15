@@ -14,7 +14,7 @@ function useAuth() {
 		const loadUser = async () => {
 			try {
 				const result = await userService.getUserByMe();
-				if (isMounted) dispatch(loadedUser(result));
+				if (isMounted) dispatch(loadedUser(result?.data));
 			} catch (error) {
 				if (isMounted) setError(error);
 			} finally {

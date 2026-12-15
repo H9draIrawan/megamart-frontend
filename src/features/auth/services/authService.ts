@@ -15,10 +15,6 @@ export const authService = {
 		});
 	},
 
-	logout(): Promise<void> {
-		return requestApi("/logout", { method: "POST" });
-	},
-
 	resendOtp(data: Record<string, unknown>) {
 		return requestApi("/resend-otp", {
 			method: "POST",
