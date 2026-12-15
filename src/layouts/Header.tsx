@@ -40,7 +40,7 @@ function Header() {
 						<Button
 							variant="ghost"
 							className="ml-auto h-auto rounded-full px-2 text-xs text-gray-600 hover:bg-slate-50 sm:px-3"
-							onClick={() => navigate("/profile")}
+							onClick={() => navigate("/settings")}
 						>
 							<CircleUserRound className="size-5 text-sky-500" />
 							<span className="hidden sm:inline">{user.username}</span>
