@@ -7,7 +7,7 @@ import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
 import FormDetails from "../components/FormDetails";
 import FormField from "../components/FormField";
-import UploadField from "../components/UploadField";
+import AvatarField from "../components/AvatarField";
 
 function UpdateProductPage() {
 	return (
@@ -109,7 +109,7 @@ function UpdateProductPage() {
 								/>
 							</FormField>
 
-							<UploadField
+							<AvatarField
 								id="product-image"
 								name="image"
 								label="Product Image"

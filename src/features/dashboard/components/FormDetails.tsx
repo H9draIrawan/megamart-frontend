@@ -21,7 +21,7 @@ function FormDetails({
 			<div className="flex justify-end pt-1 sm:justify-start">
 				<Button
 					type="submit"
-					className="h-8 rounded-full bg-blue-600 px-5 text-[10px] font-medium text-white hover:bg-blue-700"
+					className="h-8 rounded-full bg-blue-600 px-5 text-sm font-medium text-white hover:bg-blue-700"
 				>
 					{submitLabel}
 				</Button>

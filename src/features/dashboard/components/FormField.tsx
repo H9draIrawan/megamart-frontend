@@ -14,7 +14,7 @@ function FormField({ id, label, children, icon: Icon }: FormFieldProps) {
 		<div className="space-y-1">
 			<Label
 				htmlFor={id}
-				className="block text-[9px] font-medium text-slate-500"
+				className="block text-[10px] font-medium text-slate-500"
 			>
 				{label}
 			</Label>

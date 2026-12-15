@@ -3,8 +3,13 @@ export type User = {
 	username?: string;
 	email?: string;
 	phone?: string;
+	address?: string;
+	city?: string;
+	postal_code?: string;
+	country_code?: string;
 	avatar?: string;
 	role?: string;
+	status?: string;
 	createdAt?: Date;
 	updatedAt?: Date;
 };

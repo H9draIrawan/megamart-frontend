@@ -1,21 +1,22 @@
+import { Input } from "@/components/ui/input";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { Textarea } from "@/components/ui/textarea";
 import {
-	Globe2,
+	BuildingComplex,
+	Globe,
 	KeyRound,
-	MapPin,
 	Mail,
+	Map,
 	Phone,
 	ShieldCheck,
 	UserRound,
 } from "lucide-react";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
 import FormDetails from "../components/FormDetails";
 import FormField from "../components/FormField";
-import UploadField from "../components/UploadField";
+import AvatarField from "../components/AvatarField";
 
 function CreateUserPage() {
 	return (
@@ -40,7 +41,7 @@ function CreateUserPage() {
 											name="username"
 											autoComplete="username"
 											placeholder="Enter username"
-											className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+											className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
 										/>
 									</FormField>
 
@@ -51,7 +52,7 @@ function CreateUserPage() {
 											type="email"
 											autoComplete="email"
 											placeholder="Enter email address"
-											className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+											className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
 										/>
 									</FormField>
 
@@ -62,19 +63,16 @@ function CreateUserPage() {
 											type="password"
 											autoComplete="new-password"
 											placeholder="Enter password"
-											className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+											className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
 										/>
 									</FormField>
 								</div>
 
-								<UploadField
-									id="avatar"
-									name="avatar"
-									label="Avatar"
-									accept="image/*"
-									helperText="PNG, JPG, or WEBP"
-									dropzoneClassName="min-h-40"
-								/>
+								<div className="flex min-h-24 flex-col sm:min-h-0">
+									<div className="flex flex-1 items-center justify-center">
+										<AvatarField displayName={"?"} />
+									</div>
+								</div>
 							</div>
 
 							<FormField id="address" label="Address">
@@ -83,41 +81,41 @@ function CreateUserPage() {
 									name="address"
 									autoComplete="street-address"
 									placeholder="Enter street address"
-									className="min-h-16 resize-y rounded-lg border-slate-200 text-[10px] shadow-none placeholder:text-slate-400"
+									className="min-h-16 resize-y rounded-lg border-slate-200 text-sm shadow-none placeholder:text-slate-400"
 								/>
 							</FormField>
 
 							<div className="grid gap-3 sm:grid-cols-2">
-								<FormField id="city" label="City" icon={MapPin}>
+								<FormField id="city" label="City" icon={BuildingComplex}>
 									<Input
 										id="city"
 										name="city"
 										autoComplete="address-level2"
 										placeholder="Enter city"
-										className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+										className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
 									/>
 								</FormField>
-								<FormField id="postal-code" label="Postal Code">
+								<FormField id="postal-code" label="Postal Code" icon={Map}>
 									<Input
 										id="postal-code"
 										name="postalCode"
 										autoComplete="postal-code"
 										placeholder="Enter postal code"
-										className="h-9 rounded-lg border-slate-200 text-[10px] shadow-none placeholder:text-slate-400"
+										className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
 									/>
 								</FormField>
 							</div>
 
 							<div className="grid gap-3 sm:grid-cols-2">
-								<FormField id="country-code" label="Country Code" icon={Globe2}>
+								<FormField id="country-code" label="Country Code" icon={Globe}>
 									<Input
 										id="country-code"
 										name="countryCode"
 										type="tel"
 										inputMode="tel"
-										placeholder="e.g. +62"
+										placeholder="Enter country code"
 										maxLength={5}
-										className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+										className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
 									/>
 								</FormField>
 								<FormField id="phone-number" label="Phone Number" icon={Phone}>
@@ -127,7 +125,7 @@ function CreateUserPage() {
 										type="tel"
 										autoComplete="tel-national"
 										placeholder="Enter phone number"
-										className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+										className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
 									/>
 								</FormField>
 							</div>
@@ -137,7 +135,7 @@ function CreateUserPage() {
 									id="role"
 									name="role"
 									defaultValue=""
-									className="h-9 w-full appearance-none rounded-lg border border-slate-200 bg-transparent pl-8 pr-3 text-[10px] text-slate-500 outline-none transition focus-visible:border-blue-400 focus-visible:ring-3 focus-visible:ring-blue-500/15"
+									className="h-9 w-full appearance-none rounded-lg border border-slate-200 bg-transparent pl-8 pr-3 text-sm text-slate-500 outline-none transition focus-visible:border-blue-400 focus-visible:ring-3 focus-visible:ring-blue-500/15"
 								>
 									<option value="" disabled>
 										Select a role
