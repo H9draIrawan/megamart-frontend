@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
 	Breadcrumb,
 	BreadcrumbItem,
@@ -17,17 +17,17 @@ function ProductHeader() {
 		<Breadcrumb className="py-3 text-sm text-gray-500">
 			<BreadcrumbList className="gap-2">
 				<BreadcrumbItem>
-					<BreadcrumbLink href="/">Home</BreadcrumbLink>
+					<BreadcrumbLink render={<Link to={"/"} />}>Home</BreadcrumbLink>
 				</BreadcrumbItem>
 				{segments.map((segment, index) => {
 					const label = decodeURIComponent(segment)
 						.replace(/[-_]/g, " ")
 						.replace(/\b\w/g, (letter) => letter.toUpperCase());
-					const href = `/${segments.slice(0, index + 1).join("/")}`;
+					const path = `/${segments.slice(0, index + 1).join("/")}`;
 					const isCurrent = index === segments.length - 1;
 
 					return (
-						<Fragment key={href}>
+						<Fragment key={path}>
 							<BreadcrumbSeparator className="text-gray-300">
 								/
 							</BreadcrumbSeparator>
@@ -37,7 +37,9 @@ function ProductHeader() {
 										{label}
 									</BreadcrumbPage>
 								) : (
-									<BreadcrumbLink href={href}>{label}</BreadcrumbLink>
+									<BreadcrumbLink render={<Link to={path} />}>
+										{label}
+									</BreadcrumbLink>
 								)}
 							</BreadcrumbItem>
 						</Fragment>

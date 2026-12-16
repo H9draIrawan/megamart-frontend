@@ -8,7 +8,7 @@ import {
 	BreadcrumbPage,
 	BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { LogOut } from "lucide-react";
 import { authService } from "@/services/authService";
@@ -28,13 +28,13 @@ function DashboardHeader() {
 	};
 
 	return (
-		<header className="flex h-7 items-center gap-2 text-[9px] text-gray-600 sm:gap-5">
+		<header className="flex h-7 items-center gap-2 text-sm text-gray-600 sm:gap-5">
 			<SidebarTrigger className="size-7 shrink-0" />
 			<Breadcrumb>
-				<BreadcrumbList className="gap-2 text-[9px] text-gray-600">
+				<BreadcrumbList className="gap-2 text-sm text-gray-600">
 					<BreadcrumbItem>
 						<BreadcrumbLink
-							href="/dashboard/overview"
+							render={<Link to={"/dashboard/overview"} />}
 							className="text-gray-600"
 						>
 							Dashboards
@@ -44,13 +44,13 @@ function DashboardHeader() {
 						const label = decodeURIComponent(segment)
 							.replace(/[-_]/g, " ")
 							.replace(/\b\w/g, (letter) => letter.toUpperCase());
-						const href = `/dashboard/${dashboardSegments
+						const path = `/dashboard/${dashboardSegments
 							.slice(0, index + 1)
 							.join("/")}`;
 						const isCurrent = index === dashboardSegments.length - 1;
 
 						return (
-							<Fragment key={href}>
+							<Fragment key={path}>
 								<BreadcrumbSeparator className="text-gray-300">
 									/
 								</BreadcrumbSeparator>
@@ -60,7 +60,9 @@ function DashboardHeader() {
 											{label}
 										</BreadcrumbPage>
 									) : (
-										<BreadcrumbLink href={href}>{label}</BreadcrumbLink>
+										<BreadcrumbLink render={<Link to={path} />}>
+											{label}
+										</BreadcrumbLink>
 									)}
 								</BreadcrumbItem>
 							</Fragment>
@@ -70,7 +72,7 @@ function DashboardHeader() {
 			</Breadcrumb>
 			<Button
 				variant="ghost"
-				className="ml-auto h-auto rounded-full px-2 text-[9px] text-gray-600 hover:bg-slate-50 sm:px-3"
+				className="ml-auto h-auto rounded-full px-2 text-sm text-gray-600 hover:bg-slate-50 sm:px-3"
 				onClick={handleLogout}
 			>
 				<LogOut className="text-sky-500" />

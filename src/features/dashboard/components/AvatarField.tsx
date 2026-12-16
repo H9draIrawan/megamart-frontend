@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { Trash, Upload } from "lucide-react";
+import { Trash, Upload, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-interface AvatarFieldProps {
-	displayName: string;
-}
-
-function AvatarField({ displayName }: AvatarFieldProps) {
+function AvatarField() {
 	const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
 
@@ -42,7 +38,7 @@ function AvatarField({ displayName }: AvatarFieldProps) {
 					/>
 				) : (
 					<div className="flex size-full items-center justify-center rounded-full bg-slate-900 text-4xl font-bold text-white">
-						{displayName.charAt(0).toUpperCase()}
+						<UserRound className="size-14" role="img" aria-label={"Avatar"} />
 					</div>
 				)}
 			</div>

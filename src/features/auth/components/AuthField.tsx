@@ -15,7 +15,6 @@ interface AuthFieldProps<
 	label: string;
 	type?: HTMLInputTypeAttribute;
 	name?: string;
-	autoComplete?: string;
 	placeholder?: string;
 	field?: ControllerRenderProps<TFieldValues, TName>;
 	error?: string;

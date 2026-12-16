@@ -1,6 +1,4 @@
-import { Input } from "@/components/ui/input";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { Textarea } from "@/components/ui/textarea";
 import {
 	BuildingComplex,
 	Globe,
@@ -14,139 +12,219 @@ import {
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
-import FormDetails from "../components/FormDetails";
 import FormField from "../components/FormField";
 import AvatarField from "../components/AvatarField";
+import DashboardMain from "../components/DashboardMain";
+import useCreateUser from "../hooks/use-create-user";
+import { Button } from "@/components/ui/button";
+import { Controller } from "react-hook-form";
 
 function CreateUserPage() {
+	const {
+		handleSubmit,
+		control,
+		formState: { isSubmitting },
+		serverError,
+	} = useCreateUser();
+
 	return (
 		<SidebarProvider className="min-h-screen bg-[#f5f5f5]">
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />
-				<main className="flex-1">
-					<div className="mb-3 flex items-center gap-2">
-						<h1 className="text-[12px] font-semibold text-[#252525]">
-							Add Users
-						</h1>
-					</div>
-
-					<section className="border border-slate-100 bg-white p-3 shadow-sm sm:p-4">
-						<FormDetails submitLabel="Create User">
-							<div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(200px,0.8fr)]">
-								<div className="space-y-3">
-									<FormField id="username" label="Username" icon={UserRound}>
-										<Input
+				<DashboardMain title="Add Users">
+					<form
+						className="space-y-3 px-1 pb-1 pt-4 sm:px-2"
+						noValidate
+						onSubmit={handleSubmit}
+					>
+						<div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(200px,0.8fr)]">
+							<div className="space-y-3">
+								<Controller
+									control={control}
+									name="username"
+									render={({ field, fieldState }) => (
+										<FormField
 											id="username"
+											label="Username"
+											icon={UserRound}
 											name="username"
-											autoComplete="username"
 											placeholder="Enter username"
-											className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
+											field={field}
+											error={fieldState.error?.message}
 										/>
-									</FormField>
-
-									<FormField id="email" label="Email" icon={Mail}>
-										<Input
-											id="email"
-											name="email"
-											type="email"
-											autoComplete="email"
-											placeholder="Enter email address"
-											className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
-										/>
-									</FormField>
-
-									<FormField id="password" label="Password" icon={KeyRound}>
-										<Input
-											id="password"
-											name="password"
-											type="password"
-											autoComplete="new-password"
-											placeholder="Enter password"
-											className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
-										/>
-									</FormField>
-								</div>
-
-								<div className="flex min-h-24 flex-col sm:min-h-0">
-									<div className="flex flex-1 items-center justify-center">
-										<AvatarField displayName={"?"} />
-									</div>
-								</div>
-							</div>
-
-							<FormField id="address" label="Address">
-								<Textarea
-									id="address"
-									name="address"
-									autoComplete="street-address"
-									placeholder="Enter street address"
-									className="min-h-16 resize-y rounded-lg border-slate-200 text-sm shadow-none placeholder:text-slate-400"
+									)}
 								/>
-							</FormField>
+								<Controller
+									control={control}
+									name="email"
+									render={({ field, fieldState }) => (
+										<FormField
+											id="email"
+											label="Email"
+											icon={Mail}
+											name="email"
+											placeholder="Enter email"
+											field={field}
+											error={fieldState.error?.message}
+										/>
+									)}
+								/>
 
-							<div className="grid gap-3 sm:grid-cols-2">
-								<FormField id="city" label="City" icon={BuildingComplex}>
-									<Input
+								<Controller
+									control={control}
+									name="password"
+									render={({ field, fieldState }) => (
+										<FormField
+											id="password"
+											label="Password"
+											icon={KeyRound}
+											name="password"
+											placeholder="Enter password"
+											field={field}
+											error={fieldState.error?.message}
+										/>
+									)}
+								/>
+							</div>
+
+							<div className="flex min-h-24 flex-col sm:min-h-0">
+								<div className="flex flex-1 items-center justify-center">
+									<AvatarField />
+								</div>
+							</div>
+						</div>
+
+						<Controller
+							control={control}
+							name="address"
+							render={({ field, fieldState }) => (
+								<FormField
+									id="address"
+									label="Address"
+									name="address"
+									placeholder="Enter address"
+									field={field}
+									error={fieldState.error?.message}
+									textarea
+								/>
+							)}
+						/>
+
+						<div className="grid gap-3 sm:grid-cols-2">
+							<Controller
+								control={control}
+								name="city"
+								render={({ field, fieldState }) => (
+									<FormField
 										id="city"
+										label="City"
+										icon={BuildingComplex}
 										name="city"
-										autoComplete="address-level2"
 										placeholder="Enter city"
-										className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
+										field={field}
+										error={fieldState.error?.message}
 									/>
-								</FormField>
-								<FormField id="postal-code" label="Postal Code" icon={Map}>
-									<Input
-										id="postal-code"
-										name="postalCode"
-										autoComplete="postal-code"
+								)}
+							/>
+							<Controller
+								control={control}
+								name="postalCode"
+								render={({ field, fieldState }) => (
+									<FormField
+										id="postal code"
+										label="Postal Code"
+										icon={Map}
+										name="postal code"
 										placeholder="Enter postal code"
-										className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
+										field={field}
+										error={fieldState.error?.message}
 									/>
-								</FormField>
-							</div>
+								)}
+							/>
+						</div>
 
-							<div className="grid gap-3 sm:grid-cols-2">
-								<FormField id="country-code" label="Country Code" icon={Globe}>
-									<Input
-										id="country-code"
-										name="countryCode"
-										type="tel"
-										inputMode="tel"
+						<div className="grid gap-3 sm:grid-cols-2">
+							<Controller
+								control={control}
+								name="countryCode"
+								render={({ field, fieldState }) => (
+									<FormField
+										id="country code"
+										label="Country Code"
+										icon={Globe}
+										name="country code"
 										placeholder="Enter country code"
-										maxLength={5}
-										className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
+										field={field}
+										error={fieldState.error?.message}
 									/>
-								</FormField>
-								<FormField id="phone-number" label="Phone Number" icon={Phone}>
-									<Input
-										id="phone-number"
-										name="phoneNumber"
-										type="tel"
-										autoComplete="tel-national"
-										placeholder="Enter phone number"
-										className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
-									/>
-								</FormField>
-							</div>
+								)}
+							/>
 
-							<FormField id="role" label="Role" icon={ShieldCheck}>
-								<select
+							<Controller
+								control={control}
+								name="phone"
+								render={({ field, fieldState }) => (
+									<FormField
+										id="phone"
+										label="Phone Number"
+										icon={Phone}
+										type="tel"
+										name="phone"
+										placeholder="Enter phone"
+										field={field}
+										error={fieldState.error?.message}
+									/>
+								)}
+							/>
+						</div>
+
+						<Controller
+							control={control}
+							name="role"
+							render={({ field, fieldState }) => (
+								<FormField
 									id="role"
+									label="Role"
+									icon={ShieldCheck}
 									name="role"
-									defaultValue=""
-									className="h-9 w-full appearance-none rounded-lg border border-slate-200 bg-transparent pl-8 pr-3 text-sm text-slate-500 outline-none transition focus-visible:border-blue-400 focus-visible:ring-3 focus-visible:ring-blue-500/15"
+									field={field}
+									error={fieldState.error?.message}
 								>
-									<option value="" disabled>
-										Select a role
-									</option>
-									<option value="user">User</option>
-									<option value="admin">Admin</option>
-								</select>
-							</FormField>
-						</FormDetails>
-					</section>
-				</main>
+									<select
+										id="role"
+										name="role"
+										value={field.value ?? ""}
+										onChange={field.onChange}
+										onBlur={field.onBlur}
+										ref={field.ref}
+										aria-invalid={Boolean(fieldState.error)}
+										className="h-9 w-full appearance-none rounded-lg border border-slate-200 bg-transparent pl-8 pr-3 text-sm outline-none transition focus-visible:border-blue-400 focus-visible:ring-3 focus-visible:ring-blue-500/15"
+									>
+										<option value="customer">Customer</option>
+										<option value="admin">Admin</option>
+									</select>
+								</FormField>
+							)}
+						/>
+
+						{serverError && (
+							<p role="alert" className="text-sm text-red-600">
+								{serverError}
+							</p>
+						)}
+
+						<div className="flex justify-end pt-1 sm:justify-start">
+							<Button
+								type="submit"
+								disabled={isSubmitting}
+								className="h-8 rounded-full bg-blue-600 px-5 text-sm font-medium text-white hover:bg-blue-700"
+							>
+								{isSubmitting ? "Creating..." : "Create User"}
+							</Button>
+						</div>
+					</form>
+				</DashboardMain>
 				<DashboardFooter />
 			</SidebarInset>
 		</SidebarProvider>

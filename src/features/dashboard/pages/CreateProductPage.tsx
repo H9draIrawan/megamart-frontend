@@ -7,7 +7,6 @@ import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
 import FormDetails from "../components/FormDetails";
 import FormField from "../components/FormField";
-import AvatarField from "../components/AvatarField";
 
 function CreateProductPage() {
 	return (
@@ -105,14 +104,6 @@ function CreateProductPage() {
 									className="min-h-20 resize-y rounded-lg border-slate-200 text-[10px] shadow-none placeholder:text-slate-400"
 								/>
 							</FormField>
-
-							<AvatarField
-								id="product-image"
-								name="image"
-								label="Product Image"
-								accept="image/*"
-								helperText="PNG, JPG, or WEBP"
-							/>
 						</FormDetails>
 					</section>
 				</main>
