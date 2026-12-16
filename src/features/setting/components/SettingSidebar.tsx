@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 
-function ProfileSidebar() {
+function SettingSidebar() {
 	const settingsMenu = [
 		{ label: "Profile", path: "profile" },
 		{ label: "Security", path: "security" },
@@ -32,4 +32,4 @@ function ProfileSidebar() {
 	);
 }
 
-export default ProfileSidebar;
+export default SettingSidebar;

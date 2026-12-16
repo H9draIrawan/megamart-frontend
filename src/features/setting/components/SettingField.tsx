@@ -2,14 +2,14 @@ import type { ReactNode } from "react";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { cn } from "cn";
 
-interface ProfileFieldProps {
+interface SettingFieldProps {
 	id: string;
 	label: string;
 	children: ReactNode;
 	className?: string;
 }
 
-function ProfileField({ id, label, children, className }: ProfileFieldProps) {
+function SettingField({ id, label, children, className }: SettingFieldProps) {
 	return (
 		<Field className={cn("gap-1.5", className)}>
 			<FieldLabel htmlFor={id} className="text-xs font-semibold text-slate-700">
@@ -20,4 +20,4 @@ function ProfileField({ id, label, children, className }: ProfileFieldProps) {
 	);
 }
 
-export default ProfileField;
+export default SettingField;

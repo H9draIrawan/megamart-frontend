@@ -1,9 +1,9 @@
 import useAuth from "@/hooks/use-auth";
 import { LoaderCircle } from "lucide-react";
-import { Navigate, Outlet } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 
 export const BootstrapRoutes = () => {
-	const { isLoading, error } = useAuth();
+	const { isLoading } = useAuth();
 	if (isLoading) {
 		return (
 			<div
@@ -15,9 +15,6 @@ export const BootstrapRoutes = () => {
 			</div>
 		);
 	}
-	// if (error) {
-	// 	return <Navigate to={"/home"} replace />;
-	// }
 
 	return <Outlet />;
 };

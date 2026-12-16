@@ -19,10 +19,7 @@ interface ProfileSettingProps {
 
 function ProfileSetting({ data }: ProfileSettingProps) {
 	return (
-		<form
-			className="space-y-3"
-			onSubmit={(event) => event.preventDefault()}
-		>
+		<form className="space-y-3" onSubmit={(event) => event.preventDefault()}>
 			<div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(200px,0.8fr)]">
 				<div className="space-y-3">
 					<FormField id="profile-username" label="Username" icon={UserRound}>
@@ -91,11 +88,7 @@ function ProfileSetting({ data }: ProfileSettingProps) {
 			</div>
 
 			<div className="grid gap-3 sm:grid-cols-2">
-				<FormField
-					id="profile-country-code"
-					label="Country Code"
-					icon={Globe}
-				>
+				<FormField id="profile-country-code" label="Country Code" icon={Globe}>
 					<Input
 						id="profile-country-code"
 						name="countryCode"
@@ -122,7 +115,7 @@ function ProfileSetting({ data }: ProfileSettingProps) {
 			<div className="flex justify-end pt-1 sm:justify-start">
 				<Button
 					type="submit"
-					className="h-8 rounded-full bg-blue-600 px-5 text-sm font-medium text-white hover:bg-blue-700"
+					className="h-8 rounded-full bg-sky-600 px-5 text-sm font-medium text-white hover:bg-sky-700"
 				>
 					Save
 				</Button>

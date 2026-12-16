@@ -6,7 +6,6 @@ import { useDispatch } from "react-redux";
 function useAuth() {
 	const dispatch = useDispatch();
 	const [isLoading, setIsLoading] = useState(true);
-	const [error, setError] = useState<unknown>(null);
 
 	useEffect(() => {
 		let isMounted = true;
@@ -15,8 +14,6 @@ function useAuth() {
 			try {
 				const result = await userService.getUserByMe();
 				if (isMounted) dispatch(loadedUser(result?.data));
-			} catch (error) {
-				if (isMounted) setError(error);
 			} finally {
 				if (isMounted) setIsLoading(false);
 			}
@@ -28,7 +25,7 @@ function useAuth() {
 		};
 	}, [dispatch]);
 
-	return { isLoading, error };
+	return { isLoading };
 }
 
 export default useAuth;
