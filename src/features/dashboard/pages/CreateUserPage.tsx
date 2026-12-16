@@ -129,7 +129,7 @@ function CreateUserPage() {
 							/>
 							<Controller
 								control={control}
-								name="postalCode"
+								name="postal_code"
 								render={({ field, fieldState }) => (
 									<FormField
 										id="postal code"
@@ -147,7 +147,7 @@ function CreateUserPage() {
 						<div className="grid gap-3 sm:grid-cols-2">
 							<Controller
 								control={control}
-								name="countryCode"
+								name="country_code"
 								render={({ field, fieldState }) => (
 									<FormField
 										id="country code"

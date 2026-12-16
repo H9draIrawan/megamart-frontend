@@ -354,7 +354,9 @@ function ReadUserPage() {
 						data={visibleUsers}
 						getRowKey={(user) => user.id}
 						minWidth="min-w-170"
-						onRowDoubleClick={() => navigate("/dashboard/users/update")}
+						onRowDoubleClick={(user) =>
+							navigate("/dashboard/users/update", { state: user.id })
+						}
 					/>
 					<TablePagination
 						currentPage={currentPage}

@@ -10,7 +10,6 @@ type formValues = {
 };
 
 const resolver: Resolver<formValues> = (values) => {
-	console.log(values)
 	const { error, value } = authValidator.resendOtpSchema.validate(values, {
 		abortEarly: false,
 	});

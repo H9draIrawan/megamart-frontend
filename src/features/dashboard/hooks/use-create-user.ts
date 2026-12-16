@@ -7,11 +7,11 @@ type formValues = {
 	username: string;
 	email: string;
 	password: string;
-	phone : string;
+	phone: string;
 	address: string;
 	city: string;
-	postalCode: string;
-	countryCode: string;
+	postal_code: string;
+	country_code: string;
 	role: string;
 };
 
@@ -39,8 +39,18 @@ const resolver: Resolver<formValues> = (values) => {
 			errors.email = fieldError;
 		} else if (field === "password" && !errors.password) {
 			errors.password = fieldError;
+		} else if (field === "phone" && !errors.phone) {
+			errors.phone = fieldError;
 		} else if (field === "address" && !errors.address) {
 			errors.address = fieldError;
+		} else if (field === "city" && !errors.city) {
+			errors.city = fieldError;
+		} else if (field === "postalCode" && !errors.postal_code) {
+			errors.postal_code = fieldError;
+		} else if (field === "countryCode" && !errors.country_code) {
+			errors.country_code = fieldError;
+		} else if (field === "role" && !errors.role) {
+			errors.role = fieldError;
 		}
 	}
 
@@ -57,6 +67,12 @@ const useCreateUser = () => {
 			username: "",
 			email: "",
 			password: "",
+			phone: "",
+			address: "",
+			city: "",
+			postal_code: "",
+			country_code: "",
+			role: "customer",
 		},
 	});
 
