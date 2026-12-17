@@ -1,4 +1,4 @@
-import type { Key, ReactNode } from "react";
+import type { ReactNode } from "react";
 import {
 	Table,
 	TableBody,
@@ -8,40 +8,24 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 
-export interface TableColumn<T> {
-	key: string;
+type TableColumn<T> = {
 	header: ReactNode;
-	headerClassName?: string;
-	cellClassName?: string;
 	render: (row: T, index: number) => ReactNode;
-}
+};
 
-interface TableListProps<T> {
+type TableListProps<T> = {
 	columns: TableColumn<T>[];
 	data: T[];
-	getRowKey: (row: T, index: number) => Key;
-	minWidth?: string;
-	rowClassName?: string;
 	onRowDoubleClick?: (row: T) => void;
-}
+};
 
-function TableList<T>({
-	columns,
-	data,
-	getRowKey,
-	minWidth = "min-w-190",
-	rowClassName = "h-14.5 border-b border-slate-50 text-slate-800 hover:bg-slate-50/70",
-	onRowDoubleClick,
-}: TableListProps<T>) {
+function TableList<T>({ columns, data }: TableListProps<T>) {
 	return (
-		<Table className={`w-full ${minWidth} border-collapse text-left`}>
+		<Table className="w-full min-w-190 border-collapse text-left">
 			<TableHeader>
 				<TableRow className="h-10 border-b border-slate-100 text-slate-400 hover:bg-transparent">
-					{columns.map((column) => (
-						<TableHead
-							key={column.key}
-							className={`p-0 font-normal ${column.headerClassName ?? ""}`}
-						>
+					{columns.map((column, index) => (
+						<TableHead key={index} className={`p-0 font-normal px-5`}>
 							{column.header}
 						</TableHead>
 					))}
@@ -50,26 +34,11 @@ function TableList<T>({
 			<TableBody>
 				{data.map((row, index) => (
 					<TableRow
-						key={getRowKey(row, index)}
-						className={`${rowClassName}${onRowDoubleClick ? " cursor-pointer" : ""}`}
-						onDoubleClick={(event) => {
-							if (!onRowDoubleClick) return;
-							if (
-								event.target instanceof Element &&
-								event.target.closest(
-									'button, input, select, textarea, a, [role="checkbox"]',
-								)
-							) {
-								return;
-							}
-							onRowDoubleClick(row);
-						}}
+						key={index}
+						className={`h-14 border-b border-slate-50 text-slate-800 hover:bg-slate-50/70 cursor-pointer`}
 					>
-						{columns.map((column) => (
-							<TableCell
-								key={column.key}
-								className={`p-0 whitespace-normal ${column.cellClassName ?? ""}`}
-							>
+						{columns.map((column, index) => (
+							<TableCell key={index} className="p-0 whitespace-normal px-5">
 								{column.render(row, index)}
 							</TableCell>
 						))}

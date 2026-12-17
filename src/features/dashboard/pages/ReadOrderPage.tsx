@@ -136,8 +136,6 @@ const orderColumns: TableColumn<Order>[] = [
 		header: (
 			<Checkbox aria-label="Select all" className="size-3.5 rounded-sm" />
 		),
-		headerClassName: "w-12 px-5",
-		cellClassName: "px-5",
 		render: (order) => (
 			<Checkbox
 				aria-label={`Select ${order.id}`}
@@ -148,14 +146,11 @@ const orderColumns: TableColumn<Order>[] = [
 	{
 		key: "id",
 		header: "Order ID",
-		headerClassName: "w-[13%]",
-		cellClassName: "font-medium",
 		render: (order) => order.id,
 	},
 	{
 		key: "user",
 		header: "User",
-		headerClassName: "w-[19%]",
 		render: (order) => (
 			<div className="flex items-center gap-2.5">
 				<span
@@ -170,19 +165,16 @@ const orderColumns: TableColumn<Order>[] = [
 	{
 		key: "project",
 		header: "Project",
-		headerClassName: "w-[14%]",
 		render: (order) => order.project,
 	},
 	{
 		key: "address",
 		header: "Address",
-		headerClassName: "w-[18%]",
 		render: (order) => order.address,
 	},
 	{
 		key: "date",
 		header: "Date",
-		headerClassName: "w-[15%]",
 		render: (order) => (
 			<span className="flex items-center gap-1.5">
 				<CalendarDays size={13} className="text-slate-500" />
@@ -193,7 +185,6 @@ const orderColumns: TableColumn<Order>[] = [
 	{
 		key: "status",
 		header: "Status",
-		headerClassName: "w-[14%]",
 		render: (order) => (
 			<span
 				className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 ${statusStyles[order.status]}`}
@@ -206,7 +197,6 @@ const orderColumns: TableColumn<Order>[] = [
 	{
 		key: "actions",
 		header: "",
-		headerClassName: "w-9",
 		render: () => (
 			<Button
 				type="button"
@@ -240,21 +230,22 @@ function ReadOrderPage() {
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />
-				<TableSection
+				{/* <TableSection
 					title="Order List"
-					actions={tableActions}
-					searchPlaceholder="Search orders"
-					onSearchChange={(value) => {
-						setSearch(value);
-						setCurrentPage(1);
+					tableToolbarProps={{
+						actions: tableActions,
+						searchPlaceholder: "Search orders",
+						onSearchChange: (value) => {
+							setSearch(value);
+							setCurrentPage(1);
+						},
 					}}
 					columns={orderColumns}
 					data={visibleOrders}
-					getRowKey={(order) => order.id}
 					currentPage={currentPage}
 					pageCount={pageCount}
 					onPageChange={setCurrentPage}
-				/>
+				/> */}
 				<DashboardFooter />
 			</SidebarInset>
 		</SidebarProvider>

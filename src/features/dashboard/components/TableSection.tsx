@@ -1,5 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import TableToolbar from "./TableToolbar";
+import TableList from "./TableList";
+import type { ReactNode } from "react";
 
 type ToolbarFilterField = {
 	key: string;
@@ -29,12 +31,28 @@ type TableToolbarProps = {
 	toolbarFilter?: ToolbarFilter;
 };
 
-type TableSectionProps = {
-	title: string;
-	tableToolbarProps: TableToolbarProps;
+type TableColumn<T> = {
+	header: ReactNode;
+	render: (row: T, index: number) => ReactNode;
 };
 
-function TableSection({ title, tableToolbarProps }: TableSectionProps) {
+type TableListProps<T> = {
+	columns: TableColumn<T>[];
+	data: T[];
+	onRowDoubleClick?: (row: T) => void;
+};
+
+type TableSectionProps<T> = {
+	title: string;
+	tableToolbarProps: TableToolbarProps;
+	tableListProps: TableListProps<T>;
+};
+
+function TableSection<T>({
+	title,
+	tableToolbarProps,
+	tableListProps,
+}: TableSectionProps<T>) {
 	return (
 		<section className="overflow-hidden rounded-[10px] bg-white">
 			<div className="px-5 pt-5 pb-3">
@@ -45,6 +63,11 @@ function TableSection({ title, tableToolbarProps }: TableSectionProps) {
 				searchPlaceholder={tableToolbarProps.searchPlaceholder}
 				onSearchChange={tableToolbarProps.onSearchChange}
 				toolbarFilter={tableToolbarProps.toolbarFilter}
+			/>
+			<TableList
+				columns={tableListProps.columns}
+				data={tableListProps.data}
+				onRowDoubleClick={tableListProps.onRowDoubleClick}
 			/>
 		</section>
 	);

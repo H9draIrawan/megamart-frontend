@@ -1,21 +1,20 @@
-import { useState } from "react";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import {
-	ArrowUpDown,
-	MoreHorizontal,
-	Package,
-	Plus,
-	SlidersHorizontal,
-	Trash2,
+    ArrowUpDown,
+    MoreHorizontal,
+    Package,
+    Plus,
+    SlidersHorizontal,
+    Trash2,
 } from "lucide-react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import type { TableColumn } from "../components/TableList";
-import TableSection from "../components/TableSection";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
+import type { TableColumn } from "../components/TableList";
 
 type ProductStatus = "Active" | "Low stock" | "Out of stock";
 
@@ -118,8 +117,6 @@ const createProductColumns = (
 				className="size-3.5 rounded-sm"
 			/>
 		),
-		headerClassName: "w-12 px-5",
-		cellClassName: "px-5",
 		render: (product) => (
 			<Checkbox
 				aria-label={`Select ${product.name}`}
@@ -130,7 +127,6 @@ const createProductColumns = (
 	{
 		key: "product",
 		header: "Product",
-		headerClassName: "w-[32%]",
 		render: (product) => (
 			<div className="flex items-center gap-2.5">
 				<span className="grid size-8 place-items-center rounded-md bg-slate-100 text-slate-500">
@@ -143,26 +139,21 @@ const createProductColumns = (
 	{
 		key: "category",
 		header: "Category",
-		headerClassName: "w-[18%]",
 		render: (product) => product.category,
 	},
 	{
 		key: "price",
 		header: "Price",
-		headerClassName: "w-[14%]",
-		cellClassName: "font-medium",
 		render: (product) => product.price,
 	},
 	{
 		key: "stock",
 		header: "Stock",
-		headerClassName: "w-[12%]",
 		render: (product) => product.stock,
 	},
 	{
 		key: "status",
 		header: "Status",
-		headerClassName: "w-[16%]",
 		render: (product) => (
 			<span
 				className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 ${statusStyles[product.status]}`}
@@ -175,7 +166,6 @@ const createProductColumns = (
 	{
 		key: "actions",
 		header: "",
-		headerClassName: "w-9",
 		render: (product) => (
 			<div className="flex items-center justify-end gap-1 pr-2">
 				<Button
@@ -237,23 +227,23 @@ function ReadProductPage() {
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />
-				<TableSection
+				{/* <TableSection
 					title="Product List"
-					actions={tableActions}
-					searchPlaceholder="Search products"
-					onSearchChange={(value) => {
-						setSearch(value);
-						setCurrentPage(1);
+					tableToolbarProps={{
+						actions: tableActions,
+						searchPlaceholder: "Search products",
+						onSearchChange: (value) => {
+							setSearch(value);
+							setCurrentPage(1);
+						},
 					}}
 					columns={productColumns}
 					data={visibleProducts}
-					getRowKey={(product) => product.id}
-					minWidth="min-w-170"
 					onRowDoubleClick={() => navigate("/dashboard/products/update")}
 					currentPage={currentPage}
 					pageCount={pageCount}
 					onPageChange={setCurrentPage}
-				/>
+				/> */}
 				<DashboardFooter />
 			</SidebarInset>
 		</SidebarProvider>
