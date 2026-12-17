@@ -9,6 +9,7 @@ import { BootstrapRoutes } from "./BootstrapRoutes";
 import { ProtectedRoutes } from "./ProtectedRoutes";
 import { PublicRoutes } from "./PublicRoutes";
 import { settingRoutes } from "@/features/setting/routes/settingRoutes";
+import { PrivateRoutes } from "./PrivateRoutes";
 
 export const AppRoutes = createBrowserRouter([
 	{
@@ -46,11 +47,12 @@ export const AppRoutes = createBrowserRouter([
 						path: "settings",
 						children: [...settingRoutes],
 					},
-					{
-						path: "dashboard",
-						children: [...dashboardRoutes],
-					},
 				],
+			},
+			{
+				path: "dashboard",
+				element: <PrivateRoutes />,
+				children: [...dashboardRoutes],
 			},
 			{
 				path: "*",

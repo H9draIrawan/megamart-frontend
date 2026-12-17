@@ -4,8 +4,11 @@ import { Navigate, Outlet } from "react-router-dom";
 
 export const ProtectedRoutes = () => {
 	const logIn = useSelector((state: RootState) => state.userReducer.logIn);
+	const user = useSelector((state: RootState) => state.userReducer.user);
 	if (!logIn) {
-		return <Navigate to={"/home"} replace />;
+		return <Navigate to={"/auth/login"} replace />;
+	} else if (logIn && user.role === "admin") {
+		return <Navigate to={"/dashboard"} replace />;
 	}
 
 	return <Outlet />;
