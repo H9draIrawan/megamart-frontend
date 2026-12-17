@@ -12,10 +12,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import type { TableColumn } from "../components/TableList";
-import TableList from "../components/TableList";
-import TablePagination from "../components/TablePagination";
 import TableSection from "../components/TableSection";
-import TableToolbar from "../components/TableToolbar";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
@@ -240,28 +237,23 @@ function ReadProductPage() {
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />
-				<TableSection title="Product List">
-					<TableToolbar
-						actions={tableActions}
-						searchPlaceholder="Search products"
-						onSearchChange={(value) => {
-							setSearch(value);
-							setCurrentPage(1);
-						}}
-					/>
-					<TableList
-						columns={productColumns}
-						data={visibleProducts}
-						getRowKey={(product) => product.id}
-						minWidth="min-w-170"
-						onRowDoubleClick={() => navigate("/dashboard/products/update")}
-					/>
-					<TablePagination
-						currentPage={currentPage}
-						pageCount={pageCount}
-						onPageChange={setCurrentPage}
-					/>
-				</TableSection>
+				<TableSection
+					title="Product List"
+					actions={tableActions}
+					searchPlaceholder="Search products"
+					onSearchChange={(value) => {
+						setSearch(value);
+						setCurrentPage(1);
+					}}
+					columns={productColumns}
+					data={visibleProducts}
+					getRowKey={(product) => product.id}
+					minWidth="min-w-170"
+					onRowDoubleClick={() => navigate("/dashboard/products/update")}
+					currentPage={currentPage}
+					pageCount={pageCount}
+					onPageChange={setCurrentPage}
+				/>
 				<DashboardFooter />
 			</SidebarInset>
 		</SidebarProvider>

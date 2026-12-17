@@ -13,3 +13,12 @@ export type User = {
 	createdAt?: Date;
 	updatedAt?: Date;
 };
+
+export type UserFilter = {
+	search?: string;
+	role?: string;
+	status?: string;
+	page: number;
+	limit: number;
+	sort: string;
+};

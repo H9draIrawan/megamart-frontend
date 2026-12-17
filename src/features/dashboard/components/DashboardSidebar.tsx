@@ -61,7 +61,7 @@ function DashboardSidebar() {
 							<img
 								src={`${env.apiUrl}${user.avatar}`}
 								alt={user.username}
-								className="size-full rounded-full object-cover"
+								className="size-full aspect-square rounded-full object-cover"
 							/>
 						) : (
 							<div className="flex size-full items-center justify-center rounded-full text-sm font-bold">

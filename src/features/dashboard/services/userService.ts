@@ -1,8 +1,18 @@
+import type { UserFilter } from "@/types/user";
 import { requestApi } from "./service";
 
 export const userService = {
-	getAllUsers() {
-		return requestApi("/users", {
+	getAllUsers(filter: UserFilter) {
+		const query = new URLSearchParams({
+			search: String(filter.search),
+			role: String(filter.role),
+			status: String(filter.status),
+			page: String(filter.page),
+			limit: String(filter.limit),
+			sort: String(filter.sort),
+		});
+
+		return requestApi("/users?" + query.toString(), {
 			method: "GET",
 		});
 	},

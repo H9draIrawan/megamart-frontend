@@ -9,10 +9,7 @@ import {
 	SlidersHorizontal,
 } from "lucide-react";
 import type { TableColumn } from "../components/TableList";
-import TableList from "../components/TableList";
-import TablePagination from "../components/TablePagination";
 import TableSection from "../components/TableSection";
-import TableToolbar from "../components/TableToolbar";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
@@ -243,26 +240,21 @@ function ReadOrderPage() {
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />
-				<TableSection title="Order List">
-					<TableToolbar
-						actions={tableActions}
-						searchPlaceholder="Search orders"
-						onSearchChange={(value) => {
-							setSearch(value);
-							setCurrentPage(1);
-						}}
-					/>
-					<TableList
-						columns={orderColumns}
-						data={visibleOrders}
-						getRowKey={(order) => order.id}
-					/>
-					<TablePagination
-						currentPage={currentPage}
-						pageCount={pageCount}
-						onPageChange={setCurrentPage}
-					/>
-				</TableSection>
+				<TableSection
+					title="Order List"
+					actions={tableActions}
+					searchPlaceholder="Search orders"
+					onSearchChange={(value) => {
+						setSearch(value);
+						setCurrentPage(1);
+					}}
+					columns={orderColumns}
+					data={visibleOrders}
+					getRowKey={(order) => order.id}
+					currentPage={currentPage}
+					pageCount={pageCount}
+					onPageChange={setCurrentPage}
+				/>
 				<DashboardFooter />
 			</SidebarInset>
 		</SidebarProvider>
