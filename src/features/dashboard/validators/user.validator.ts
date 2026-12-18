@@ -1,5 +1,17 @@
 import Joi from "joi";
 
+const filterSchema = Joi.object({
+	search: Joi.string().trim().optional(),
+	role: Joi.string().trim().valid("admin", "customer").optional(),
+	status: Joi.string()
+		.trim()
+		.valid("pending", "active", "suspended", "deleted")
+		.optional(),
+	page: Joi.number().min(1).default(1),
+	limit: Joi.number().min(10).max(50).default(10),
+	sort: Joi.string().valid("asc", "desc").default("desc"),
+});
+
 const createSchema = Joi.object({
 	username: Joi.string().trim().min(4).max(16).required(),
 	email: Joi.string().trim().email().required(),
@@ -36,6 +48,7 @@ const updateSchema = Joi.object({
 });
 
 export default {
+	filterSchema,
 	createSchema,
-	updateSchema
+	updateSchema,
 };

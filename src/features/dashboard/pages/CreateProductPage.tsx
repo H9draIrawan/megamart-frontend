@@ -7,6 +7,7 @@ import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
 import FormDetails from "../components/FormDetails";
 import FormField from "../components/FormField";
+import UploadField from "../components/UploadField";
 
 function CreateProductPage() {
 	return (
@@ -28,7 +29,7 @@ function CreateProductPage() {
 									id="product-name"
 									name="name"
 									placeholder="Enter product name"
-									className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+									className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
 								/>
 							</FormField>
 
@@ -38,7 +39,7 @@ function CreateProductPage() {
 										id="sku"
 										name="sku"
 										placeholder="Enter SKU"
-										className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+										className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
 									/>
 								</FormField>
 								<FormField id="category" label="Category" icon={Folder}>
@@ -46,15 +47,33 @@ function CreateProductPage() {
 										id="category"
 										name="category"
 										defaultValue=""
-										className="h-9 w-full appearance-none rounded-lg border border-slate-200 bg-transparent pl-8 pr-3 text-[10px] text-slate-500 outline-none transition focus-visible:border-blue-400 focus-visible:ring-3 focus-visible:ring-blue-500/15"
+										className="h-9 w-full appearance-none rounded-lg border border-slate-200 bg-transparent pl-8 pr-3 text-sm text-slate-500 outline-none transition focus-visible:border-blue-400 focus-visible:ring-3 focus-visible:ring-blue-500/15"
 									>
 										<option value="" disabled>
 											Select a category
 										</option>
-										<option value="Smartphones">Smartphones</option>
-										<option value="Audio">Audio</option>
-										<option value="Wearables">Wearables</option>
-										<option value="Cameras">Cameras</option>
+										<option value="food & drink">Food & Drink </option>
+										<option value="household & kitchen">
+											Household & Kitchen
+										</option>
+										<option value="fashion">Fashion</option>
+										<option value="electronic">Electronic </option>
+										<option value="gadgets & accessories">
+											Gadgets & Accessories
+										</option>
+										<option value="beauty & selfcare">Beauty & Selfcare</option>
+										<option value="health">Health</option>
+										<option value="sports & outdoors">Sports & Outdoors</option>
+										<option value="toys & hobbies">Toys & Hobbies</option>
+										<option value="furniture & decor">Furniture & Decor</option>
+										<option value="books & stationery">
+											Books & Stationery
+										</option>
+										<option value="babies & children">Babies & Children</option>
+										<option value="automotive">Automotive</option>
+										<option value="pet">Pet</option>
+										<option value="office supplies">Office Supplies</option>
+										<option value="other">Other</option>
 									</select>
 								</FormField>
 							</div>
@@ -68,7 +87,7 @@ function CreateProductPage() {
 										min="0"
 										step="0.01"
 										placeholder="Enter price"
-										className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+										className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
 									/>
 								</FormField>
 								<FormField id="discount" label="Discount" icon={Percent}>
@@ -80,7 +99,7 @@ function CreateProductPage() {
 										max="100"
 										step="1"
 										placeholder="Enter discount percentage"
-										className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+										className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
 									/>
 								</FormField>
 								<FormField id="stock" label="Stock" icon={Boxes}>
@@ -91,17 +110,25 @@ function CreateProductPage() {
 										min="0"
 										step="1"
 										placeholder="Enter stock quantity"
-										className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+										className="h-9 rounded-lg border-slate-200 pl-8 text-sm shadow-none placeholder:text-slate-400"
 									/>
 								</FormField>
 							</div>
+
+							<UploadField
+								id="image"
+								name="image"
+								label="Image"
+								helperText="PNG, JPG, or WebP. Maximum 2 MB."
+								accept="image/png,image/jpeg,image/webp"
+							/>
 
 							<FormField id="product-description" label="Description">
 								<Textarea
 									id="product-description"
 									name="description"
 									placeholder="Enter product description"
-									className="min-h-20 resize-y rounded-lg border-slate-200 text-[10px] shadow-none placeholder:text-slate-400"
+									className="min-h-20 resize-y rounded-lg border-slate-200 text-sm shadow-none placeholder:text-slate-400"
 								/>
 							</FormField>
 						</FormDetails>

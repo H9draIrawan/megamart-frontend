@@ -1,0 +1,72 @@
+import Joi from "joi";
+
+const filterSchema = Joi.object({
+	search: Joi.string().trim().optional(),
+	category: Joi.string()
+		.trim()
+		.valid(
+			"food & drink",
+			"household & kitchen",
+			"fashion",
+			"electronic",
+			"gadgets & accessories",
+			"beauty & selfcare",
+			"health",
+			"sports & outdoors",
+			"toys & hobbies",
+			"furniture & decor",
+			"books & stationery",
+			"babies & children",
+			"automotive",
+			"pet",
+			"office supplies",
+			"other",
+		)
+		.optional(),
+	status: Joi.string()
+		.trim()
+		.valid("active", "inactive", "archived", "draft")
+		.optional(),
+	page: Joi.number().min(1).default(1),
+	limit: Joi.number().min(10).max(50).default(10),
+	sort: Joi.string().valid("asc", "desc").default("desc"),
+});
+
+const createSchema = Joi.object({
+	name: Joi.string().trim().min(4).max(16).required(),
+	sku: Joi.string().trim().required(),
+	description: Joi.string().trim().required(),
+	category: Joi.string()
+		.trim()
+		.valid(
+			"food & drink",
+			"household & kitchen",
+			"fashion",
+			"electronic",
+			"gadgets & accessories",
+			"beauty & selfcare",
+			"health",
+			"sports & outdoors",
+			"toys & hobbies",
+			"furniture & decor",
+			"books & stationery",
+			"babies & children",
+			"automotive",
+			"pet",
+			"office supplies",
+			"other",
+		)
+		.required(),
+	stock: Joi.number().min(1).required(),
+	price: Joi.number().min(0).required(),
+	discount: Joi.number().min(0).default(0).required(),
+	status: Joi.string()
+		.trim()
+		.valid("active", "inactive", "archived", "draft")
+		.required(),
+});
+
+export default {
+	filterSchema,
+	createSchema,
+};

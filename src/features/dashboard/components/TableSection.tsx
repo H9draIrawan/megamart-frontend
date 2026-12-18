@@ -1,4 +1,5 @@
 import TableList, { type TableColumn } from "./TableList";
+import TablePagination from "./TablePagination";
 import TableToolbar, {
 	type ToolbarAction,
 	type ToolbarFilter,
@@ -17,16 +18,24 @@ export interface TableListProps<T> {
 	onRowDoubleClick?: (row: T) => void;
 }
 
+export interface TablePaginationProps {
+	currentPage: number;
+	pageCount: number;
+	onPageChange?: (page: number) => void;
+}
+
 interface TableSectionProps<T> {
 	title: string;
 	tableToolbarProps: TableToolbarProps;
 	tableListProps: TableListProps<T>;
+	tablePaginationProps: TablePaginationProps;
 }
 
 function TableSection<T>({
 	title,
 	tableToolbarProps,
 	tableListProps,
+	tablePaginationProps,
 }: TableSectionProps<T>) {
 	return (
 		<section className="overflow-hidden rounded-[10px] bg-white">
@@ -43,6 +52,11 @@ function TableSection<T>({
 				columns={tableListProps.columns}
 				data={tableListProps.data}
 				onRowDoubleClick={tableListProps.onRowDoubleClick}
+			/>
+			<TablePagination
+				currentPage={tablePaginationProps.currentPage}
+				pageCount={tablePaginationProps.pageCount}
+				onPageChange={tablePaginationProps.onPageChange}
 			/>
 		</section>
 	);

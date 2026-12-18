@@ -1,7 +1,13 @@
 export type Product = {
-	id: string;
+	_id: string;
 	name: string;
-	price: string;
-	discount: string;
-	image: string;
+	description: string;
+	category: string;
+	stock: number;
+	price: number;
+	discount: number;
+	image?: string;
+	status: string;
+	createdAt?: Date;
+	updatedAt?: Date;
 };

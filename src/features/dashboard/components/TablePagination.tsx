@@ -17,6 +17,16 @@ function TablePagination({
 	pageCount,
 	onPageChange,
 }: TablePaginationProps) {
+	const visiblePageCount = Math.min(pageCount, 5);
+	const firstVisiblePage = Math.max(
+		1,
+		Math.min(currentPage - 2, pageCount - visiblePageCount + 1),
+	);
+	const visiblePages = Array.from(
+		{ length: visiblePageCount },
+		(_, index) => firstVisiblePage + index,
+	);
+
 	const goToPage = (page: number) => {
 		if (page >= 1 && page <= pageCount) {
 			onPageChange?.(page);
@@ -43,7 +53,7 @@ function TablePagination({
 						<ChevronLeft size={16} />
 					</PaginationLink>
 				</PaginationItem>
-				{Array.from({ length: pageCount }, (_, index) => index + 1).map((page) => (
+				{visiblePages.map((page) => (
 					<PaginationItem key={page}>
 						<PaginationLink
 							isActive={page === currentPage}
