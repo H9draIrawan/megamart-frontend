@@ -8,16 +8,16 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 
-type TableColumn<T> = {
+export interface TableColumn<T> {
 	header: ReactNode;
 	render: (row: T, index: number) => ReactNode;
-};
+}
 
-type TableListProps<T> = {
+interface TableListProps<T> {
 	columns: TableColumn<T>[];
 	data: T[];
 	onRowDoubleClick?: (row: T) => void;
-};
+}
 
 function TableList<T>({ columns, data }: TableListProps<T>) {
 	return (

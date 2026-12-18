@@ -1,5 +1,5 @@
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import type { User, UserFilter } from "@/types/user";
+import type { User } from "@/types/user";
 import {
 	ArrowUpDown,
 	Plus,
@@ -13,68 +13,15 @@ import { Checkbox } from "@/components/ui/checkbox";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
-import TableSection from "../components/TableSection";
+import TableSection, {
+	type TableListProps,
+	type TableToolbarProps,
+} from "../components/TableSection";
+import type { ToolbarAction } from "../components/TableToolbar";
+import type { ToolbarFilterField } from "../components/ToolbarContent";
+import type { TableColumn } from "../components/TableList";
 
-const initialUsers: User[] = [
-	{
-		_id: "USR-2001",
-		username: "Natali Craig",
-		email: "natali.craig@example.com",
-		role: "Admin",
-		status: "Active",
-	},
-	{
-		_id: "USR-2002",
-		username: "Kate Morrison",
-		email: "kate.morrison@example.com",
-		role: "Customer",
-		status: "Active",
-	},
-	{
-		_id: "USR-2003",
-		username: "Drew Cano",
-		email: "drew.cano@example.com",
-		role: "Viewer",
-		status: "Pending",
-	},
-	{
-		_id: "USR-2004",
-		username: "Orlando Diggs",
-		email: "orlando.diggs@example.com",
-		role: "Editor",
-		status: "Active",
-	},
-	{
-		_id: "USR-2005",
-		username: "Andi Lane",
-		email: "andi.lane@example.com",
-		role: "Viewer",
-		status: "Suspended",
-	},
-	{
-		_id: "USR-2006",
-		username: "Mina Patel",
-		email: "mina.patel@example.com",
-		role: "Editor",
-		status: "Active",
-	},
-	{
-		_id: "USR-2007",
-		username: "Rafael Costa",
-		email: "rafael.costa@example.com",
-		role: "Viewer",
-		status: "Pending",
-	},
-	{
-		_id: "USR-2008",
-		username: "Jules Turner",
-		email: "jules.turner@example.com",
-		role: "Admin",
-		status: "Active",
-	},
-];
-
-const columns = [
+const columns: TableColumn<User>[] = [
 	{
 		header: (
 			<Checkbox aria-label="Select all users" className="size-3.5 rounded-sm" />
@@ -145,8 +92,8 @@ const columns = [
 function ReadUserPage() {
 	const navigate = useNavigate();
 	const [open, setOpen] = useState(false);
-	const [users] = useState(initialUsers);
-	const [filter, setFilter] = useState<UserFilter>({
+	const [users] = useState([]);
+	const [filter, setFilter] = useState({
 		search: "",
 		role: "",
 		status: "",
@@ -155,7 +102,7 @@ function ReadUserPage() {
 		sort: "desc",
 	});
 
-	const tableActions = [
+	const tableActions: ToolbarAction[] = [
 		{
 			icon: Plus,
 			onClick: () => navigate("/dashboard/users/create", { replace: true }),
@@ -176,7 +123,7 @@ function ReadUserPage() {
 		},
 	];
 
-	const fields = [
+	const fields: ToolbarFilterField[] = [
 		{
 			key: "role",
 			label: "Role",
@@ -229,7 +176,7 @@ function ReadUserPage() {
 		}));
 	};
 
-	const tableToolbarProps = {
+	const tableToolbarProps: TableToolbarProps = {
 		actions: tableActions,
 		searchPlaceholder: "Search User",
 		onSearchChange: onSearchChange,
@@ -241,7 +188,7 @@ function ReadUserPage() {
 		},
 	};
 
-	const tableListProps = {
+	const tableListProps: TableListProps<User> = {
 		columns: columns,
 		data: users,
 		onRowDoubleClick: (user: User) =>

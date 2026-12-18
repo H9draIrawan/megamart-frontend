@@ -1,4 +1,4 @@
-export type User = {
+export interface User {
 	_id: string;
 	username: string;
 	email: string;
@@ -12,13 +12,4 @@ export type User = {
 	status: string;
 	createdAt?: Date;
 	updatedAt?: Date;
-};
-
-export type UserFilter = {
-	search?: string;
-	role?: string;
-	status?: string;
-	page: number;
-	limit: number;
-	sort: string;
-};
+}

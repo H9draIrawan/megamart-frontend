@@ -1,52 +1,27 @@
-import type { LucideIcon } from "lucide-react";
-import TableToolbar from "./TableToolbar";
-import TableList from "./TableList";
-import type { ReactNode } from "react";
+import TableList, { type TableColumn } from "./TableList";
+import TableToolbar, {
+	type ToolbarAction,
+	type ToolbarFilter,
+} from "./TableToolbar";
 
-type ToolbarFilterField = {
-	key: string;
-	label: string;
-	value: string;
-	type?: "text" | "select";
-	placeholder?: string;
-	options?: Array<{ label: string; value: string }>;
-};
-
-type ToolbarFilter = {
-	open: boolean;
-	fields: ToolbarFilterField[];
-	onFilterChange: (key: string, value: string) => void;
-	onFilterReset: () => void;
-};
-
-type ToolbarAction = {
-	icon: LucideIcon;
-	onClick?: () => void;
-};
-
-type TableToolbarProps = {
+export interface TableToolbarProps {
 	actions: ToolbarAction[];
 	searchPlaceholder?: string;
 	onSearchChange?: (value: string) => void;
 	toolbarFilter?: ToolbarFilter;
-};
+}
 
-type TableColumn<T> = {
-	header: ReactNode;
-	render: (row: T, index: number) => ReactNode;
-};
-
-type TableListProps<T> = {
+export interface TableListProps<T> {
 	columns: TableColumn<T>[];
 	data: T[];
 	onRowDoubleClick?: (row: T) => void;
-};
+}
 
-type TableSectionProps<T> = {
+interface TableSectionProps<T> {
 	title: string;
 	tableToolbarProps: TableToolbarProps;
 	tableListProps: TableListProps<T>;
-};
+}
 
 function TableSection<T>({
 	title,

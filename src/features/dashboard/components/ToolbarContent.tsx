@@ -1,20 +1,20 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-type ToolbarFilterField = {
+export interface ToolbarFilterField {
 	key: string;
 	label: string;
 	value: string;
 	type?: "text" | "select";
 	placeholder?: string;
 	options?: Array<{ label: string; value: string }>;
-};
+}
 
-type ToolbarContentProps = {
+interface ToolbarContentProps {
 	fields: ToolbarFilterField[];
 	onFilterChange: (key: string, value: string) => void;
 	onFilterReset: () => void;
-};
+}
 
 function ToolbarContent({
 	fields,

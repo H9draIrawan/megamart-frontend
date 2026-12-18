@@ -3,35 +3,26 @@ import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import ToolbarContent from "./ToolbarContent";
+import ToolbarContent, { type ToolbarFilterField } from "./ToolbarContent";
 
-type ToolbarFilterField = {
-	key: string;
-	label: string;
-	value: string;
-	type?: "text" | "select";
-	placeholder?: string;
-	options?: Array<{ label: string; value: string }>;
-};
-
-type ToolbarFilter = {
+export interface ToolbarFilter {
 	open: boolean;
 	fields: ToolbarFilterField[];
 	onFilterChange: (key: string, value: string) => void;
 	onFilterReset: () => void;
-};
+}
 
-type ToolbarAction = {
+export interface ToolbarAction {
 	icon: LucideIcon;
 	onClick?: () => void;
-};
+}
 
-type TableToolbarProps = {
+interface TableToolbarProps {
 	actions: ToolbarAction[];
 	searchPlaceholder?: string;
 	onSearchChange?: (value: string) => void;
 	toolbarFilter?: ToolbarFilter;
-};
+}
 
 function TableToolbar({
 	actions,
