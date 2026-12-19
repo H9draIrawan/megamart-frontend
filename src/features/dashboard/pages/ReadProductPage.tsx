@@ -1,34 +1,65 @@
 import { Button } from "@/components/ui/button";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import type { Product } from "@/types/product";
+import type { Product, ProductData } from "@/types/product";
 import { formatDateTime, formatPrice } from "@/utils/formatData";
-import { ArrowUpDown, Plus, SlidersHorizontal, Trash } from "lucide-react";
-import { useState, type CSSProperties } from "react";
+import {
+	ArrowUpDown,
+	LoaderCircle,
+	Plus,
+	SlidersHorizontal,
+	Trash,
+} from "lucide-react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
 import TableSection, {
-    type TableListProps,
-    type TablePaginationProps,
-    type TableToolbarProps,
+	type TableListProps,
+	type TablePaginationProps,
+	type TableToolbarProps,
 } from "../components/TableSection";
+import { productService } from "../services/productService";
 
 function ReadProductPage() {
 	const navigate = useNavigate();
+	const [loading, setLoading] = useState(true);
 	const [open, setOpen] = useState(false);
-	const [products, setProducts] = useState([]);
+	const [products, setProducts] = useState<ProductData>();
 	const [filter, setFilter] = useState({
-		submit: false,
-		search: "",
 		category: "",
 		status: "",
 		start_date: "",
 		end_date: "",
-		page: 1,
-		limit: 10,
-		sort: "desc",
 	});
+	const [search, setSearch] = useState("");
+	const [page, setPage] = useState(1);
+	const [limit] = useState(10);
+	const [sort, setSort] = useState("desc");
+
+	useEffect(() => {
+		let isMounted = true;
+
+		const loadedProducts = async () => {
+			try {
+				const result = await productService.getAllProducts(
+					search,
+					filter,
+					page,
+					limit,
+					sort,
+				);
+				setProducts(result.data);
+			} finally {
+				if (isMounted) setLoading(false);
+			}
+		};
+
+		void loadedProducts();
+		return () => {
+			isMounted = false;
+		};
+	}, [search, page, limit, sort, filter]);
 
 	const tableToolbarProps: TableToolbarProps = {
 		actions: [
@@ -44,21 +75,12 @@ function ReadProductPage() {
 			{
 				icon: ArrowUpDown,
 				onClick: () => {
-					setFilter((current) =>
-						current.sort === "asc"
-							? { ...current, sort: "desc", page: 1 }
-							: { ...current, sort: "asc", page: 1 },
-					);
+					setSort((current) => (current === "desc" ? "asc" : "desc"));
 				},
 			},
 		],
 		searchPlaceholder: "Search Product",
-		onSearchChange: (value: string) =>
-			setFilter((current) => ({
-				...current,
-				search: value,
-				page: 1,
-			})),
+		onSearchSubmit: (value: string) => setSearch(value),
 		toolbarFilter: {
 			open: open,
 			fields: [
@@ -66,6 +88,7 @@ function ReadProductPage() {
 					key: "category",
 					label: "Category",
 					value: filter.category ?? "",
+					type: "select",
 					options: [
 						{ label: "All", value: "" },
 						{ label: "Food & Drink", value: "food & drink" },
@@ -90,6 +113,7 @@ function ReadProductPage() {
 					key: "status",
 					label: "Status",
 					value: filter.status ?? "",
+					type: "select",
 					options: [
 						{ label: "All", value: "" },
 						{ label: "Draft", value: "draft" },
@@ -111,26 +135,20 @@ function ReadProductPage() {
 					type: "date",
 				},
 			],
-			onFilterChange: (key: string, value: string) =>
-				setFilter((current) =>
-					key === "category"
-						? { ...current, category: value, page: 1 }
-						: key === "status"
-							? { ...current, status: value, page: 1 }
-							: current,
-				),
 			onFilterReset: () =>
-				setFilter((current) => ({
-					...current,
+				setFilter({
 					category: "",
 					status: "",
-					page: 1,
-				})),
-			onFilterSubmit: () =>
-				setFilter((current) => ({
-					...current,
-					submit: true,
-				})),
+					start_date: "",
+					end_date: "",
+				}),
+			onFilterSubmit: (value: Record<string, unknown>) =>
+				setFilter({
+					category: String(value.category ?? ""),
+					status: String(value.status ?? ""),
+					start_date: String(value.start_date ?? ""),
+					end_date: String(value.end_date ?? ""),
+				}),
 		},
 	};
 
@@ -182,14 +200,14 @@ function ReadProductPage() {
 				header: "Status",
 				render: (product: Product) => {
 					const status: Record<Product["status"], string> = {
-						Active: "bg-emerald-50 text-emerald-600",
-						Inactive: "bg-amber-50 text-amber-600",
-						Archived: "bg-slate-100 text-slate-500",
-						Draft: "bg-rose-50 text-rose-600",
+						active: "bg-emerald-50 text-emerald-600",
+						inactive: "bg-amber-50 text-amber-600",
+						archived: "bg-slate-100 text-slate-500",
+						draft: "bg-rose-50 text-rose-600",
 					};
 					return (
 						<span
-							className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 ${status[product.status]}`}
+							className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 uppercase ${status[product.status]}`}
 						>
 							<span className="size-1.5 rounded-full bg-current" />
 							{product.status}
@@ -237,20 +255,15 @@ function ReadProductPage() {
 				),
 			},
 		],
-		data: products,
+		data: products?.data!,
 		onRowDoubleClick: (product: Product) =>
 			navigate("/dashboard/products/update", { state: product._id }),
 	};
 
 	const tablePaginationProps: TablePaginationProps = {
-		currentPage: filter.page,
-		pageCount: 1,
-		onPageChange: (value: number) => {
-			setFilter((current) => ({
-				...current,
-				page: value,
-			}));
-		},
+		currentPage: page,
+		totalPages: products?.totalPages!,
+		onPageChange: (value: number) => setPage(value),
 	};
 
 	return (
@@ -261,12 +274,22 @@ function ReadProductPage() {
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />
-				<TableSection
-					title="Product List"
-					tableToolbarProps={tableToolbarProps}
-					tableListProps={tableListProps}
-					tablePaginationProps={tablePaginationProps}
-				/>
+				{loading ? (
+					<div
+						className="flex min-h-screen items-center justify-center"
+						role="status"
+						aria-label="Loading"
+					>
+						<LoaderCircle className="h-10 w-10 animate-spin text-blue-600" />
+					</div>
+				) : (
+					<TableSection
+						title="Product List"
+						tableToolbarProps={tableToolbarProps}
+						tableListProps={tableListProps}
+						tablePaginationProps={tablePaginationProps}
+					/>
+				)}
 				<DashboardFooter />
 			</SidebarInset>
 		</SidebarProvider>

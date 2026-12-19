@@ -11,3 +11,11 @@ export interface Product {
 	createdAt: Date;
 	updatedAt: Date;
 }
+
+export interface ProductData {
+	data: Product[];
+	page: number;
+	limit: number;
+	totalCount: number;
+	totalPages: number;
+}

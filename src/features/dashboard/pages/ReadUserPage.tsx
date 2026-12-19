@@ -1,41 +1,67 @@
 import { Button } from "@/components/ui/button";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import type { User } from "@/types/user";
+import type { User, UserData } from "@/types/user";
 import { formatDateTime } from "@/utils/formatData";
 import {
-    ArrowUpDown,
-    Plus,
-    ShieldCheck,
-    SlidersHorizontal,
-    Trash,
-    UserRound,
+	ArrowUpDown,
+	LoaderCircle,
+	Plus,
+	ShieldCheck,
+	SlidersHorizontal,
+	Trash,
+	UserRound,
 } from "lucide-react";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
 import TableSection, {
-    type TableListProps,
-    type TablePaginationProps,
-    type TableToolbarProps,
+	type TableListProps,
+	type TablePaginationProps,
+	type TableToolbarProps,
 } from "../components/TableSection";
+import { userService } from "../services/userService";
 
 function ReadUserPage() {
 	const navigate = useNavigate();
+	const [loading, setLoading] = useState(true);
 	const [open, setOpen] = useState(false);
-	const [users, setUsers] = useState([]);
+	const [users, setUsers] = useState<UserData>();
 	const [filter, setFilter] = useState({
-		submit: false,
-		search: "",
 		role: "",
 		status: "",
 		start_date: "",
 		end_date: "",
-		page: 1,
-		limit: 10,
-		sort: "desc",
 	});
+	const [search, setSearch] = useState("");
+	const [page, setPage] = useState(1);
+	const [limit] = useState(10);
+	const [sort, setSort] = useState("desc");
+
+	useEffect(() => {
+		let isMounted = true;
+
+		const loadedUsers = async () => {
+			try {
+				const result = await userService.getAllUsers(
+					search,
+					filter,
+					page,
+					limit,
+					sort,
+				);
+				setUsers(result.data);
+			} finally {
+				if (isMounted) setLoading(false);
+			}
+		};
+
+		void loadedUsers();
+		return () => {
+			isMounted = false;
+		};
+	}, [search, page, limit, sort, filter]);
 
 	const tableToolbarProps: TableToolbarProps = {
 		actions: [
@@ -50,21 +76,12 @@ function ReadUserPage() {
 			{
 				icon: ArrowUpDown,
 				onClick: () => {
-					setFilter((current) =>
-						current.sort === "asc"
-							? { ...current, sort: "desc", page: 1 }
-							: { ...current, sort: "asc", page: 1 },
-					);
+					setSort((current) => (current === "desc" ? "asc" : "desc"));
 				},
 			},
 		],
 		searchPlaceholder: "Search User",
-		onSearchChange: (value: string) =>
-			setFilter((current) => ({
-				...current,
-				search: value,
-				page: 1,
-			})),
+		onSearchSubmit: (value: string) => setSearch(value),
 		toolbarFilter: {
 			open: open,
 			fields: [
@@ -72,6 +89,7 @@ function ReadUserPage() {
 					key: "role",
 					label: "Role",
 					value: filter.role ?? "",
+					type: "select",
 					options: [
 						{ label: "All", value: "" },
 						{ label: "Admin", value: "admin" },
@@ -84,6 +102,7 @@ function ReadUserPage() {
 					key: "status",
 					label: "Status",
 					value: filter.status ?? "",
+					type: "select",
 					options: [
 						{ label: "All", value: "" },
 						{ label: "Active", value: "active" },
@@ -92,27 +111,33 @@ function ReadUserPage() {
 						{ label: "Deleted", value: "deleted" },
 					],
 				},
+				{
+					key: "start date",
+					label: "Start Date",
+					value: filter.start_date ?? "",
+					type: "date",
+				},
+				{
+					key: "end date",
+					label: "End Date",
+					value: filter.end_date ?? "",
+					type: "date",
+				},
 			],
-			onFilterChange: (key: string, value: string) =>
-				setFilter((current) =>
-					key === "role"
-						? { ...current, role: value, page: 1 }
-						: key === "status"
-							? { ...current, status: value, page: 1 }
-							: current,
-				),
 			onFilterReset: () =>
-				setFilter((current) => ({
-					...current,
+				setFilter({
 					role: "",
 					status: "",
-					page: 1,
-				})),
-			onFilterSubmit: () =>
-				setFilter((current) => ({
-					...current,
-					submit: true,
-				})),
+					start_date: "",
+					end_date: "",
+				}),
+			onFilterSubmit: (value: Record<string, unknown>) =>
+				setFilter({
+					role: String(value.role ?? ""),
+					status: String(value.status ?? ""),
+					start_date: String(value.start_date ?? ""),
+					end_date: String(value.end_date ?? ""),
+				}),
 		},
 	};
 
@@ -143,7 +168,8 @@ function ReadUserPage() {
 				render: (user: User) => (
 					<div className="flex flex-col">
 						<span className="block text-sm">
-							{`${user.address}, ${user.city}, ${user.postal_code}`}
+							{user.address ?? "not provided"}, {user.city ?? "not provided"},{" "}
+							{user.postal_code ?? "not provided"}
 						</span>
 					</div>
 				),
@@ -152,11 +178,11 @@ function ReadUserPage() {
 				header: "Role",
 				render: (user: User) => {
 					const role = {
-						Admin: {
+						admin: {
 							icon: <ShieldCheck aria-hidden="true" className="size-3.5" />,
 							color: "bg-violet-50 text-violet-700",
 						},
-						Customer: {
+						customer: {
 							icon: <UserRound aria-hidden="true" className="size-3.5" />,
 							color: "bg-sky-50 text-sky-700",
 						},
@@ -165,7 +191,7 @@ function ReadUserPage() {
 
 					return (
 						<span
-							className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 ${roleStyle?.color}`}
+							className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 uppercase ${roleStyle?.color}`}
 						>
 							{roleStyle?.icon}
 							{user.role}
@@ -177,14 +203,14 @@ function ReadUserPage() {
 				header: "Status",
 				render: (user: User) => {
 					const status: Record<User["status"], string> = {
-						Active: "bg-emerald-50 text-emerald-600",
-						Pending: "bg-amber-50 text-amber-600",
-						Suspended: "bg-slate-100 text-slate-500",
-						Deleted: "bg-rose-50 text-rose-600",
+						active: "bg-emerald-50 text-emerald-600",
+						pending: "bg-amber-50 text-amber-600",
+						suspended: "bg-slate-100 text-slate-500",
+						deleted: "bg-rose-50 text-rose-600",
 					};
 					return (
 						<span
-							className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 ${status[user.status]}`}
+							className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 uppercase ${status[user.status]}`}
 						>
 							<span className="size-1.5 rounded-full bg-current" />
 							{user.status}
@@ -232,20 +258,15 @@ function ReadUserPage() {
 				),
 			},
 		],
-		data: users,
+		data: users?.data!,
 		onRowDoubleClick: (user: User) =>
 			navigate("/dashboard/users/update", { state: user._id }),
 	};
 
 	const tablePaginationProps: TablePaginationProps = {
-		currentPage: filter.page,
-		pageCount: 1,
-		onPageChange: (value: number) => {
-			setFilter((current) => ({
-				...current,
-				page: value,
-			}));
-		},
+		currentPage: page,
+		totalPages: users?.totalPages!,
+		onPageChange: (value: number) => setPage(value),
 	};
 
 	return (
@@ -256,12 +277,22 @@ function ReadUserPage() {
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />
-				<TableSection
-					title="User List"
-					tableToolbarProps={tableToolbarProps}
-					tableListProps={tableListProps}
-					tablePaginationProps={tablePaginationProps}
-				/>
+				{loading ? (
+					<div
+						className="flex min-h-screen items-center justify-center"
+						role="status"
+						aria-label="Loading"
+					>
+						<LoaderCircle className="h-10 w-10 animate-spin text-blue-600" />
+					</div>
+				) : (
+					<TableSection
+						title="User List"
+						tableToolbarProps={tableToolbarProps}
+						tableListProps={tableListProps}
+						tablePaginationProps={tablePaginationProps}
+					/>
+				)}
 				<DashboardFooter />
 			</SidebarInset>
 		</SidebarProvider>

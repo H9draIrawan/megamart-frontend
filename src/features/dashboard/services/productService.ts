@@ -1,0 +1,43 @@
+import { requestApi } from "./service";
+
+export const productService = {
+	getAllProducts(
+		search: string,
+		filter: Record<string, unknown>,
+		page: number,
+		limit: number,
+		sort: string,
+	) {
+		const query = new URLSearchParams({
+			search: search,
+			role: String(filter.role),
+			status: String(filter.status),
+			start_date: String(filter.start_date),
+			end_date: String(filter.end_date),
+			page: String(page),
+			limit: String(limit),
+			sort: sort,
+		});
+
+		return requestApi("/products?" + query.toString(), {
+			method: "GET",
+		});
+	},
+	getProduct(id: string) {
+		return requestApi("/products/" + encodeURI(id), {
+			method: "GET",
+		});
+	},
+	createProduct(data: Record<string, unknown>) {
+		return requestApi("/products", {
+			method: "POST",
+			data,
+		});
+	},
+	updateProduct(data: Record<string, unknown>) {
+		return requestApi("/products", {
+			method: "PUT",
+			data,
+		});
+	},
+};

@@ -16,10 +16,10 @@ export interface TableColumn<T> {
 interface TableListProps<T> {
 	columns: TableColumn<T>[];
 	data: T[];
-	onRowDoubleClick?: (row: T) => void;
+	onRowDoubleClick: (row: T) => void;
 }
 
-function TableList<T>({ columns, data }: TableListProps<T>) {
+function TableList<T>({ columns, data, onRowDoubleClick }: TableListProps<T>) {
 	return (
 		<Table className="w-full min-w-190 border-collapse text-left">
 			<TableHeader>
@@ -36,6 +36,7 @@ function TableList<T>({ columns, data }: TableListProps<T>) {
 					<TableRow
 						key={index}
 						className={`h-14 border-y border-slate-200 text-slate-800 hover:bg-slate-50/70 cursor-pointer`}
+						onDoubleClick={() => onRowDoubleClick(row)}
 					>
 						{columns.map((column, index) => (
 							<TableCell key={index} className="p-0 whitespace-normal px-5">

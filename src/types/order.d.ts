@@ -30,3 +30,11 @@ export interface Order {
 	createdAt: Date;
 	updatedAt: Date;
 }
+
+export interface OrderData {
+	data: Order[];
+	page: number;
+	limit: number;
+	totalCount: number;
+	totalPages: number;
+}

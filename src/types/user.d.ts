@@ -13,3 +13,11 @@ export interface User {
 	createdAt: Date;
 	updatedAt: Date;
 }
+
+export interface UserData {
+	data: User[];
+	page: number;
+	limit: number;
+	totalCount: number;
+	totalPages: number;
+}

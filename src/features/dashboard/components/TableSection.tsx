@@ -7,21 +7,21 @@ import TableToolbar, {
 
 export interface TableToolbarProps {
 	actions: ToolbarAction[];
-	searchPlaceholder?: string;
-	onSearchChange?: (value: string) => void;
-	toolbarFilter?: ToolbarFilter;
+	searchPlaceholder: string;
+	onSearchSubmit: (value: string) => void;
+	toolbarFilter: ToolbarFilter;
 }
 
 export interface TableListProps<T> {
 	columns: TableColumn<T>[];
 	data: T[];
-	onRowDoubleClick?: (row: T) => void;
+	onRowDoubleClick: (row: T) => void;
 }
 
 export interface TablePaginationProps {
 	currentPage: number;
-	pageCount: number;
-	onPageChange?: (page: number) => void;
+	totalPages: number;
+	onPageChange: (page: number) => void;
 }
 
 interface TableSectionProps<T> {
@@ -45,7 +45,7 @@ function TableSection<T>({
 			<TableToolbar
 				actions={tableToolbarProps.actions}
 				searchPlaceholder={tableToolbarProps.searchPlaceholder}
-				onSearchChange={tableToolbarProps.onSearchChange}
+				onSearchSubmit={tableToolbarProps.onSearchSubmit}
 				toolbarFilter={tableToolbarProps.toolbarFilter}
 			/>
 			<TableList
@@ -55,7 +55,7 @@ function TableSection<T>({
 			/>
 			<TablePagination
 				currentPage={tablePaginationProps.currentPage}
-				pageCount={tablePaginationProps.pageCount}
+				totalPages={tablePaginationProps.totalPages}
 				onPageChange={tablePaginationProps.onPageChange}
 			/>
 		</section>

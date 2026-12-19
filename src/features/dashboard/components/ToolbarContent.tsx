@@ -1,37 +1,36 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useState } from "react";
 
 export interface ToolbarFilterField {
 	key: string;
 	label: string;
 	value: string;
-	type?: "text" | "select" | "date";
+	type?: "date" | "select";
 	placeholder?: string;
 	options?: Array<{ label: string; value: string }>;
 }
 
 interface ToolbarContentProps {
 	fields: ToolbarFilterField[];
-	onFilterChange: (key: string, value: string) => void;
 	onFilterReset: () => void;
-	onFilterSubmit: () => void;
+	onFilterSubmit: (value: Record<string, unknown>) => void;
 }
 
 function ToolbarContent({
 	fields,
-	onFilterChange,
 	onFilterReset,
+	onFilterSubmit,
 }: ToolbarContentProps) {
+	const [filter, setFilter] = useState({});
+
 	return (
 		<form
 			key={JSON.stringify(fields.map(({ key, value }) => [key, value]))}
 			className="flex flex-wrap items-end gap-3 border-b border-slate-200 px-5 py-3"
 			onSubmit={(event) => {
 				event.preventDefault();
-				const formData = new FormData(event.currentTarget);
-				fields.forEach((field) => {
-					onFilterChange(field.key, String(formData.get(field.key) ?? ""));
-				});
+				onFilterSubmit(filter);
 			}}
 		>
 			{fields.map((field) => (
@@ -43,18 +42,24 @@ function ToolbarContent({
 							type={field.type}
 							defaultValue={field.value}
 							placeholder={field.placeholder}
-							onChange={(event) =>
-								onFilterChange(field.key, event.target.value)
-							}
+							onChange={(event) => {
+								setFilter((current) => ({
+									...current,
+									[field.key]: event.target.value,
+								}));
+							}}
 						/>
 					) : (
 						<select
 							name={field.key}
 							defaultValue={field.value}
 							className="h-8 rounded-md border border-slate-200 bg-white px-2 outline-none focus:border-slate-400"
-							onChange={(event) =>
-								onFilterChange(field.key, event.target.value)
-							}
+							onChange={(event) => {
+								setFilter((current) => ({
+									...current,
+									[field.key]: event.target.value,
+								}));
+							}}
 						>
 							{field.options?.map((option) => (
 								<option key={option.value} value={option.value}>

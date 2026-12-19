@@ -1,33 +1,63 @@
 import { Button } from "@/components/ui/button";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import type { Order } from "@/types/order";
+import type { Order, OrderData } from "@/types/order";
 import { formatDateTime, formatPrice } from "@/utils/formatData";
-import { ArrowUpDown, Ban, SlidersHorizontal, Truck } from "lucide-react";
-import { type CSSProperties, useState } from "react";
+import {
+    ArrowUpDown,
+    Ban,
+    LoaderCircle,
+    SlidersHorizontal,
+    Truck,
+} from "lucide-react";
+import { type CSSProperties, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
 import TableSection, {
-	type TableListProps,
-	type TablePaginationProps,
-	type TableToolbarProps,
+    type TableListProps,
+    type TablePaginationProps,
+    type TableToolbarProps,
 } from "../components/TableSection";
+import { orderService } from "../services/orderService";
 
 function ReadOrderPage() {
 	const navigate = useNavigate();
+	const [loading, setLoading] = useState(true);
 	const [open, setOpen] = useState(false);
-	const [orders, setOrders] = useState([]);
+	const [orders, setOrders] = useState<OrderData>();
 	const [filter, setFilter] = useState({
-		submit: false,
-		search: "",
 		status: "",
 		start_date: "",
 		end_date: "",
-		page: 1,
-		limit: 10,
-		sort: "desc",
 	});
+	const [search, setSearch] = useState("");
+	const [page, setPage] = useState(1);
+	const [limit] = useState(10);
+	const [sort, setSort] = useState("desc");
+
+	useEffect(() => {
+		let isMounted = true;
+
+		const loadedUsers = async () => {
+			try {
+				const result = await orderService.getAllOrders(
+					search,
+					filter,
+					page,
+					limit,
+					sort,
+				);
+				setOrders(result.data);
+			} finally {
+				if (isMounted) setLoading(false);
+			}
+		};
+
+		void loadedUsers();
+		return () => {
+			isMounted = false;
+		};
+	}, [search, page, limit, sort, filter]);
 
 	const tableToolbarProps: TableToolbarProps = {
 		actions: [
@@ -38,21 +68,12 @@ function ReadOrderPage() {
 			{
 				icon: ArrowUpDown,
 				onClick: () => {
-					setFilter((current) =>
-						current.sort === "asc"
-							? { ...current, sort: "desc", page: 1 }
-							: { ...current, sort: "asc", page: 1 },
-					);
+					setSort((current) => (current === "desc" ? "asc" : "desc"));
 				},
 			},
 		],
 		searchPlaceholder: "Search Order",
-		onSearchChange: (value: string) =>
-			setFilter((current) => ({
-				...current,
-				search: value,
-				page: 1,
-			})),
+		onSearchSubmit: (value: string) => setSearch(value),
 		toolbarFilter: {
 			open: open,
 			fields: [
@@ -60,6 +81,7 @@ function ReadOrderPage() {
 					key: "status",
 					label: "Status",
 					value: filter.status ?? "",
+					type : "select",
 					options: [
 						{ label: "All", value: "" },
 						{ label: "Unpaid", value: "unpaid" },
@@ -82,28 +104,18 @@ function ReadOrderPage() {
 					type: "date",
 				},
 			],
-			onFilterChange: (key: string, value: string) =>
-				setFilter((current) =>
-					key === "status"
-						? { ...current, status: value, page: 1 }
-						: key === "start date"
-							? { ...current, start_date: value }
-							: key === "end date"
-								? { ...current, end_date: value }
-								: current,
-				),
 			onFilterReset: () =>
-				setFilter((current) => ({
-					...current,
-					role: "",
+				setFilter({
 					status: "",
-					page: 1,
-				})),
-			onFilterSubmit: () =>
-				setFilter((current) => ({
-					...current,
-					submit: true,
-				})),
+					start_date: "",
+					end_date: "",
+				}),
+			onFilterSubmit: (value: Record<string, unknown>) =>
+				setFilter({
+					status: String(value.status ?? ""),
+					start_date: String(value.start_date ?? ""),
+					end_date: String(value.end_date ?? ""),
+				}),
 		},
 	};
 
@@ -225,20 +237,15 @@ function ReadOrderPage() {
 				),
 			},
 		],
-		data: orders,
+		data: orders?.data!,
 		onRowDoubleClick: (order: Order) =>
 			navigate("/dashboard/orders/update", { state: order._id }),
 	};
 
 	const tablePaginationProps: TablePaginationProps = {
-		currentPage: filter.page,
-		pageCount: 1,
-		onPageChange: (value: number) => {
-			setFilter((current) => ({
-				...current,
-				page: value,
-			}));
-		},
+		currentPage: page,
+		totalPages: orders?.totalPages!,
+		onPageChange: (value: number) => setPage(value),
 	};
 
 	return (
@@ -249,13 +256,22 @@ function ReadOrderPage() {
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />
-				<TableSection
-					title="Order List"
-					tableToolbarProps={tableToolbarProps}
-					tableListProps={tableListProps}
-					tablePaginationProps={tablePaginationProps}
-				/>
-				<DashboardFooter />
+				{loading ? (
+					<div
+						className="flex min-h-screen items-center justify-center"
+						role="status"
+						aria-label="Loading"
+					>
+						<LoaderCircle className="h-10 w-10 animate-spin text-blue-600" />
+					</div>
+				) : (
+					<TableSection
+						title="Order List"
+						tableToolbarProps={tableToolbarProps}
+						tableListProps={tableListProps}
+						tablePaginationProps={tablePaginationProps}
+					/>
+				)}
 			</SidebarInset>
 		</SidebarProvider>
 	);
