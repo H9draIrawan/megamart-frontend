@@ -1,3 +1,7 @@
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { ImagePlus, Upload, X } from "lucide-react";
 import {
 	useEffect,
 	useRef,
@@ -6,10 +10,6 @@ import {
 	type DragEvent,
 	type KeyboardEvent,
 } from "react";
-import { ImagePlus, Upload, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
 
 interface UploadFieldProps {
 	id: string;

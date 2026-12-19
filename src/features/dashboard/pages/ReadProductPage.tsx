@@ -1,28 +1,30 @@
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import type { Product } from "@/types/product";
+import { formatDateTime, formatPrice } from "@/utils/formatData";
 import { ArrowUpDown, Plus, SlidersHorizontal, Trash } from "lucide-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
 import TableSection, {
-	type TableListProps,
-	type TablePaginationProps,
-	type TableToolbarProps,
+    type TableListProps,
+    type TablePaginationProps,
+    type TableToolbarProps,
 } from "../components/TableSection";
-import { formatPrice } from "@/utils/formatData";
 
 function ReadProductPage() {
 	const navigate = useNavigate();
 	const [open, setOpen] = useState(false);
 	const [products, setProducts] = useState([]);
 	const [filter, setFilter] = useState({
+		submit: false,
 		search: "",
 		category: "",
 		status: "",
+		start_date: "",
+		end_date: "",
 		page: 1,
 		limit: 10,
 		sort: "desc",
@@ -96,6 +98,18 @@ function ReadProductPage() {
 						{ label: "Archived", value: "archived" },
 					],
 				},
+				{
+					key: "start date",
+					label: "Start Date",
+					value: filter.start_date ?? "",
+					type: "date",
+				},
+				{
+					key: "end date",
+					label: "End Date",
+					value: filter.end_date ?? "",
+					type: "date",
+				},
 			],
 			onFilterChange: (key: string, value: string) =>
 				setFilter((current) =>
@@ -112,23 +126,22 @@ function ReadProductPage() {
 					status: "",
 					page: 1,
 				})),
+			onFilterSubmit: () =>
+				setFilter((current) => ({
+					...current,
+					submit: true,
+				})),
 		},
 	};
 
 	const tableListProps: TableListProps<Product> = {
 		columns: [
 			{
-				header: (
-					<Checkbox
-						aria-label="Select all products"
-						className="size-3.5 rounded-sm"
-					/>
-				),
+				header: "ID",
 				render: (product: Product) => (
-					<Checkbox
-						aria-label={`Select ${product.name}`}
-						className="size-3.5 rounded-sm"
-					/>
+					<div className="flex flex-col">
+						<span className="block font-medium">{product._id}</span>
+					</div>
 				),
 			},
 			{
@@ -185,6 +198,26 @@ function ReadProductPage() {
 				},
 			},
 			{
+				header: "CreatedAt",
+				render: (product: Product) => (
+					<div className="flex flex-col">
+						<span className="block text-sm">
+							{formatDateTime(product.createdAt)}
+						</span>
+					</div>
+				),
+			},
+			{
+				header: "UpdatedAt",
+				render: (product: Product) => (
+					<div className="flex flex-col">
+						<span className="block text-sm">
+							{formatDateTime(product.updatedAt)}
+						</span>
+					</div>
+				),
+			},
+			{
 				header: "Action",
 				render: (product: Product) => (
 					<div className="flex items-center gap-1 pr-2">
@@ -211,7 +244,7 @@ function ReadProductPage() {
 
 	const tablePaginationProps: TablePaginationProps = {
 		currentPage: filter.page,
-		pageCount: 10,
+		pageCount: 1,
 		onPageChange: (value: number) => {
 			setFilter((current) => ({
 				...current,
@@ -221,7 +254,10 @@ function ReadProductPage() {
 	};
 
 	return (
-		<SidebarProvider className="min-h-screen bg-[#f5f5f5]">
+		<SidebarProvider
+			className="min-h-screen bg-[#f5f5f5]"
+			style={{ "--sidebar-width": "10rem" } as CSSProperties}
+		>
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />

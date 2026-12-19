@@ -1,251 +1,260 @@
-import { useState } from "react";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-	ArrowUpDown,
-	CalendarDays,
-	MoreHorizontal,
-	SlidersHorizontal,
-} from "lucide-react";
-import type { TableColumn } from "../components/TableList";
-import TableSection from "../components/TableSection";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import type { Order } from "@/types/order";
+import { formatDateTime, formatPrice } from "@/utils/formatData";
+import { ArrowUpDown, Ban, SlidersHorizontal, Truck } from "lucide-react";
+import { type CSSProperties, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
-
-type OrderStatus =
-	| "In Progress"
-	| "Complete"
-	| "Pending"
-	| "Approved"
-	| "Rejected";
-
-interface Order {
-	id: string;
-	name: string;
-	project: string;
-	address: string;
-	date: string;
-	status: OrderStatus;
-	avatar: string;
-	color: string;
-}
-
-const orders: Order[] = [
-	{
-		id: "#CMP801",
-		name: "Natali Craig",
-		project: "Landing Page",
-		address: "Meadow Lane Oakland",
-		date: "Just now",
-		status: "In Progress",
-		avatar: "NC",
-		color: "bg-slate-700",
-	},
-	{
-		id: "#CMP802",
-		name: "Kate Morrison",
-		project: "CRM Admin pages",
-		address: "Larry San Francisco",
-		date: "A minute ago",
-		status: "Complete",
-		avatar: "KM",
-		color: "bg-sky-700",
-	},
-	{
-		id: "#CMP803",
-		name: "Drew Cano",
-		project: "Client Project",
-		address: "Bagwell Avenue Dallas",
-		date: "1 hour ago",
-		status: "Pending",
-		avatar: "DC",
-		color: "bg-red-700",
-	},
-	{
-		id: "#CMP804",
-		name: "Orlando Diggs",
-		project: "Admin Dashboard",
-		address: "Washburn Baton Rouge",
-		date: "Yesterday",
-		status: "Approved",
-		avatar: "OD",
-		color: "bg-amber-700",
-	},
-	{
-		id: "#CMP805",
-		name: "Andi Lane",
-		project: "App Landing Page",
-		address: "Nest Lane Olivette",
-		date: "Feb 2, 2023",
-		status: "Rejected",
-		avatar: "AL",
-		color: "bg-rose-700",
-	},
-	{
-		id: "#CMP806",
-		name: "Mina Patel",
-		project: "Mobile App",
-		address: "Market Street San Francisco",
-		date: "Feb 5, 2023",
-		status: "In Progress",
-		avatar: "MP",
-		color: "bg-violet-700",
-	},
-	{
-		id: "#CMP807",
-		name: "Rafael Costa",
-		project: "Brand Website",
-		address: "King Street Seattle",
-		date: "Feb 8, 2023",
-		status: "Complete",
-		avatar: "RC",
-		color: "bg-teal-700",
-	},
-	{
-		id: "#CMP808",
-		name: "Jules Turner",
-		project: "Analytics Dashboard",
-		address: "Broadway New York",
-		date: "Feb 12, 2023",
-		status: "Pending",
-		avatar: "JT",
-		color: "bg-indigo-700",
-	},
-];
-
-const statusStyles: Record<OrderStatus, string> = {
-	"In Progress": "bg-blue-50 text-blue-500",
-	Complete: "bg-emerald-50 text-emerald-500",
-	Pending: "bg-sky-50 text-sky-500",
-	Approved: "bg-amber-50 text-amber-500",
-	Rejected: "bg-slate-100 text-slate-500",
-};
-
-const tableActions = [
-	{ ariaLabel: "Filter orders", icon: SlidersHorizontal },
-	{ ariaLabel: "Sort orders", icon: ArrowUpDown },
-];
-
-const pageSize = 5;
-
-const orderColumns: TableColumn<Order>[] = [
-	{
-		key: "select",
-		header: (
-			<Checkbox aria-label="Select all" className="size-3.5 rounded-sm" />
-		),
-		render: (order) => (
-			<Checkbox
-				aria-label={`Select ${order.id}`}
-				className="size-3.5 rounded-sm"
-			/>
-		),
-	},
-	{
-		key: "id",
-		header: "Order ID",
-		render: (order) => order.id,
-	},
-	{
-		key: "user",
-		header: "User",
-		render: (order) => (
-			<div className="flex items-center gap-2.5">
-				<span
-					className={`grid size-8 shrink-0 place-items-center rounded-full text-[9px] font-semibold text-white ${order.color}`}
-				>
-					{order.avatar}
-				</span>
-				<span>{order.name}</span>
-			</div>
-		),
-	},
-	{
-		key: "project",
-		header: "Project",
-		render: (order) => order.project,
-	},
-	{
-		key: "address",
-		header: "Address",
-		render: (order) => order.address,
-	},
-	{
-		key: "date",
-		header: "Date",
-		render: (order) => (
-			<span className="flex items-center gap-1.5">
-				<CalendarDays size={13} className="text-slate-500" />
-				{order.date}
-			</span>
-		),
-	},
-	{
-		key: "status",
-		header: "Status",
-		render: (order) => (
-			<span
-				className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 ${statusStyles[order.status]}`}
-			>
-				<span className="size-1.5 rounded-full bg-current" />
-				{order.status}
-			</span>
-		),
-	},
-	{
-		key: "actions",
-		header: "",
-		render: () => (
-			<Button
-				type="button"
-				aria-label="More options"
-				variant="ghost"
-				size="icon"
-				className="size-7 text-slate-400"
-			>
-				<MoreHorizontal size={16} />
-			</Button>
-		),
-	},
-];
+import TableSection, {
+	type TableListProps,
+	type TablePaginationProps,
+	type TableToolbarProps,
+} from "../components/TableSection";
 
 function ReadOrderPage() {
-	const [search, setSearch] = useState("");
-	const [currentPage, setCurrentPage] = useState(1);
-	const filteredOrders = orders.filter((order) =>
-		`${order.id} ${order.name} ${order.project} ${order.address} ${order.status}`
-			.toLowerCase()
-			.includes(search.toLowerCase()),
-	);
-	const pageCount = Math.max(1, Math.ceil(filteredOrders.length / pageSize));
-	const visibleOrders = filteredOrders.slice(
-		(currentPage - 1) * pageSize,
-		currentPage * pageSize,
-	);
+	const navigate = useNavigate();
+	const [open, setOpen] = useState(false);
+	const [orders, setOrders] = useState([]);
+	const [filter, setFilter] = useState({
+		submit: false,
+		search: "",
+		status: "",
+		start_date: "",
+		end_date: "",
+		page: 1,
+		limit: 10,
+		sort: "desc",
+	});
+
+	const tableToolbarProps: TableToolbarProps = {
+		actions: [
+			{
+				icon: SlidersHorizontal,
+				onClick: () => setOpen((open) => !open),
+			},
+			{
+				icon: ArrowUpDown,
+				onClick: () => {
+					setFilter((current) =>
+						current.sort === "asc"
+							? { ...current, sort: "desc", page: 1 }
+							: { ...current, sort: "asc", page: 1 },
+					);
+				},
+			},
+		],
+		searchPlaceholder: "Search Order",
+		onSearchChange: (value: string) =>
+			setFilter((current) => ({
+				...current,
+				search: value,
+				page: 1,
+			})),
+		toolbarFilter: {
+			open: open,
+			fields: [
+				{
+					key: "status",
+					label: "Status",
+					value: filter.status ?? "",
+					options: [
+						{ label: "All", value: "" },
+						{ label: "Unpaid", value: "unpaid" },
+						{ label: "Paid", value: "paid" },
+						{ label: "Delivery", value: "delivery" },
+						{ label: "Success", value: "success" },
+						{ label: "Failed", value: "failed" },
+					],
+				},
+				{
+					key: "start date",
+					label: "Start Date",
+					value: filter.start_date ?? "",
+					type: "date",
+				},
+				{
+					key: "end date",
+					label: "End Date",
+					value: filter.end_date ?? "",
+					type: "date",
+				},
+			],
+			onFilterChange: (key: string, value: string) =>
+				setFilter((current) =>
+					key === "status"
+						? { ...current, status: value, page: 1 }
+						: key === "start date"
+							? { ...current, start_date: value }
+							: key === "end date"
+								? { ...current, end_date: value }
+								: current,
+				),
+			onFilterReset: () =>
+				setFilter((current) => ({
+					...current,
+					role: "",
+					status: "",
+					page: 1,
+				})),
+			onFilterSubmit: () =>
+				setFilter((current) => ({
+					...current,
+					submit: true,
+				})),
+		},
+	};
+
+	const tableListProps: TableListProps<Order> = {
+		columns: [
+			{
+				header: "ID",
+				render: (order: Order) => (
+					<div className="flex flex-col">
+						<span className="block font-medium">{order._id}</span>
+					</div>
+				),
+			},
+			{
+				header: "Customer Details",
+				render: (order: Order) => (
+					<div className="flex flex-col">
+						<span className="block font-medium">
+							{order.customer_details.username}
+						</span>
+						<span className="block text-slate-500">
+							{order.customer_details.email}
+						</span>
+						<span className="block text-sm">
+							{order.customer_details.phone ?? "not provided"}
+						</span>
+					</div>
+				),
+			},
+			{
+				header: "Shipping Address",
+				render: (order: Order) => (
+					<div className="flex flex-col">
+						<span className="block text-sm">
+							{`${order.customer_details.shipping_address.address}, ${order.customer_details.shipping_address.city}, ${order.customer_details.shipping_address.postal_code}`}
+						</span>
+					</div>
+				),
+			},
+			{
+				header: "Gross Amount",
+				render: (order: Order) => (
+					<div className="flex flex-col">
+						<span className="block font-medium">
+							{formatPrice(order.transaction_details.gross_amount)}
+						</span>
+					</div>
+				),
+			},
+			{
+				header: "Status",
+				render: (order: Order) => {
+					const status: Record<Order["status"], string> = {
+						unpaid: "bg-purple-50 text-purple-500",
+						paid: "bg-green-50 text-green-500",
+						delivery: "bg-blue-50 text-blue-500",
+						success: "bg-orange-50 text-orange-500",
+						failed: "bg-red-50 text-red-500",
+					};
+					return (
+						<span
+							className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 uppercase ${status[order.status]}`}
+						>
+							<span className="size-1.5 rounded-full bg-current" />
+							{order.status}
+						</span>
+					);
+				},
+			},
+			{
+				header: "CreatedAt",
+				render: (order: Order) => (
+					<div className="flex flex-col">
+						<span className="block text-sm">
+							{formatDateTime(order.createdAt)}
+						</span>
+					</div>
+				),
+			},
+			{
+				header: "UpdatedAt",
+				render: (order: Order) => (
+					<div className="flex flex-col">
+						<span className="block text-sm">
+							{formatDateTime(order.updatedAt)}
+						</span>
+					</div>
+				),
+			},
+			{
+				header: "Action",
+				render: (order: Order) => (
+					<div className="flex items-center gap-1 pr-2">
+						{order.status === "unpaid" && (
+							<Button
+								type="button"
+								aria-label={`Cancel ${order._id}`}
+								title={`Cancel ${order._id}`}
+								variant="ghost"
+								size="icon"
+								className="text-red-500 hover:bg-red-50 hover:text-red-600"
+							>
+								<Ban className="size-5" />
+							</Button>
+						)}
+						{order.status === "paid" && (
+							<Button
+								type="button"
+								aria-label={`Delivery ${order._id}`}
+								title={`Delivery ${order._id}`}
+								variant="ghost"
+								size="icon"
+								className="text-blue-500 hover:bg-blue-50 hover:text-blue-600"
+							>
+								<Truck className="size-5" />
+							</Button>
+						)}
+					</div>
+				),
+			},
+		],
+		data: orders,
+		onRowDoubleClick: (order: Order) =>
+			navigate("/dashboard/orders/update", { state: order._id }),
+	};
+
+	const tablePaginationProps: TablePaginationProps = {
+		currentPage: filter.page,
+		pageCount: 1,
+		onPageChange: (value: number) => {
+			setFilter((current) => ({
+				...current,
+				page: value,
+			}));
+		},
+	};
 
 	return (
-		<SidebarProvider className="min-h-screen bg-[#f5f5f5]">
+		<SidebarProvider
+			className="min-h-screen bg-[#f5f5f5]"
+			style={{ "--sidebar-width": "10rem" } as CSSProperties}
+		>
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />
-				{/* <TableSection
+				<TableSection
 					title="Order List"
-					tableToolbarProps={{
-						actions: tableActions,
-						searchPlaceholder: "Search orders",
-						onSearchChange: (value) => {
-							setSearch(value);
-							setCurrentPage(1);
-						},
-					}}
-					columns={orderColumns}
-					data={visibleOrders}
-					currentPage={currentPage}
-					pageCount={pageCount}
-					onPageChange={setCurrentPage}
-				/> */}
+					tableToolbarProps={tableToolbarProps}
+					tableListProps={tableListProps}
+					tablePaginationProps={tablePaginationProps}
+				/>
 				<DashboardFooter />
 			</SidebarInset>
 		</SidebarProvider>

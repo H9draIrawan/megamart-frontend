@@ -10,6 +10,6 @@ export interface User {
 	avatar?: string;
 	role: string;
 	status: string;
-	createdAt?: Date;
-	updatedAt?: Date;
+	createdAt: Date;
+	updatedAt: Date;
 }

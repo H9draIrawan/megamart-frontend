@@ -5,6 +5,7 @@ import DashboardSidebar from "../components/DashboardSidebar";
 import MetricSection from "../components/MetricSection";
 import OrderTasks from "../components/OrderTasks";
 import TrafficAnalytics from "../components/TrafficAnalytics";
+import type { CSSProperties } from "react";
 
 const metrics = [
 	{ label: "Views", value: "7,265", change: "+11.01%", blue: true },
@@ -15,7 +16,10 @@ const metrics = [
 
 function OverviewPage() {
 	return (
-		<SidebarProvider className="min-h-screen bg-[#f5f5f5]">
+		<SidebarProvider
+			className="min-h-screen bg-[#f5f5f5]"
+			style={{ "--sidebar-width": "10rem" } as CSSProperties}
+		>
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />

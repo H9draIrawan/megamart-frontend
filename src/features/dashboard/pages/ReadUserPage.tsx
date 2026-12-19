@@ -1,24 +1,24 @@
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import type { User } from "@/types/user";
+import { formatDateTime } from "@/utils/formatData";
 import {
-	ArrowUpDown,
-	Plus,
-	ShieldCheck,
-	SlidersHorizontal,
-	Trash,
-	UserRound,
+    ArrowUpDown,
+    Plus,
+    ShieldCheck,
+    SlidersHorizontal,
+    Trash,
+    UserRound,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
 import TableSection, {
-	type TableListProps,
-	type TablePaginationProps,
-	type TableToolbarProps,
+    type TableListProps,
+    type TablePaginationProps,
+    type TableToolbarProps,
 } from "../components/TableSection";
 
 function ReadUserPage() {
@@ -26,9 +26,12 @@ function ReadUserPage() {
 	const [open, setOpen] = useState(false);
 	const [users, setUsers] = useState([]);
 	const [filter, setFilter] = useState({
+		submit: false,
 		search: "",
 		role: "",
 		status: "",
+		start_date: "",
+		end_date: "",
 		page: 1,
 		limit: 10,
 		sort: "desc",
@@ -72,6 +75,7 @@ function ReadUserPage() {
 					options: [
 						{ label: "All", value: "" },
 						{ label: "Admin", value: "admin" },
+						{ label: "Customer", value: "customer" },
 						{ label: "Editor", value: "editor" },
 						{ label: "Viewer", value: "viewer" },
 					],
@@ -104,23 +108,22 @@ function ReadUserPage() {
 					status: "",
 					page: 1,
 				})),
+			onFilterSubmit: () =>
+				setFilter((current) => ({
+					...current,
+					submit: true,
+				})),
 		},
 	};
 
 	const tableListProps: TableListProps<User> = {
 		columns: [
 			{
-				header: (
-					<Checkbox
-						aria-label="Select all users"
-						className="size-3.5 rounded-sm"
-					/>
-				),
+				header: "ID",
 				render: (user: User) => (
-					<Checkbox
-						aria-label={`Select ${user.username}`}
-						className="size-3.5 rounded-sm"
-					/>
+					<div className="flex flex-col">
+						<span className="block font-medium">{user._id}</span>
+					</div>
 				),
 			},
 			{
@@ -129,6 +132,19 @@ function ReadUserPage() {
 					<div className="flex flex-col">
 						<span className="block font-medium">{user.username}</span>
 						<span className="block text-slate-500">{user.email}</span>
+						<span className="block text-sm">
+							{user.phone ?? "not provided"}
+						</span>
+					</div>
+				),
+			},
+			{
+				header: "Address",
+				render: (user: User) => (
+					<div className="flex flex-col">
+						<span className="block text-sm">
+							{`${user.address}, ${user.city}, ${user.postal_code}`}
+						</span>
 					</div>
 				),
 			},
@@ -177,6 +193,26 @@ function ReadUserPage() {
 				},
 			},
 			{
+				header: "CreatedAt",
+				render: (user: User) => (
+					<div className="flex flex-col">
+						<span className="block text-sm">
+							{formatDateTime(user.createdAt)}
+						</span>
+					</div>
+				),
+			},
+			{
+				header: "UpdatedAt",
+				render: (user: User) => (
+					<div className="flex flex-col">
+						<span className="block text-sm">
+							{formatDateTime(user.updatedAt)}
+						</span>
+					</div>
+				),
+			},
+			{
 				header: "Action",
 				render: (user: User) => (
 					<div className="flex items-center gap-1 pr-2">
@@ -203,7 +239,7 @@ function ReadUserPage() {
 
 	const tablePaginationProps: TablePaginationProps = {
 		currentPage: filter.page,
-		pageCount: 10,
+		pageCount: 1,
 		onPageChange: (value: number) => {
 			setFilter((current) => ({
 				...current,
@@ -213,7 +249,10 @@ function ReadUserPage() {
 	};
 
 	return (
-		<SidebarProvider className="min-h-screen bg-[#f5f5f5]">
+		<SidebarProvider
+			className="min-h-screen bg-[#f5f5f5]"
+			style={{ "--sidebar-width": "10rem" } as CSSProperties}
+		>
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />

@@ -23,7 +23,7 @@ function TableList<T>({ columns, data }: TableListProps<T>) {
 	return (
 		<Table className="w-full min-w-190 border-collapse text-left">
 			<TableHeader>
-				<TableRow className="h-10 border-b border-slate-100 text-slate-400 hover:bg-transparent">
+				<TableRow className="h-10 border-y border-slate-300 hover:bg-transparent">
 					{columns.map((column, index) => (
 						<TableHead key={index} className={`p-0 font-normal px-5`}>
 							{column.header}
@@ -35,7 +35,7 @@ function TableList<T>({ columns, data }: TableListProps<T>) {
 				{data.map((row, index) => (
 					<TableRow
 						key={index}
-						className={`h-14 border-b border-slate-50 text-slate-800 hover:bg-slate-50/70 cursor-pointer`}
+						className={`h-14 border-y border-slate-200 text-slate-800 hover:bg-slate-50/70 cursor-pointer`}
 					>
 						{columns.map((column, index) => (
 							<TableCell key={index} className="p-0 whitespace-normal px-5">

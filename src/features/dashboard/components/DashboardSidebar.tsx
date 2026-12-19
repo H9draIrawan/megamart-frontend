@@ -1,30 +1,25 @@
 import {
-	LayoutDashboard,
-	Package,
-	ShoppingBag,
-	UsersRound,
-} from "lucide-react";
-import {
 	Sidebar,
 	SidebarContent,
 	SidebarFooter,
 	SidebarGroup,
-	SidebarGroupLabel,
+	SidebarHeader,
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { useLocation, useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
-import type { RootState } from "@/stores/store";
 import { env } from "@/config/env";
+import type { RootState } from "@/stores/store";
+import { LayoutDashboard, Package, Tag, UserRound } from "lucide-react";
+import { useSelector } from "react-redux";
+import { useLocation, useNavigate } from "react-router-dom";
 
 function DashboardSidebar() {
 	const navigation = [
 		{ icon: LayoutDashboard, label: "overview" },
-		{ icon: UsersRound, label: "users" },
+		{ icon: UserRound, label: "users" },
 		{ icon: Package, label: "products" },
-		{ icon: ShoppingBag, label: "orders" },
+		{ icon: Tag, label: "orders" },
 	];
 
 	const { pathname } = useLocation();
@@ -32,10 +27,12 @@ function DashboardSidebar() {
 	const user = useSelector((state: RootState) => state.userReducer.user);
 
 	return (
-		<Sidebar className="bg-white" aria-label="Dashboard navigation">
+		<Sidebar className="bg-white w-fit" aria-label="Dashboard navigation">
+			<SidebarHeader className="pl-4 font-medium text-lg">
+				Dashboard
+			</SidebarHeader>
 			<SidebarContent>
 				<SidebarGroup>
-					<SidebarGroupLabel>Dashboard</SidebarGroupLabel>
 					<SidebarMenu>
 						{navigation.map(({ icon: Icon, label }) => {
 							const isActive = pathname === `/dashboard/${label}`;
@@ -54,7 +51,7 @@ function DashboardSidebar() {
 					</SidebarMenu>
 				</SidebarGroup>
 			</SidebarContent>
-			<SidebarFooter onClick={() => navigate("/settings")}>
+			<SidebarFooter className="cursor-pointer">
 				<div className="flex items-center gap-3 rounded-xl px-2 py-2">
 					<span className="grid size-9 shrink-0 place-items-center rounded-full bg-linear-to-br from-blue-100 to-indigo-100 text-xs font-semibold text-blue-700">
 						{user.avatar ? (

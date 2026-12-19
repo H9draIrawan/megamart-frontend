@@ -23,7 +23,7 @@ export const formatDateTime = (value: Date | string | number): string => {
 
 	if (Number.isNaN(date.getTime())) return "-";
 
-	return new Intl.DateTimeFormat("id-ID", {
+	return new Intl.DateTimeFormat("en-US", {
 		dateStyle: "long",
 		timeStyle: "short",
 	}).format(date);

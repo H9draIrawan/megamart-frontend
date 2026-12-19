@@ -1,4 +1,4 @@
-export type Product = {
+export interface Product {
 	_id: string;
 	name: string;
 	description: string;
@@ -8,6 +8,6 @@ export type Product = {
 	discount: number;
 	image?: string;
 	status: string;
-	createdAt?: Date;
-	updatedAt?: Date;
-};
+	createdAt: Date;
+	updatedAt: Date;
+}

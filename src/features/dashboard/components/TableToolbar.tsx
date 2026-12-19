@@ -10,6 +10,7 @@ export interface ToolbarFilter {
 	fields: ToolbarFilterField[];
 	onFilterChange: (key: string, value: string) => void;
 	onFilterReset: () => void;
+	onFilterSubmit: () => void;
 }
 
 export interface ToolbarAction {
@@ -60,6 +61,7 @@ function TableToolbar({
 					fields={toolbarFilter.fields}
 					onFilterChange={toolbarFilter.onFilterChange}
 					onFilterReset={toolbarFilter.onFilterReset}
+					onFilterSubmit={toolbarFilter.onFilterSubmit}
 				/>
 			)}
 		</div>
