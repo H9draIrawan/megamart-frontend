@@ -13,7 +13,10 @@ export const requestApi = async (
 			url: `${env.apiUrl}/api/v1${endpoint}`,
 			withCredentials: true,
 			headers: {
-				"Content-Type": "application/json",
+				...(options.data instanceof FormData
+					? {}
+					: { "Content-Type": "application/json" }),
+				"ngrok-skip-browser-warning": "true",
 				...options.headers,
 			},
 		});

@@ -1,15 +1,15 @@
 import {
-    Pagination,
-    PaginationContent,
-    PaginationItem,
-    PaginationLink,
+	Pagination,
+	PaginationContent,
+	PaginationItem,
+	PaginationLink,
 } from "@/components/ui/pagination";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface TablePaginationProps {
 	currentPage: number;
 	totalPages: number;
-	onPageChange?: (page: number) => void;
+	onPageChange: (page: number) => void;
 }
 
 function TablePagination({
@@ -29,7 +29,7 @@ function TablePagination({
 
 	const goToPage = (page: number) => {
 		if (page >= 1 && page <= totalPages) {
-			onPageChange?.(page);
+			onPageChange(page);
 		}
 	};
 
@@ -58,7 +58,6 @@ function TablePagination({
 						<PaginationLink
 							isActive={page === currentPage}
 							className={`size-8 rounded-md p-0 ${page === currentPage ? "border-transparent bg-slate-100 font-medium text-slate-900 hover:bg-slate-100" : "text-slate-500 hover:bg-slate-100"}`}
-							href="#"
 							onClick={(event) => {
 								event.preventDefault();
 								goToPage(page);
@@ -73,7 +72,6 @@ function TablePagination({
 						aria-label="Next page"
 						aria-disabled={currentPage >= totalPages}
 						className="size-8 rounded-md p-0 hover:bg-slate-100 aria-disabled:pointer-events-none aria-disabled:opacity-40"
-						href="#"
 						onClick={(event) => {
 							event.preventDefault();
 							goToPage(currentPage + 1);

@@ -2,28 +2,41 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Trash, Upload, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { env } from "@/config/env";
 
-function AvatarField() {
+interface AvatarFieldProps {
+	file?: File | string;
+	onChange: (file?: File | string) => void;
+}
+
+function AvatarField({ file, onChange }: AvatarFieldProps) {
 	const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
 
 	useEffect(() => {
-		return () => {
-			if (avatarUrl) URL.revokeObjectURL(avatarUrl);
-		};
-	}, [avatarUrl]);
+		if (!file) {
+			setAvatarUrl(null);
+			return;
+		}
+
+		if (typeof file === "string") {
+			setAvatarUrl(`${env.apiUrl}${file}`);
+		} else {
+			const url = URL.createObjectURL(file);
+			setAvatarUrl(url);
+			return () => URL.revokeObjectURL(url);
+		}
+	}, [file]);
 
 	const handleUpload = (event: ChangeEvent<HTMLInputElement>) => {
 		const file = event.target.files?.[0];
 		if (!file) return;
 
-		if (avatarUrl) URL.revokeObjectURL(avatarUrl);
-		setAvatarUrl(URL.createObjectURL(file));
+		onChange(file);
 	};
 
 	const handleRemove = () => {
-		if (avatarUrl) URL.revokeObjectURL(avatarUrl);
-		setAvatarUrl(null);
+		onChange(undefined);
 		if (inputRef.current) inputRef.current.value = "";
 	};
 

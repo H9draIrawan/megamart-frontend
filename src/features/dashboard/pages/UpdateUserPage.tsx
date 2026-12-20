@@ -92,7 +92,16 @@ function UpdateUserPage() {
 
 							<div className="flex min-h-24 flex-col sm:min-h-0">
 								<div className="flex flex-1 items-center justify-center">
-									<AvatarField />
+									<Controller
+										control={control}
+										name="avatar"
+										render={({ field }) => (
+											<AvatarField
+												file={field.value}
+												onChange={field.onChange}
+											/>
+										)}
+									/>
 								</div>
 							</div>
 						</div>

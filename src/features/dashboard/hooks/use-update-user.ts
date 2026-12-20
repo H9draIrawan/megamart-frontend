@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useForm, type FieldErrors, type Resolver } from "react-hook-form";
-import userValidator from "../validators/user.validator";
 import { userService } from "../services/userService";
+import userValidator from "../validators/user.validator";
+import { useNavigate } from "react-router-dom";
 
 type formValues = {
 	id: string;
@@ -14,15 +15,20 @@ type formValues = {
 	postal_code: string;
 	country_code: string;
 	role: string;
+	avatar?: File | string;
 };
 
 const resolver: Resolver<formValues> = (values) => {
-	const { error, value } = userValidator.createSchema.validate(values, {
+	const { avatar, ...userValues } = values;
+	const { error, value } = userValidator.updateSchema.validate(userValues, {
 		abortEarly: false,
 	});
 
 	if (!error) {
-		return { values: value, errors: {} };
+		return {
+			values: { ...value, ...(avatar ? { avatar } : {}) },
+			errors: {},
+		};
 	}
 
 	const errors: FieldErrors<formValues> = {};
@@ -60,16 +66,27 @@ const resolver: Resolver<formValues> = (values) => {
 
 const useUpdateUser = (state: string) => {
 	const [serverError, setServerError] = useState<string | null>(null);
+	const navigate = useNavigate();
 	const form = useForm<formValues>({
 		resolver: resolver,
 		mode: "onChange",
 		reValidateMode: "onChange",
+		defaultValues: {
+			id: state,
+		},
 	});
 
 	const handleSubmit = form.handleSubmit(async (values) => {
 		setServerError(null);
 		try {
-			await userService.updateUser(values);
+			const { id, avatar, ...userData } = values;
+			if (avatar instanceof File) {
+				const formData = new FormData();
+				formData.append("avatar", avatar);
+				await userService.updateUserAvatar(id, formData);
+			}
+			await userService.updateUser(id, userData);
+			navigate(-1);
 		} catch (error) {
 			const message =
 				error instanceof Error
@@ -87,14 +104,16 @@ const useUpdateUser = (state: string) => {
 			try {
 				const result = await userService.getUser(state);
 				form.setValues({
-					username: result.username,
-					email: result.email,
-					phone: result.phone,
-					address: result.address,
-					city: result.city,
-					postal_code: result.result.postal_code,
-					country_code: result.country_code,
-					role: result.role,
+					id: state,
+					username: result?.data.username,
+					email: result?.data.email,
+					phone: result?.data.phone,
+					address: result?.data.address,
+					city: result?.data.city,
+					postal_code: result?.data.postal_code,
+					country_code: result?.data.country_code,
+					avatar: result?.data.avatar,
+					role: result?.data.role,
 				});
 			} catch (error) {
 				const message =

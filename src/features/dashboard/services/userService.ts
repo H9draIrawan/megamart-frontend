@@ -28,15 +28,21 @@ export const userService = {
 			method: "GET",
 		});
 	},
-	createUser(data: Record<string, unknown>) {
+	createUser(data: Record<string, unknown> | FormData) {
 		return requestApi("/users", {
 			method: "POST",
 			data,
 		});
 	},
-	updateUser(data: Record<string, unknown>) {
-		return requestApi("/users", {
+	updateUser(id: string, data: Record<string, unknown>) {
+		return requestApi("/users/" + encodeURI(id), {
 			method: "PUT",
+			data,
+		});
+	},
+	updateUserAvatar(id: string, data: FormData) {
+		return requestApi("/users/avatar/" + encodeURI(id), {
+			method: "PATCH",
 			data,
 		});
 	},

@@ -13,15 +13,20 @@ type formValues = {
 	postal_code: string;
 	country_code: string;
 	role: string;
+	avatar?: File;
 };
 
 const resolver: Resolver<formValues> = (values) => {
-	const { error, value } = userValidator.createSchema.validate(values, {
+	const { avatar, ...userValues } = values;
+	const { error, value } = userValidator.createSchema.validate(userValues, {
 		abortEarly: false,
 	});
 
 	if (!error) {
-		return { values: value, errors: {} };
+		return {
+			values: { ...value, ...(avatar ? { avatar } : {}) },
+			errors: {},
+		};
 	}
 
 	const errors: FieldErrors<formValues> = {};
@@ -79,7 +84,17 @@ const useCreateUser = () => {
 	const handleSubmit = form.handleSubmit(async (values) => {
 		setServerError(null);
 		try {
-			await userService.createUser(values);
+			const { avatar, ...userData } = values;
+			if (avatar) {
+				const formData = new FormData();
+				Object.entries(userData).forEach(([key, value]) =>
+					formData.append(key, value),
+				);
+				formData.append("avatar", avatar);
+				await userService.createUser(formData);
+			} else {
+				await userService.createUser(userData);
+			}
 		} catch (error) {
 			const message =
 				error instanceof Error
