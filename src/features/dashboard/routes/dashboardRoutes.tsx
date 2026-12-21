@@ -1,7 +1,8 @@
 import OverviewPage from "../pages/OverviewPage";
-import ReadUserPage from "../pages/ReadUserPage";
+import ReadDetailOrderPage from "../pages/ReadDetailOrderPage";
 import ReadOrderPage from "../pages/ReadOrderPage";
 import ReadProductPage from "../pages/ReadProductPage";
+import ReadUserPage from "../pages/ReadUserPage";
 import { Navigate } from "react-router-dom";
 import CreateUserPage from "../pages/CreateUserPage";
 import CreateProductPage from "../pages/CreateProductPage";
@@ -69,6 +70,10 @@ export const dashboardRoutes = [
 			{
 				path: "read",
 				element: <ReadOrderPage />,
+			},
+			{
+				path: "read/:id",
+				element: <ReadDetailOrderPage />,
 			},
 		],
 	},

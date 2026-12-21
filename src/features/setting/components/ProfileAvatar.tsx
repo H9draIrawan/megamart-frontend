@@ -1,33 +1,35 @@
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { Trash, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { env } from "@/config/env";
+import { Trash, Upload } from "lucide-react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 
 interface ProfileAvatarProps {
 	displayName: string;
+	avatar?: string;
 }
 
-function ProfileAvatar({ displayName }: ProfileAvatarProps) {
-	const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+function ProfileAvatar({ displayName, avatar }: ProfileAvatarProps) {
+	const [previewUrl, setPreviewUrl] = useState<string>();
 	const inputRef = useRef<HTMLInputElement>(null);
+	const savedAvatarUrl = `${env.apiUrl}${avatar}`;
+	const avatarUrl = previewUrl ?? savedAvatarUrl;
 
 	useEffect(() => {
 		return () => {
-			if (avatarUrl) URL.revokeObjectURL(avatarUrl);
+			if (previewUrl) URL.revokeObjectURL(previewUrl);
 		};
-	}, [avatarUrl]);
+	}, [previewUrl]);
 
 	const handleUpload = (event: ChangeEvent<HTMLInputElement>) => {
 		const file = event.target.files?.[0];
 		if (!file) return;
 
-		if (avatarUrl) URL.revokeObjectURL(avatarUrl);
-		setAvatarUrl(URL.createObjectURL(file));
+		setPreviewUrl(URL.createObjectURL(file));
 	};
 
 	const handleRemove = () => {
-		if (avatarUrl) URL.revokeObjectURL(avatarUrl);
-		setAvatarUrl(null);
+		setPreviewUrl(undefined);
 		if (inputRef.current) inputRef.current.value = "";
 	};
 
@@ -37,8 +39,8 @@ function ProfileAvatar({ displayName }: ProfileAvatarProps) {
 				{avatarUrl ? (
 					<img
 						src={avatarUrl}
-						alt="Profile avatar preview"
-						className="size-full rounded-full object-cover"
+						alt={`${displayName} profile avatar`}
+						className="size-full rounded-full object-cover object-center"
 					/>
 				) : (
 					<div className="flex size-full items-center justify-center rounded-full bg-slate-900 text-xl font-bold text-white">

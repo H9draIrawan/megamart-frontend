@@ -85,6 +85,7 @@ function UpdateUserPage() {
 											id="password"
 											label="Password"
 											icon={KeyRound}
+											type="password"
 											name="password"
 											placeholder="Leave blank to keep current password"
 											field={field}

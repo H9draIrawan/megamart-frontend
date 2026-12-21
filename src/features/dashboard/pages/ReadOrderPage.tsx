@@ -239,7 +239,7 @@ function ReadOrderPage() {
 		],
 		data: orders?.data!,
 		onRowDoubleClick: (order: Order) =>
-			navigate("/dashboard/orders/update", { state: order._id }),
+			navigate(`/dashboard/orders/read/${order._id}`, { state: order._id }),
 	};
 
 	const tablePaginationProps: TablePaginationProps = {

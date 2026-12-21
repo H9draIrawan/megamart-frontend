@@ -1,14 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import {
-    BuildingComplex,
-    Globe,
-    KeyRound,
-    Mail,
-    Map,
-    Phone,
-    ShieldCheck,
-    UserRound,
+	BuildingComplex,
+	Globe,
+	KeyRound,
+	Mail,
+	Map,
+	Phone,
+	ShieldCheck,
+	UserRound,
 } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Controller } from "react-hook-form";
@@ -83,6 +83,7 @@ function CreateUserPage() {
 											id="password"
 											label="Password"
 											icon={KeyRound}
+											type="password"
 											name="password"
 											placeholder="Enter password"
 											field={field}

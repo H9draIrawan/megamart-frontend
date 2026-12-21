@@ -51,9 +51,9 @@ const resolver: Resolver<formValues> = (values) => {
 			errors.address = fieldError;
 		} else if (field === "city" && !errors.city) {
 			errors.city = fieldError;
-		} else if (field === "postalCode" && !errors.postal_code) {
+		} else if (field === "postal_code" && !errors.postal_code) {
 			errors.postal_code = fieldError;
-		} else if (field === "countryCode" && !errors.country_code) {
+		} else if (field === "country_code" && !errors.country_code) {
 			errors.country_code = fieldError;
 		} else if (field === "role" && !errors.role) {
 			errors.role = fieldError;

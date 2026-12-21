@@ -120,8 +120,8 @@ function UploadField(props: UploadFieldProps) {
 				<div className="relative size-36 shrink-0 rounded-full bg-linear-to-br from-sky-400 via-emerald-400 to-blue-600 p-0.75 shadow-md shadow-slate-200">
 					{previewUrl ? (
 						<img
+							alt={props.label}
 							src={previewUrl}
-							alt={`${props.label} preview`}
 							className="size-full rounded-full object-cover"
 						/>
 					) : (
@@ -143,7 +143,9 @@ function UploadField(props: UploadFieldProps) {
 
 				<div className="flex flex-col gap-2.5">
 					<div>
-						<p className="text-sm font-semibold text-slate-800">{props.label}</p>
+						<p className="text-sm font-semibold text-slate-800">
+							{props.label}
+						</p>
 						<p className="mt-0.5 text-xs text-slate-500">PNG, JPG, or WebP</p>
 					</div>
 					<div className="flex flex-wrap items-center gap-2">

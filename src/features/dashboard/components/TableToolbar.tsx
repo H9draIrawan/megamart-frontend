@@ -51,7 +51,7 @@ function TableToolbar({
 					<Search size={14} />
 					<Input
 						aria-label={searchPlaceholder}
-						className="h-auto min-w-0 flex-1 border-0 bg-transparent p-0 text-[12px] shadow-none outline-none placeholder:text-slate-300 focus-visible:ring-0 md:text-[12px]"
+						className="h-auto min-w-0 flex-1 border-0 p-0 text-sm text-slate-600 shadow-none outline-none placeholder:text-slate-300 focus-visible:ring-0 md:text-sm"
 						placeholder={searchPlaceholder}
 						onChange={(event) => setSearch(event.target.value)}
 						onKeyDown={(event) => {

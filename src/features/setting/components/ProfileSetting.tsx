@@ -48,7 +48,10 @@ function ProfileSetting({ data }: ProfileSettingProps) {
 
 				<div className="flex min-h-24 flex-col p-3 sm:min-h-0">
 					<div className="flex flex-1 items-center justify-center">
-						<ProfileAvatar displayName={data.username!} />
+						<ProfileAvatar
+							displayName={data.username}
+							avatar={data.avatar}
+						/>
 					</div>
 				</div>
 			</div>
