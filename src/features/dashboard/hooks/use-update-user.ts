@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useForm, type FieldErrors, type Resolver } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 import { userService } from "../services/userService";
 import userValidator from "../validators/user.validator";
-import { useNavigate } from "react-router-dom";
 
 type formValues = {
 	id: string;

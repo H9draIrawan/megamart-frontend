@@ -28,15 +28,21 @@ export const productService = {
 			method: "GET",
 		});
 	},
-	createProduct(data: Record<string, unknown>) {
+	createProduct(data: Record<string, unknown> | FormData) {
 		return requestApi("/products", {
 			method: "POST",
 			data,
 		});
 	},
-	updateProduct(data: Record<string, unknown>) {
-		return requestApi("/products", {
+	updateProduct(id: string, data: Record<string, unknown>) {
+		return requestApi("/products/" + encodeURI(id), {
 			method: "PUT",
+			data,
+		});
+	},
+	updateProductImage(id: string, data: FormData) {
+		return requestApi("/users/avatar/" + encodeURI(id), {
+			method: "PATCH",
 			data,
 		});
 	},

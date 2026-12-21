@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useForm, type FieldErrors, type Resolver } from "react-hook-form";
-import userValidator from "../validators/user.validator";
+import { useNavigate } from "react-router-dom";
 import { userService } from "../services/userService";
+import userValidator from "../validators/user.validator";
 
 type formValues = {
 	username: string;
@@ -64,6 +65,7 @@ const resolver: Resolver<formValues> = (values) => {
 
 const useCreateUser = () => {
 	const [serverError, setServerError] = useState<string | null>(null);
+	const navigate = useNavigate();
 	const form = useForm<formValues>({
 		resolver: resolver,
 		mode: "onChange",
@@ -78,6 +80,7 @@ const useCreateUser = () => {
 			postal_code: "",
 			country_code: "",
 			role: "customer",
+			avatar: undefined,
 		},
 	});
 
@@ -95,6 +98,7 @@ const useCreateUser = () => {
 			} else {
 				await userService.createUser(userData);
 			}
+			navigate(-1);
 		} catch (error) {
 			const message =
 				error instanceof Error

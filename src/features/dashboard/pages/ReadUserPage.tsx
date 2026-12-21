@@ -3,13 +3,13 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import type { User, UserData } from "@/types/user";
 import { formatDateTime } from "@/utils/formatData";
 import {
-	ArrowUpDown,
-	LoaderCircle,
-	Plus,
-	ShieldCheck,
-	SlidersHorizontal,
-	Trash,
-	UserRound,
+    ArrowUpDown,
+    LoaderCircle,
+    Plus,
+    ShieldCheck,
+    SlidersHorizontal,
+    Trash,
+    UserRound,
 } from "lucide-react";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
@@ -17,9 +17,9 @@ import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
 import TableSection, {
-	type TableListProps,
-	type TablePaginationProps,
-	type TableToolbarProps,
+    type TableListProps,
+    type TablePaginationProps,
+    type TableToolbarProps,
 } from "../components/TableSection";
 import { userService } from "../services/userService";
 

@@ -66,7 +66,43 @@ const createSchema = Joi.object({
 		.required(),
 });
 
+const updateSchema = Joi.object({
+	id: Joi.string().trim().required(),
+	name: Joi.string().trim().min(4).max(16).optional(),
+	sku: Joi.string().trim().optional(),
+	description: Joi.string().trim().optional(),
+	category: Joi.string()
+		.trim()
+		.valid(
+			"food & drink",
+			"household & kitchen",
+			"fashion",
+			"electronic",
+			"gadgets & accessories",
+			"beauty & selfcare",
+			"health",
+			"sports & outdoors",
+			"toys & hobbies",
+			"furniture & decor",
+			"books & stationery",
+			"babies & children",
+			"automotive",
+			"pet",
+			"office supplies",
+			"other",
+		)
+		.optional(),
+	stock: Joi.number().min(1).optional(),
+	price: Joi.number().min(0).optional(),
+	discount: Joi.number().min(0).default(0).optional(),
+	status: Joi.string()
+		.trim()
+		.valid("active", "inactive", "archived", "draft")
+		.optional(),
+});
+
 export default {
 	filterSchema,
 	createSchema,
+	updateSchema,
 };

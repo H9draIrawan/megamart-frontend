@@ -1,116 +1,248 @@
-import { Barcode, Boxes, Folder, Package, Percent, Tag } from "lucide-react";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import {
+	BadgeCheck,
+	Barcode,
+	Boxes,
+	Folder,
+	Package,
+	Percent,
+	Tag,
+} from "lucide-react";
+import type { CSSProperties } from "react";
+import { Controller } from "react-hook-form";
+import { useLocation } from "react-router-dom";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
+import DashboardMain from "../components/DashboardMain";
 import DashboardSidebar from "../components/DashboardSidebar";
-import FormDetails from "../components/FormDetails";
 import FormField from "../components/FormField";
-import AvatarField from "../components/AvatarField";
+import useUpdateProduct from "../hooks/use-update-product";
+import { Button } from "@/components/ui/button";
+import UploadField from "../components/UploadField";
 
 function UpdateProductPage() {
+	const { state } = useLocation();
+	const {
+		handleSubmit,
+		control,
+		formState: { isSubmitting },
+		serverError,
+	} = useUpdateProduct(state);
+
 	return (
-		<SidebarProvider className="min-h-screen bg-[#f5f5f5]">
+		<SidebarProvider
+			className="min-h-screen bg-[#f5f5f5]"
+			style={{ "--sidebar-width": "10rem" } as CSSProperties}
+		>
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />
-				<main className="flex-1">
-					<div className="mb-3 flex items-center gap-2">
-						<h1 className="text-[12px] font-semibold text-[#252525]">
-							Update Product
-						</h1>
-					</div>
-
-					<section className="border border-slate-100 bg-white p-3 shadow-sm sm:p-4">
-						<FormDetails submitLabel="Save Changes">
-							<FormField id="product-name" label="Product Name" icon={Package}>
-								<Input
-									id="product-name"
-									name="name"
-									defaultValue="Apple iPhone 15 Pro Max"
-									placeholder="Enter product name"
-									className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
-								/>
-							</FormField>
-
-							<div className="grid gap-3 sm:grid-cols-2">
-								<FormField id="sku" label="SKU" icon={Barcode}>
-									<Input
-										id="sku"
-										name="sku"
-										defaultValue="PRD-1001"
-										placeholder="Enter SKU"
-										className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+				<DashboardMain title="Update Product">
+					<form
+						className="space-y-3 px-1 pb-1 pt-4 sm:px-2"
+						noValidate
+						onSubmit={handleSubmit}
+					>
+						<div className="grid gap-3 sm:grid-cols-2">
+							<Controller
+								control={control}
+								name="name"
+								render={({ field, fieldState }) => (
+									<FormField
+										id="name"
+										label="Name"
+										icon={Package}
+										placeholder="Enter name"
+										field={field}
+										error={fieldState.error?.message}
 									/>
-								</FormField>
-								<FormField id="category" label="Category" icon={Folder}>
+								)}
+							/>
+							<Controller
+								control={control}
+								name="sku"
+								render={({ field, fieldState }) => (
+									<FormField
+										id="sku"
+										label="SKU"
+										icon={Barcode}
+										placeholder="Enter sku"
+										field={field}
+										error={fieldState.error?.message}
+									/>
+								)}
+							/>
+						</div>
+
+						<Controller
+							control={control}
+							name="category"
+							render={({ field, fieldState }) => (
+								<FormField
+									id="category"
+									label="Category"
+									icon={Folder}
+									placeholder="Enter category"
+									field={field}
+									error={fieldState.error?.message}
+								>
 									<select
-										id="category"
-										name="category"
-										defaultValue="Smartphones"
-										className="h-9 w-full appearance-none rounded-lg border border-slate-200 bg-transparent pl-8 pr-3 text-[10px] text-slate-500 outline-none transition focus-visible:border-blue-400 focus-visible:ring-3 focus-visible:ring-blue-500/15"
+										id="status"
+										name="status"
+										value={field.value ?? ""}
+										onChange={field.onChange}
+										onBlur={field.onBlur}
+										ref={field.ref}
+										aria-invalid={Boolean(fieldState.error)}
+										className="h-9 w-full appearance-none rounded-lg border border-slate-200 bg-transparent pl-8 pr-3 text-sm outline-none transition focus-visible:border-blue-400 focus-visible:ring-3 focus-visible:ring-blue-500/15"
 									>
-										<option value="Smartphones">Smartphones</option>
-										<option value="Audio">Audio</option>
-										<option value="Wearables">Wearables</option>
-										<option value="Cameras">Cameras</option>
+										<option value="food & drink">Food & Drink </option>
+										<option value="household & kitchen">
+											Household & Kitchen
+										</option>
+										<option value="fashion">Fashion</option>
+										<option value="electronic">Electronic </option>
+										<option value="gadgets & accessories">
+											Gadgets & Accessories
+										</option>
+										<option value="beauty & selfcare">Beauty & Selfcare</option>
+										<option value="health">Health</option>
+										<option value="sports & outdoors">Sports & Outdoors</option>
+										<option value="toys & hobbies">Toys & Hobbies</option>
+										<option value="furniture & decor">Furniture & Decor</option>
+										<option value="books & stationery">
+											Books & Stationery
+										</option>
+										<option value="babies & children">Babies & Children</option>
+										<option value="automotive">Automotive</option>
+										<option value="pet">Pet</option>
+										<option value="office supplies">Office Supplies</option>
+										<option value="other">Other</option>
 									</select>
 								</FormField>
-							</div>
-
-							<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-								<FormField id="price" label="Price" icon={Tag}>
-									<Input
+							)}
+						/>
+						<div className="grid gap-3 sm:grid-cols-3">
+							<Controller
+								control={control}
+								name="price"
+								render={({ field, fieldState }) => (
+									<FormField
 										id="price"
-										name="price"
 										type="number"
-										min="0"
-										step="0.01"
-										defaultValue="1099"
+										label="Price"
+										icon={Tag}
 										placeholder="Enter price"
-										className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+										field={field}
+										error={fieldState.error?.message}
 									/>
-								</FormField>
-								<FormField id="discount" label="Discount" icon={Percent}>
-									<Input
+								)}
+							/>
+							<Controller
+								control={control}
+								name="discount"
+								render={({ field, fieldState }) => (
+									<FormField
 										id="discount"
-										name="discount"
-										type="number"
-										min="0"
-										max="100"
-										step="1"
-										defaultValue="8"
-										placeholder="Enter discount percentage"
-										className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+										label="Discount"
+										icon={Percent}
+										placeholder="Enter discount"
+										field={field}
+										error={fieldState.error?.message}
 									/>
-								</FormField>
-								<FormField id="stock" label="Stock" icon={Boxes}>
-									<Input
+								)}
+							/>
+							<Controller
+								control={control}
+								name="stock"
+								render={({ field, fieldState }) => (
+									<FormField
 										id="stock"
-										name="stock"
-										type="number"
-										min="0"
-										step="1"
-										defaultValue="24"
-										placeholder="Enter stock quantity"
-										className="h-9 rounded-lg border-slate-200 pl-8 text-[10px] shadow-none placeholder:text-slate-400"
+										label="Stock"
+										icon={Boxes}
+										placeholder="Enter stock"
+										field={field}
+										error={fieldState.error?.message}
 									/>
-								</FormField>
-							</div>
-
-							<FormField id="product-description" label="Description">
-								<Textarea
-									id="product-description"
-									name="description"
-									defaultValue="Premium smartphone with an advanced camera system."
-									placeholder="Enter product description"
-									className="min-h-20 resize-y rounded-lg border-slate-200 text-[10px] shadow-none placeholder:text-slate-400"
+								)}
+							/>
+						</div>
+						<Controller
+							control={control}
+							name="description"
+							render={({ field, fieldState }) => (
+								<FormField
+									id="description"
+									label="Description"
+									placeholder="Enter description"
+									field={field}
+									error={fieldState.error?.message}
+									textarea
 								/>
-							</FormField>
-						</FormDetails>
-					</section>
-				</main>
+							)}
+						/>
+						<Controller
+							control={control}
+							name="image"
+							render={({ field }) => (
+								<UploadField
+									id="image"
+									name="image"
+									label="Image"
+									variant="image"
+									accept="image/png,image/jpeg,image/webp"
+									file={field.value}
+									onChange={field.onChange}
+								/>
+							)}
+						/>
+						<Controller
+							control={control}
+							name="status"
+							render={({ field, fieldState }) => (
+								<FormField
+									id="status"
+									label="Status"
+									icon={BadgeCheck}
+									placeholder="Enter status"
+									field={field}
+									error={fieldState.error?.message}
+								>
+									<select
+										id="status"
+										name="status"
+										value={field.value ?? ""}
+										onChange={field.onChange}
+										onBlur={field.onBlur}
+										ref={field.ref}
+										aria-invalid={Boolean(fieldState.error)}
+										className="h-9 w-full appearance-none rounded-lg border border-slate-200 bg-transparent pl-8 pr-3 text-sm outline-none transition focus-visible:border-blue-400 focus-visible:ring-3 focus-visible:ring-blue-500/15"
+									>
+										<option value="draft">Draft</option>
+										<option value="active">Active</option>
+										<option value="inactive">Inactive</option>
+										<option value="archived">Archived</option>
+									</select>
+								</FormField>
+							)}
+						/>
+						{serverError && (
+							<p role="alert" className="text-sm text-red-600">
+								{serverError}
+							</p>
+						)}
+
+						<div className="flex justify-end pt-1 sm:justify-start">
+							<Button
+								type="submit"
+								disabled={isSubmitting}
+								className="h-8 rounded-full bg-sky-600 px-5 text-sm font-medium text-white hover:bg-sky-700"
+							>
+								{isSubmitting ? "Updating..." : "Update Product"}
+							</Button>
+						</div>
+					</form>
+				</DashboardMain>
 				<DashboardFooter />
 			</SidebarInset>
 		</SidebarProvider>

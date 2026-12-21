@@ -1,24 +1,25 @@
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { Button } from "@base-ui/react";
 import {
+	BuildingComplex,
 	Globe,
 	KeyRound,
 	Mail,
+	Map,
 	Phone,
 	ShieldCheck,
 	UserRound,
-	BuildingComplex,
-	Map,
 } from "lucide-react";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import type { CSSProperties } from "react";
+import { Controller } from "react-hook-form";
+import { useLocation } from "react-router-dom";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
+import DashboardMain from "../components/DashboardMain";
 import DashboardSidebar from "../components/DashboardSidebar";
 import FormField from "../components/FormField";
-import AvatarField from "../components/AvatarField";
+import UploadField from "../components/UploadField";
 import useUpdateUser from "../hooks/use-update-user";
-import { Button } from "@base-ui/react";
-import { Controller } from "react-hook-form";
-import DashboardMain from "../components/DashboardMain";
-import { useLocation } from "react-router-dom";
 
 function UpdateUserPage() {
 	const { state } = useLocation();
@@ -30,7 +31,10 @@ function UpdateUserPage() {
 	} = useUpdateUser(state);
 
 	return (
-		<SidebarProvider className="min-h-screen bg-[#f5f5f5]">
+		<SidebarProvider
+			className="min-h-screen bg-[#f5f5f5]"
+			style={{ "--sidebar-width": "10rem" } as CSSProperties}
+		>
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />
@@ -40,7 +44,7 @@ function UpdateUserPage() {
 						noValidate
 						onSubmit={handleSubmit}
 					>
-						<div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(200px,0.8fr)]">
+						<div className="grid gap-3 sm:grid-cols-2">
 							<div className="space-y-3">
 								<Controller
 									control={control}
@@ -82,7 +86,7 @@ function UpdateUserPage() {
 											label="Password"
 											icon={KeyRound}
 											name="password"
-											placeholder="Enter password"
+											placeholder="Leave blank to keep current password"
 											field={field}
 											error={fieldState.error?.message}
 										/>
@@ -96,7 +100,11 @@ function UpdateUserPage() {
 										control={control}
 										name="avatar"
 										render={({ field }) => (
-											<AvatarField
+											<UploadField
+												id="avatar"
+												name="avatar"
+												label="Profile photo"
+												variant="avatar"
 												file={field.value}
 												onChange={field.onChange}
 											/>
@@ -229,7 +237,7 @@ function UpdateUserPage() {
 							<Button
 								type="submit"
 								disabled={isSubmitting}
-								className="h-8 rounded-full bg-blue-600 px-5 text-sm font-medium text-white hover:bg-blue-700"
+								className="h-8 rounded-full bg-sky-600 px-5 text-sm font-medium text-white hover:bg-sky-700"
 							>
 								{isSubmitting ? "Updating..." : "Update User"}
 							</Button>

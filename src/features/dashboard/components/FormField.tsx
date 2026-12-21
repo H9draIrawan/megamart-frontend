@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 
 interface FormFieldProps<
 	TFieldValues extends FieldValues,
-	TName extends FieldPathByValue<TFieldValues, string>,
+	TName extends FieldPathByValue<TFieldValues, unknown>,
 > {
 	id: string;
 	label: string;
@@ -27,7 +27,7 @@ interface FormFieldProps<
 
 function FormField<
 	TFieldValues extends FieldValues,
-	TName extends FieldPathByValue<TFieldValues, string>,
+	TName extends FieldPathByValue<TFieldValues, unknown>,
 >({
 	id,
 	label,

@@ -1,23 +1,24 @@
+import { Button } from "@/components/ui/button";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import {
-	BuildingComplex,
-	Globe,
-	KeyRound,
-	Mail,
-	Map,
-	Phone,
-	ShieldCheck,
-	UserRound,
+    BuildingComplex,
+    Globe,
+    KeyRound,
+    Mail,
+    Map,
+    Phone,
+    ShieldCheck,
+    UserRound,
 } from "lucide-react";
+import type { CSSProperties } from "react";
+import { Controller } from "react-hook-form";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
+import DashboardMain from "../components/DashboardMain";
 import DashboardSidebar from "../components/DashboardSidebar";
 import FormField from "../components/FormField";
-import AvatarField from "../components/AvatarField";
-import DashboardMain from "../components/DashboardMain";
+import UploadField from "../components/UploadField";
 import useCreateUser from "../hooks/use-create-user";
-import { Button } from "@/components/ui/button";
-import { Controller } from "react-hook-form";
 
 function CreateUserPage() {
 	const {
@@ -28,7 +29,10 @@ function CreateUserPage() {
 	} = useCreateUser();
 
 	return (
-		<SidebarProvider className="min-h-screen bg-[#f5f5f5]">
+		<SidebarProvider
+			className="min-h-screen bg-[#f5f5f5]"
+			style={{ "--sidebar-width": "10rem" } as CSSProperties}
+		>
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />
@@ -94,7 +98,11 @@ function CreateUserPage() {
 										control={control}
 										name="avatar"
 										render={({ field }) => (
-											<AvatarField
+											<UploadField
+												id="avatar"
+												name="avatar"
+												label="Profile photo"
+												variant="avatar"
 												file={field.value}
 												onChange={field.onChange}
 											/>

@@ -1,11 +1,11 @@
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import type { CSSProperties } from "react";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
 import MetricSection from "../components/MetricSection";
 import OrderTasks from "../components/OrderTasks";
 import TrafficAnalytics from "../components/TrafficAnalytics";
-import type { CSSProperties } from "react";
 
 const metrics = [
 	{ label: "Views", value: "7,265", change: "+11.01%", blue: true },

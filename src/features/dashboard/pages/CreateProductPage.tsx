@@ -1,7 +1,8 @@
-import { Barcode, Boxes, Folder, Package, Percent, Tag } from "lucide-react";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Input } from "@/components/ui/input";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Textarea } from "@/components/ui/textarea";
+import { Barcode, Boxes, Folder, Package, Percent, Tag } from "lucide-react";
+import type { CSSProperties } from "react";
 import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
@@ -11,7 +12,10 @@ import UploadField from "../components/UploadField";
 
 function CreateProductPage() {
 	return (
-		<SidebarProvider className="min-h-screen bg-[#f5f5f5]">
+		<SidebarProvider
+			className="min-h-screen bg-[#f5f5f5]"
+			style={{ "--sidebar-width": "10rem" } as CSSProperties}
+		>
 			<DashboardSidebar />
 			<SidebarInset className="min-w-0 gap-3 bg-transparent px-2.5 py-2.5 text-[12px] sm:px-3.75 sm:py-3.5">
 				<DashboardHeader />
@@ -119,7 +123,6 @@ function CreateProductPage() {
 								id="image"
 								name="image"
 								label="Image"
-								helperText="PNG, JPG, or WebP. Maximum 2 MB."
 								accept="image/png,image/jpeg,image/webp"
 							/>
 
