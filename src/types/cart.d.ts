@@ -1,14 +1,11 @@
-export type CartItem = {
-	id: string;
-	productId: string | number;
-	name: string;
-	price: number;
-	quantity: number;
-	image?: string;
-	subtotal: number;
-};
-
 export type Cart = {
-	items: CartItem[];
+	_id: string;
+	items: [
+		{
+			fk_product_id: string;
+			quantity: number;
+			subtotal: number;
+		},
+	];
 	total: number;
 };

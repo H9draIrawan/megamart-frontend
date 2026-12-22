@@ -1,7 +1,7 @@
 import Joi from "joi";
 
 const filterSchema = Joi.object({
-	search: Joi.string().trim().optional(),
+	search: Joi.string().trim().allow("").optional(),
 	category: Joi.string()
 		.trim()
 		.valid(
@@ -22,11 +22,19 @@ const filterSchema = Joi.object({
 			"office supplies",
 			"other",
 		)
+		.allow("")
 		.optional(),
 	status: Joi.string()
 		.trim()
 		.valid("active", "inactive", "archived", "draft")
+		.allow("")
 		.optional(),
+	start_date: Joi.date().iso().allow("").optional(),
+	end_date: Joi.date().iso().min(Joi.ref("start_date")).allow("").optional(),
+	sort_by: Joi.string()
+		.trim()
+		.valid("createdAt", "price", "discount", "stock")
+		.default("createdAt"),
 	page: Joi.number().min(1).default(1),
 	limit: Joi.number().min(10).max(50).default(10),
 	sort: Joi.string().valid("asc", "desc").default("desc"),
@@ -34,7 +42,7 @@ const filterSchema = Joi.object({
 
 const createSchema = Joi.object({
 	name: Joi.string().trim().min(4).max(16).required(),
-	sku: Joi.string().trim().required(),
+	sku: Joi.string().trim().min(8).max(16).optional(),
 	description: Joi.string().trim().required(),
 	category: Joi.string()
 		.trim()
@@ -69,7 +77,7 @@ const createSchema = Joi.object({
 const updateSchema = Joi.object({
 	id: Joi.string().trim().required(),
 	name: Joi.string().trim().min(4).max(16).optional(),
-	sku: Joi.string().trim().optional(),
+	sku: Joi.string().trim().min(8).max(16).optional(),
 	description: Joi.string().trim().optional(),
 	category: Joi.string()
 		.trim()

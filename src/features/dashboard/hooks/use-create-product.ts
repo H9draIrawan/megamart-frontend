@@ -65,7 +65,7 @@ const resolver: Resolver<formValues> = (values) => {
 	return { values: {}, errors };
 };
 
-const useCreateUser = () => {
+const useCreateProduct = () => {
 	const [serverError, setServerError] = useState<string | null>(null);
 	const navigate = useNavigate();
 	const form = useForm<formValues>({
@@ -116,4 +116,4 @@ const useCreateUser = () => {
 	};
 };
 
-export default useCreateUser;
+export default useCreateProduct;

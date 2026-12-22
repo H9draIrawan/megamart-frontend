@@ -12,6 +12,7 @@ export const productService = {
 			search: search,
 			category: String(filter.category),
 			status: String(filter.status),
+			sort_by: String(filter.sort_by),
 			start_date: String(filter.start_date),
 			end_date: String(filter.end_date),
 			page: String(page),

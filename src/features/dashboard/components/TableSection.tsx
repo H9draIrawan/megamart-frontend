@@ -25,23 +25,18 @@ export interface TablePaginationProps {
 }
 
 interface TableSectionProps<T> {
-	title: string;
 	tableToolbarProps: TableToolbarProps;
 	tableListProps: TableListProps<T>;
 	tablePaginationProps: TablePaginationProps;
 }
 
 function TableSection<T>({
-	title,
 	tableToolbarProps,
 	tableListProps,
 	tablePaginationProps,
 }: TableSectionProps<T>) {
 	return (
 		<section className="overflow-hidden rounded-[10px] bg-white">
-			<div className="px-5 pt-5 pb-3">
-				<h1 className="text-[13px] font-semibold text-slate-900">{title}</h1>
-			</div>
 			<TableToolbar
 				actions={tableToolbarProps.actions}
 				searchPlaceholder={tableToolbarProps.searchPlaceholder}

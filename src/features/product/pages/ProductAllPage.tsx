@@ -81,7 +81,7 @@ function ProductAllPage() {
 			{
 				key: "sort_by",
 				label: "Sort By",
-				value: filter.sort_by ?? "",
+				value: filter.sort_by ?? "createdAt",
 				options: [
 					{ label: "Date", value: "createdAt" },
 					{ label: "Price", value: "price" },

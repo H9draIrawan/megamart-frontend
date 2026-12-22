@@ -42,7 +42,7 @@ function CreateUserPage() {
 						noValidate
 						onSubmit={handleSubmit}
 					>
-						<div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(200px,0.8fr)]">
+						<div className="grid gap-3 sm:grid-cols-2">
 							<div className="space-y-3">
 								<Controller
 									control={control}
@@ -236,7 +236,7 @@ function CreateUserPage() {
 							<Button
 								type="submit"
 								disabled={isSubmitting}
-								className="h-8 rounded-full bg-blue-600 px-5 text-sm font-medium text-white hover:bg-blue-700"
+								className="h-8 rounded-full bg-sky-600 px-5 text-sm font-medium text-white hover:bg-sky-700"
 							>
 								{isSubmitting ? "Creating..." : "Create User"}
 							</Button>

@@ -3,20 +3,20 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import type { Order, OrderData } from "@/types/order";
 import { formatDateTime, formatPrice } from "@/utils/formatData";
 import {
-    ArrowUpDown,
-    Ban,
-    LoaderCircle,
-    SlidersHorizontal,
-    Truck,
+	ArrowUpDown,
+	Ban,
+	LoaderCircle,
+	SlidersHorizontal,
+	Truck,
 } from "lucide-react";
 import { type CSSProperties, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
 import TableSection, {
-    type TableListProps,
-    type TablePaginationProps,
-    type TableToolbarProps,
+	type TableListProps,
+	type TablePaginationProps,
+	type TableToolbarProps,
 } from "../components/TableSection";
 import { orderService } from "../services/orderService";
 
@@ -81,7 +81,7 @@ function ReadOrderPage() {
 					key: "status",
 					label: "Status",
 					value: filter.status ?? "",
-					type : "select",
+					type: "select",
 					options: [
 						{ label: "All", value: "" },
 						{ label: "Unpaid", value: "unpaid" },
@@ -92,13 +92,13 @@ function ReadOrderPage() {
 					],
 				},
 				{
-					key: "start date",
+					key: "start_date",
 					label: "Start Date",
 					value: filter.start_date ?? "",
 					type: "date",
 				},
 				{
-					key: "end date",
+					key: "end_date",
 					label: "End Date",
 					value: filter.end_date ?? "",
 					type: "date",
@@ -266,7 +266,6 @@ function ReadOrderPage() {
 					</div>
 				) : (
 					<TableSection
-						title="Order List"
 						tableToolbarProps={tableToolbarProps}
 						tableListProps={tableListProps}
 						tablePaginationProps={tablePaginationProps}

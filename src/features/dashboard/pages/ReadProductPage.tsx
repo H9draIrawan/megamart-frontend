@@ -29,6 +29,7 @@ function ReadProductPage() {
 	const [filter, setFilter] = useState({
 		category: "",
 		status: "",
+		sort_by: "createdAt",
 		start_date: "",
 		end_date: "",
 	});
@@ -123,13 +124,25 @@ function ReadProductPage() {
 					],
 				},
 				{
-					key: "start date",
+					key: "sort_by",
+					label: "Sort By",
+					value: filter.sort_by ?? "",
+					type: "select",
+					options: [
+						{ label: "Created At", value: "createdAt" },
+						{ label: "Price", value: "price" },
+						{ label: "Discount", value: "discount" },
+						{ label: "Stock", value: "stock" },
+					],
+				},
+				{
+					key: "start_date",
 					label: "Start Date",
 					value: filter.start_date ?? "",
 					type: "date",
 				},
 				{
-					key: "end date",
+					key: "end_date",
 					label: "End Date",
 					value: filter.end_date ?? "",
 					type: "date",
@@ -139,16 +152,19 @@ function ReadProductPage() {
 				setFilter({
 					category: "",
 					status: "",
+					sort_by: "createdAt",
 					start_date: "",
 					end_date: "",
 				}),
-			onFilterSubmit: (value: Record<string, unknown>) =>
+			onFilterSubmit: (value: Record<string, unknown>) => {
 				setFilter({
 					category: String(value.category ?? ""),
 					status: String(value.status ?? ""),
+					sort_by: String(value.sort_by ?? ""),
 					start_date: String(value.start_date ?? ""),
 					end_date: String(value.end_date ?? ""),
-				}),
+				});
+			},
 		},
 	};
 
@@ -192,6 +208,24 @@ function ReadProductPage() {
 					<div className="flex flex-col">
 						<span className="block font-medium">
 							{formatPrice(product.price)}
+						</span>
+					</div>
+				),
+			},
+			{
+				header: "Discount",
+				render: (product: Product) => (
+					<div className="flex flex-col">
+						<span className="block font-medium text-center">{`${product.discount}%`}</span>
+					</div>
+				),
+			},
+			{
+				header: "Stock",
+				render: (product: Product) => (
+					<div className="flex flex-col">
+						<span className="block font-medium text-center">
+							{product.stock}
 						</span>
 					</div>
 				),
@@ -284,7 +318,6 @@ function ReadProductPage() {
 					</div>
 				) : (
 					<TableSection
-						title="Product List"
 						tableToolbarProps={tableToolbarProps}
 						tableListProps={tableListProps}
 						tablePaginationProps={tablePaginationProps}
