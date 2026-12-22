@@ -73,15 +73,15 @@ const useCreateProduct = () => {
 		mode: "onChange",
 		reValidateMode: "onChange",
 		defaultValues: {
-			name: "",
-			sku: "",
-			description: "",
-			category: "",
+			name: undefined,
+			sku: undefined,
+			description: undefined,
+			category: undefined,
 			stock: 1,
 			price: 0,
 			discount: 0,
 			image: undefined,
-			status: "",
+			status: "draft",
 		},
 	});
 

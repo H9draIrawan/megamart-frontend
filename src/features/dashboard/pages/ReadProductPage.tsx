@@ -187,6 +187,14 @@ function ReadProductPage() {
 				),
 			},
 			{
+				header: "SKU",
+				render: (product: Product) => (
+					<div className="flex flex-col">
+						<span className="block font-medium">{product.sku}</span>
+					</div>
+				),
+			},
+			{
 				header: "Description",
 				render: (product: Product) => (
 					<div className="flex flex-col">

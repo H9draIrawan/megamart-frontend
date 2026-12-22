@@ -13,7 +13,7 @@ const filterSchema = Joi.object({
 });
 
 const createSchema = Joi.object({
-	username: Joi.string().trim().min(4).max(16).required(),
+	username: Joi.string().trim().min(4).required(),
 	email: Joi.string().trim().email().required(),
 	password: Joi.string().min(8).required(),
 	phone: Joi.string()
@@ -31,7 +31,7 @@ const createSchema = Joi.object({
 
 const updateSchema = Joi.object({
 	id: Joi.string().trim().required(),
-	username: Joi.string().trim().min(4).max(16).optional(),
+	username: Joi.string().trim().min(4).optional(),
 	email: Joi.string().trim().email().optional(),
 	password: Joi.string().min(8).optional(),
 	phone: Joi.string()

@@ -22,16 +22,44 @@ interface UploadFieldProps {
 	onChange?: (file?: File | string) => void;
 }
 
-function UploadField(props: UploadFieldProps) {
+const DEFAULT_ACCEPT = "image/png,image/jpeg,image/webp";
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
+
+function getPreviewUrl(file: File | string) {
+	return typeof file === "string"
+		? `${env.apiUrl}${file}`
+		: URL.createObjectURL(file);
+}
+
+function getFileName(file: File | string) {
+	return typeof file === "string" ? file.split("/").pop() : file.name;
+}
+
+function normalizeFile(file?: File | string) {
+	if (typeof file !== "string") return file;
+	const normalizedFile = file.trim();
+	const fileName = normalizedFile.split(/[/?#]/).filter(Boolean).pop();
+	return fileName && fileName !== "undefined" ? file : undefined;
+}
+
+function UploadField({
+	id,
+	name,
+	label,
+	variant = "image",
+	accept = DEFAULT_ACCEPT,
+	file,
+	onChange,
+}: UploadFieldProps) {
+	const inputRef = useRef<HTMLInputElement>(null);
 	const [selectedFile, setSelectedFile] = useState<File>();
 	const [previewUrl, setPreviewUrl] = useState("");
 	const [isDragging, setIsDragging] = useState(false);
 	const [error, setError] = useState("");
-	const inputRef = useRef<HTMLInputElement>(null);
-	const isAvatar = props.variant === "avatar";
-	const isControlled = props.onChange !== undefined;
-	const activeFile = isControlled ? props.file : selectedFile;
-	const accept = props.accept ?? "image/png,image/jpeg,image/webp";
+
+	const isControlled = onChange !== undefined;
+	const activeFile = normalizeFile(isControlled ? file : selectedFile);
+	const isAvatar = variant === "avatar";
 
 	useEffect(() => {
 		if (!activeFile) {
@@ -40,37 +68,38 @@ function UploadField(props: UploadFieldProps) {
 		}
 
 		if (typeof activeFile === "string") {
-			setPreviewUrl(`${env.apiUrl}${activeFile}`);
+			setPreviewUrl(getPreviewUrl(activeFile));
 			return;
 		}
 
-		const url = URL.createObjectURL(activeFile);
-		setPreviewUrl(url);
-		return () => URL.revokeObjectURL(url);
+		const objectUrl = getPreviewUrl(activeFile);
+		setPreviewUrl(objectUrl);
+		return () => URL.revokeObjectURL(objectUrl);
 	}, [activeFile]);
 
-	const setFile = (file?: File) => {
-		if (!file) return;
+	const resetInput = () => {
+		if (inputRef.current) inputRef.current.value = "";
+	};
 
-		if (!file.type.startsWith("image/")) {
-			setError("Please choose an image file.");
-			if (!isControlled) setSelectedFile(undefined);
-			if (inputRef.current) inputRef.current.value = "";
-			return;
-		}
+	const setFile = (nextFile?: File) => {
+		if (!nextFile) return;
 
-		if (file.size > 5 * 1024 * 1024) {
-			setError("The image must be smaller than 5 MB.");
-			if (!isControlled) setSelectedFile(undefined);
-			if (inputRef.current) inputRef.current.value = "";
+		const validationError = !nextFile.type.startsWith("image/")
+			? "Please choose an image file."
+			: nextFile.size > MAX_FILE_SIZE
+				? "The image must be smaller than 10 MB."
+				: "";
+		if (validationError) {
+			setError(validationError);
+			resetInput();
 			return;
 		}
 
 		setError("");
-		if (props.onChange) {
-			props.onChange(file);
+		if (isControlled) {
+			onChange(nextFile);
 		} else {
-			setSelectedFile(file);
+			setSelectedFile(nextFile);
 		}
 	};
 
@@ -81,30 +110,29 @@ function UploadField(props: UploadFieldProps) {
 	const handleDrop = (event: DragEvent<HTMLDivElement>) => {
 		event.preventDefault();
 		setIsDragging(false);
-		const file = event.dataTransfer.files?.[0];
-		if (file && inputRef.current) {
+
+		const droppedFile = event.dataTransfer.files?.[0];
+		if (droppedFile && inputRef.current) {
 			const transfer = new DataTransfer();
-			transfer.items.add(file);
+			transfer.items.add(droppedFile);
 			inputRef.current.files = transfer.files;
 		}
-		setFile(file);
+		setFile(droppedFile);
 	};
 
 	const handleRemove = () => {
-		if (props.onChange) {
-			props.onChange(undefined);
+		if (isControlled) {
+			onChange(undefined);
 		} else {
 			setSelectedFile(undefined);
 		}
 		setError("");
-		if (inputRef.current) inputRef.current.value = "";
+		resetInput();
 	};
 
 	const openFilePicker = () => {
-		if (inputRef.current) {
-			if (props.variant === "avatar") inputRef.current.value = "";
-			inputRef.current.click();
-		}
+		if (isAvatar && inputRef.current) inputRef.current.value = "";
+		inputRef.current?.click();
 	};
 
 	const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -114,13 +142,19 @@ function UploadField(props: UploadFieldProps) {
 		}
 	};
 
+	const errorMessage = error ? (
+		<p role="alert" className="text-xs text-red-600">
+			{error}
+		</p>
+	) : null;
+
 	if (isAvatar) {
 		return (
 			<div className="flex flex-wrap items-center gap-4 sm:gap-5">
 				<div className="relative size-36 shrink-0 rounded-full bg-linear-to-br from-sky-400 via-emerald-400 to-blue-600 p-0.75 shadow-md shadow-slate-200">
-					{previewUrl ? (
+					{activeFile && previewUrl ? (
 						<img
-							alt={props.label}
+							alt={label}
 							src={previewUrl}
 							className="size-full rounded-full object-cover"
 						/>
@@ -133,8 +167,8 @@ function UploadField(props: UploadFieldProps) {
 
 				<Input
 					ref={inputRef}
-					id={props.id}
-					name={props.name}
+					id={id}
+					name={name}
 					type="file"
 					accept={accept}
 					className="hidden"
@@ -143,9 +177,7 @@ function UploadField(props: UploadFieldProps) {
 
 				<div className="flex flex-col gap-2.5">
 					<div>
-						<p className="text-sm font-semibold text-slate-800">
-							{props.label}
-						</p>
+						<p className="text-sm font-semibold text-slate-800">{label}</p>
 						<p className="mt-0.5 text-xs text-slate-500">PNG, JPG, or WebP</p>
 					</div>
 					<div className="flex flex-wrap items-center gap-2">
@@ -171,37 +203,28 @@ function UploadField(props: UploadFieldProps) {
 						</Button>
 					</div>
 				</div>
-				{error && (
-					<p role="alert" className="w-full text-xs text-red-600">
-						{error}
-					</p>
-				)}
+				{errorMessage && <div className="w-full">{errorMessage}</div>}
 			</div>
 		);
 	}
 
-	const fileName =
-		typeof activeFile === "string"
-			? activeFile.split("/").pop()
-			: activeFile?.name;
-
 	return (
 		<div className="space-y-2">
-			<Label htmlFor={props.id} className="block text-sm text-[#374151]">
-				{props.label}
+			<Label htmlFor={id} className="block text-sm text-[#374151]">
+				{label}
 			</Label>
 
 			<Input
 				ref={inputRef}
-				id={props.id}
-				name={props.name}
+				id={id}
+				name={name}
 				type="file"
 				accept={accept}
 				className="hidden"
 				onChange={handleChange}
 			/>
 
-			{previewUrl ? (
+			{previewUrl && activeFile ? (
 				<div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50/60 p-2.5">
 					<img
 						src={previewUrl}
@@ -210,7 +233,7 @@ function UploadField(props: UploadFieldProps) {
 					/>
 					<div className="min-w-0 flex-1">
 						<p className="truncate text-xs font-medium text-slate-700">
-							{fileName}
+							{getFileName(activeFile)}
 						</p>
 						<p className="mt-0.5 text-[11px] text-emerald-600">Image ready</p>
 						<div className="mt-1.5 flex gap-1.5">
@@ -264,16 +287,12 @@ function UploadField(props: UploadFieldProps) {
 						drop
 					</p>
 					<p className="mt-0.5 text-[10px] text-slate-400">
-						PNG, JPG, or WebP. Maximum 5 MB.
+						PNG, JPG, or WebP. Maximum 10 MB.
 					</p>
 				</div>
 			)}
 
-			{error && (
-				<p role="alert" className="text-xs text-red-600">
-					{error}
-				</p>
-			)}
+			{errorMessage}
 		</div>
 	);
 }

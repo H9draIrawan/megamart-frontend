@@ -94,6 +94,7 @@ function CreateProductPage() {
 										aria-invalid={Boolean(fieldState.error)}
 										className="h-9 w-full appearance-none rounded-lg border border-slate-200 bg-transparent pl-8 pr-3 text-sm outline-none transition focus-visible:border-blue-400 focus-visible:ring-3 focus-visible:ring-blue-500/15"
 									>
+										<option value={undefined}>None</option>
 										<option value="food & drink">Food & Drink </option>
 										<option value="household & kitchen">
 											Household & Kitchen
@@ -142,6 +143,7 @@ function CreateProductPage() {
 								render={({ field, fieldState }) => (
 									<FormField
 										id="discount"
+										type="number"
 										label="Discount"
 										icon={Percent}
 										placeholder="Enter discount"
@@ -156,6 +158,7 @@ function CreateProductPage() {
 								render={({ field, fieldState }) => (
 									<FormField
 										id="stock"
+										type="number"
 										label="Stock"
 										icon={Boxes}
 										placeholder="Enter stock"
