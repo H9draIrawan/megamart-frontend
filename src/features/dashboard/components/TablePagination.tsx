@@ -18,13 +18,13 @@ function TablePagination({
 	onPageChange,
 }: TablePaginationProps) {
 	const visiblePageCount = Math.min(totalPages, 5);
-	const firstVisiblePage = Math.max(
+	const firstPage = Math.max(
 		1,
 		Math.min(currentPage - 2, totalPages - visiblePageCount + 1),
 	);
 	const visiblePages = Array.from(
 		{ length: visiblePageCount },
-		(_, index) => firstVisiblePage + index,
+		(_, index) => firstPage + index,
 	);
 
 	const goToPage = (page: number) => {

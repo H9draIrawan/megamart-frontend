@@ -14,7 +14,7 @@ function ProductHeader() {
 	const segments = pathname.split("/").filter(Boolean);
 
 	return (
-		<Breadcrumb className="py-3 text-sm text-gray-500">
+		<Breadcrumb className="py-6 text-sm text-gray-500">
 			<BreadcrumbList className="gap-2">
 				<BreadcrumbItem>
 					<BreadcrumbLink render={<Link to={"/"} />}>Home</BreadcrumbLink>

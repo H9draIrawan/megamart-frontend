@@ -3,11 +3,11 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import type { Product, ProductData } from "@/types/product";
 import { formatDateTime, formatPrice } from "@/utils/formatData";
 import {
-    ArrowUpDown,
-    LoaderCircle,
-    Plus,
-    SlidersHorizontal,
-    Trash,
+	ArrowUpDown,
+	LoaderCircle,
+	Plus,
+	SlidersHorizontal,
+	Trash,
 } from "lucide-react";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
@@ -15,9 +15,9 @@ import DashboardFooter from "../components/DashboardFooter";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
 import TableSection, {
-    type TableListProps,
-    type TablePaginationProps,
-    type TableToolbarProps,
+	type TableListProps,
+	type TablePaginationProps,
+	type TableToolbarProps,
 } from "../components/TableSection";
 import { productService } from "../services/productService";
 
@@ -163,7 +163,7 @@ function ReadProductPage() {
 				),
 			},
 			{
-				header: "Product",
+				header: "Name",
 				render: (product: Product) => (
 					<div className="flex flex-col">
 						<span className="block font-medium">{product.name}</span>

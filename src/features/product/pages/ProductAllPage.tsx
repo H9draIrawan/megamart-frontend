@@ -1,118 +1,129 @@
 import Footer from "@/layouts/Footer";
 import Header from "@/layouts/Header";
-import { useState } from "react";
-import ProductHeader from "../components/ProductHeader";
-import type { Product } from "../components/ProductCard";
+import type { ProductData } from "@/types/product";
+import { LoaderCircle } from "lucide-react";
+import { useEffect, useState } from "react";
 import ProductGrid from "../components/ProductGrid";
+import ProductHeader from "../components/ProductHeader";
+import type { ProductToolbarProps } from "../components/ProductToolbar";
+import { productService } from "../services/productService";
+import ProductToolbar from "../components/ProductToolbar";
 import ProductPagination from "../components/ProductPagination";
-import ProductToolbar, {
-	type ProductSortOption,
-} from "../components/ProductToolbar";
-
-const products: Product[] = [
-	{
-		name: "Apple iPhone 15 Pro Max",
-		category: "Smartphones",
-		price: "$1,099",
-		oldPrice: "$1,199",
-		discount: "8% OFF",
-		rating: "4.9",
-		image:
-			"https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=700&q=80",
-	},
-	{
-		name: "Sony WH-1000XM5 Headphones",
-		category: "Audio",
-		price: "$348",
-		oldPrice: "$399",
-		discount: "13% OFF",
-		rating: "4.8",
-		image:
-			"https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=700&q=80",
-	},
-	{
-		name: "Apple Watch Series 9 GPS",
-		category: "Wearables",
-		price: "$329",
-		oldPrice: "$399",
-		discount: "18% OFF",
-		rating: "4.7",
-		image:
-			"https://images.unsplash.com/photo-1544117519-31a4b719223d?auto=format&fit=crop&w=700&q=80",
-	},
-	{
-		name: "Canon EOS R50 Mirrorless Camera",
-		category: "Cameras",
-		price: "$679",
-		oldPrice: "$799",
-		discount: "15% OFF",
-		rating: "4.9",
-		image:
-			"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80",
-	},
-	{
-		name: "Samsung Galaxy Buds2 Pro",
-		category: "Audio",
-		price: "$179",
-		oldPrice: "$229",
-		discount: "22% OFF",
-		rating: "4.6",
-		image:
-			"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=700&q=80",
-	},
-	{
-		name: "Google Pixel 8 Pro",
-		category: "Smartphones",
-		price: "$799",
-		oldPrice: "$899",
-		discount: "11% OFF",
-		rating: "4.8",
-		image:
-			"https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=80",
-	},
-];
 
 function ProductAllPage() {
-	const [sortOption, setSortOption] = useState<ProductSortOption>("Featured");
-	const [currentPage, setCurrentPage] = useState(1);
-	const productsPerPage = 4;
-
-	const visibleProducts = [...products].sort((first, second) => {
-		if (sortOption === "Price: low to high") {
-			const firstPrice = Number(first.price.replace(/[^0-9.]/g, ""));
-			const secondPrice = Number(second.price.replace(/[^0-9.]/g, ""));
-			return firstPrice - secondPrice;
-		}
-
-		if (sortOption === "Top rated") {
-			return Number(second.rating) - Number(first.rating);
-		}
-
-		return 0;
+	const [loading, setLoading] = useState(true);
+	const [products, setProducts] = useState<ProductData>();
+	const [filter, setFilter] = useState({
+		category: "",
+		sort_by: "createdAt",
 	});
-	const pageCount = Math.ceil(visibleProducts.length / productsPerPage);
-	const paginatedProducts = visibleProducts.slice(
-		(currentPage - 1) * productsPerPage,
-		currentPage * productsPerPage,
-	);
+	const [search, setSearch] = useState("");
+	const [page, setPage] = useState(1);
+	const [limit] = useState(25);
+	const [sort, setSort] = useState("desc");
+
+	useEffect(() => {
+		let isMounted = true;
+
+		const loadedProduct = async () => {
+			try {
+				const result = await productService.getAllProducts(
+					search,
+					filter,
+					page,
+					limit,
+					sort,
+				);
+				setProducts(result.data);
+			} finally {
+				if (isMounted) setLoading(false);
+			}
+		};
+
+		void loadedProduct();
+		return () => {
+			isMounted = false;
+		};
+	}, [search, page, limit, sort, filter]);
+
+	const productToolbarProps: ProductToolbarProps = {
+		onSearchSubmit: (value: string) => setSearch(value),
+		onFilterChange: (key: string, value: string) =>
+			setFilter((current) => ({
+				...current,
+				[key]: value,
+			})),
+		fields: [
+			{
+				key: "category",
+				label: "Category",
+				value: filter.category ?? "",
+				options: [
+					{ label: "All", value: "" },
+					{ label: "Food & Drink", value: "food & drink" },
+					{ label: "Household & Kitchen", value: "household & kitchen" },
+					{ label: "Fashion", value: "fashion" },
+					{ label: "Electronic", value: "electronic" },
+					{ label: "Gadgets & Accessories", value: "gadgets & accessories" },
+					{ label: "Beauty & Selfcare", value: "beauty & selfcare" },
+					{ label: "Health", value: "health" },
+					{ label: "Sports & Outdoors", value: "sports & outdoors" },
+					{ label: "Toys & Hobbies", value: "toys & hobbies" },
+					{ label: "Furniture & Decor", value: "furniture & decor" },
+					{ label: "Books & Stationery", value: "books & stationery" },
+					{ label: "Babies & Children", value: "babies & children" },
+					{ label: "Automotive", value: "automotive" },
+					{ label: "Pet", value: "pet" },
+					{ label: "Office Supplies", value: "office supplies" },
+					{ label: "Other", value: "other" },
+				],
+			},
+			{
+				key: "sort_by",
+				label: "Sort By",
+				value: filter.sort_by ?? "",
+				options: [
+					{ label: "Date", value: "createdAt" },
+					{ label: "Price", value: "price" },
+					{ label: "Discount", value: "discount" },
+					{ label: "Stock", value: "stock" },
+				],
+			},
+		],
+		handleSortDirection: () =>
+			setSort((current) => (current === "desc" ? "asc" : "desc")),
+		showHeader: false,
+		showToolbar: true,
+	};
 
 	return (
 		<div className="min-h-screen bg-(--bg-primary) text-(--text-primary) transition-colors">
 			<Header />
-			<main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+			<main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 				<ProductHeader />
 				<ProductToolbar
-					value={sortOption}
-					onChange={(option) => {
-						setSortOption(option);
-						setCurrentPage(1);
-					}}
+					onSearchSubmit={productToolbarProps.onSearchSubmit}
+					onFilterChange={productToolbarProps.onFilterChange}
+					fields={productToolbarProps.fields}
+					handleSortDirection={productToolbarProps.handleSortDirection}
+					showHeader={productToolbarProps.showHeader}
+					showToolbar={productToolbarProps.showToolbar}
 				/>
-				<ProductGrid products={paginatedProducts} />
+				{loading ? (
+					<div
+						className="flex min-h-screen items-center justify-center"
+						role="status"
+						aria-label="Loading"
+					>
+						<LoaderCircle className="h-10 w-10 animate-spin text-blue-600" />
+					</div>
+				) : (
+					<ProductGrid products={products?.data!} />
+				)}
 				<ProductPagination
-					currentPage={currentPage}
-					pageCount={pageCount}
-					onPageChange={setCurrentPage}
+					currentPage={page}
+					totalPages={products?.totalPages!}
+					onPageChange={(value: number) => setPage(value)}
 				/>
 			</main>
 			<Footer />

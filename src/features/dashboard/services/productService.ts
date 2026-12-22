@@ -10,7 +10,7 @@ export const productService = {
 	) {
 		const query = new URLSearchParams({
 			search: search,
-			role: String(filter.role),
+			category: String(filter.category),
 			status: String(filter.status),
 			start_date: String(filter.start_date),
 			end_date: String(filter.end_date),

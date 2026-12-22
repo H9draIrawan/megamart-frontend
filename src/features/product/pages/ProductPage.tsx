@@ -1,102 +1,68 @@
-import { useState } from "react";
+import type { ProductData } from "@/types/product";
+import { LoaderCircle } from "lucide-react";
+import { useEffect, useState } from "react";
 import Footer from "../../../layouts/Footer";
 import Header from "../../../layouts/Header";
-import ProductHeader from "../components/ProductHeader";
-import type { Product } from "../components/ProductCard";
 import ProductGrid from "../components/ProductGrid";
+import ProductHeader from "../components/ProductHeader";
 import ProductHero from "../components/ProductHero";
-import ProductToolbar, {
-	type ProductSortOption,
-} from "../components/ProductToolbar";
-
-const products: Product[] = [
-	{
-		name: "Apple iPhone 15 Pro Max",
-		category: "Smartphones",
-		price: "$1,099",
-		oldPrice: "$1,199",
-		discount: "8% OFF",
-		rating: "4.9",
-		image:
-			"https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=700&q=80",
-	},
-	{
-		name: "Sony WH-1000XM5 Headphones",
-		category: "Audio",
-		price: "$348",
-		oldPrice: "$399",
-		discount: "13% OFF",
-		rating: "4.8",
-		image:
-			"https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=700&q=80",
-	},
-	{
-		name: "Apple Watch Series 9 GPS",
-		category: "Wearables",
-		price: "$329",
-		oldPrice: "$399",
-		discount: "18% OFF",
-		rating: "4.7",
-		image:
-			"https://images.unsplash.com/photo-1544117519-31a4b719223d?auto=format&fit=crop&w=700&q=80",
-	},
-	{
-		name: "Canon EOS R50 Mirrorless Camera",
-		category: "Cameras",
-		price: "$679",
-		oldPrice: "$799",
-		discount: "15% OFF",
-		rating: "4.9",
-		image:
-			"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80",
-	},
-	{
-		name: "Samsung Galaxy Buds2 Pro",
-		category: "Audio",
-		price: "$179",
-		oldPrice: "$229",
-		discount: "22% OFF",
-		rating: "4.6",
-		image:
-			"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=700&q=80",
-	},
-	{
-		name: "Google Pixel 8 Pro",
-		category: "Smartphones",
-		price: "$799",
-		oldPrice: "$899",
-		discount: "11% OFF",
-		rating: "4.8",
-		image:
-			"https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=80",
-	},
-];
+import ProductToolbar from "../components/ProductToolbar";
+import { productService } from "../services/productService";
 
 function ProductPage() {
-	const [sortOption, setSortOption] = useState<ProductSortOption>("Featured");
-
-	const visibleProducts = [...products].sort((first, second) => {
-		if (sortOption === "Price: low to high") {
-			const firstPrice = Number(first.price.replace(/[^0-9.]/g, ""));
-			const secondPrice = Number(second.price.replace(/[^0-9.]/g, ""));
-			return firstPrice - secondPrice;
-		}
-
-		if (sortOption === "Top rated") {
-			return Number(second.rating) - Number(first.rating);
-		}
-
-		return 0;
+	const [loading, setLoading] = useState(true);
+	const [products, setProducts] = useState<ProductData>();
+	const [filter] = useState({
+		category: "",
+		sort_by: "createdAt",
 	});
+	const [search] = useState("");
+	const [page] = useState(1);
+	const [limit] = useState(10);
+	const [sort] = useState("desc");
+
+	useEffect(() => {
+		let isMounted = true;
+
+		const loadedProduct = async () => {
+			try {
+				const result = await productService.getAllProducts(
+					search,
+					filter,
+					page,
+					limit,
+					sort,
+				);
+				setProducts(result.data);
+			} finally {
+				if (isMounted) setLoading(false);
+			}
+		};
+
+		void loadedProduct();
+		return () => {
+			isMounted = false;
+		};
+	}, []);
 
 	return (
 		<div className="min-h-screen bg-(--bg-primary) text-(--text-primary) transition-colors">
 			<Header />
-			<main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+			<main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 				<ProductHeader />
 				<ProductHero />
-				<ProductToolbar value={sortOption} onChange={setSortOption} />
-				<ProductGrid products={visibleProducts} />
+				<ProductToolbar />
+				{loading ? (
+					<div
+						className="flex min-h-screen items-center justify-center"
+						role="status"
+						aria-label="Loading"
+					>
+						<LoaderCircle className="h-10 w-10 animate-spin text-blue-600" />
+					</div>
+				) : (
+					<ProductGrid products={products?.data!} />
+				)}
 			</main>
 			<Footer />
 		</div>

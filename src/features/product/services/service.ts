@@ -10,10 +10,13 @@ export const requestApi = async (
 	try {
 		const response = await axios.request({
 			...options,
-			url: `${env.apiUrl}/api/v1/products/${endpoint}`,
+			url: `${env.apiUrl}/api/v1${endpoint}`,
 			withCredentials: true,
 			headers: {
-				"Content-Type": "application/json",
+				...(options.data instanceof FormData
+					? {}
+					: { "Content-Type": "application/json" }),
+				"ngrok-skip-browser-warning": "true",
 				...options.headers,
 			},
 		});

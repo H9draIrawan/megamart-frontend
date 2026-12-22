@@ -7,18 +7,28 @@ import {
 	PaginationPrevious,
 } from "@/components/ui/pagination";
 
-type ProductPaginationProps = {
+interface ProductPaginationProps {
 	currentPage: number;
-	pageCount: number;
+	totalPages: number;
 	onPageChange: (page: number) => void;
-};
+}
 
 function ProductPagination({
 	currentPage,
-	pageCount,
+	totalPages,
 	onPageChange,
 }: ProductPaginationProps) {
-	if (pageCount <= 1) return null;
+	if (totalPages <= 1) return null;
+
+	const visiblePageCount = Math.min(totalPages, 5);
+	const firstPage = Math.max(
+		1,
+		Math.min(currentPage - 2, totalPages - visiblePageCount + 1),
+	);
+	const pages = Array.from(
+		{ length: visiblePageCount },
+		(_, index) => firstPage + index,
+	);
 
 	return (
 		<Pagination className="mt-8">
@@ -35,25 +45,23 @@ function ProductPagination({
 					</PaginationItem>
 				)}
 
-				{Array.from({ length: pageCount }, (_, index) => index + 1).map(
-					(page) => (
-						<PaginationItem key={page}>
-							<PaginationLink
-								href="#"
-								isActive={page === currentPage}
-								aria-label={`Go to page ${page}`}
-								onClick={(event) => {
-									event.preventDefault();
-									onPageChange(page);
-								}}
-							>
-								{page}
-							</PaginationLink>
-						</PaginationItem>
-					),
-				)}
+				{pages.map((page) => (
+					<PaginationItem key={page}>
+						<PaginationLink
+							href="#"
+							isActive={page === currentPage}
+							aria-label={`Go to page ${page}`}
+							onClick={(event) => {
+								event.preventDefault();
+								onPageChange(page);
+							}}
+						>
+							{page}
+						</PaginationLink>
+					</PaginationItem>
+				))}
 
-				{currentPage < pageCount && (
+				{currentPage < totalPages && (
 					<PaginationItem>
 						<PaginationNext
 							href="#"

@@ -18,8 +18,6 @@ function Header() {
 		dispatch(resetUser());
 	};
 
-	console.log(user);
-
 	return (
 		<header className="border-b border-gray-200 bg-white">
 			<div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-4 sm:gap-4">

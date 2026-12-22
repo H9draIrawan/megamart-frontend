@@ -11,7 +11,6 @@ type formValues = {
 };
 
 const resolver: Resolver<formValues> = (values) => {
-	console.log(values);
 	const { error, value } = authValidator.loginSchema.validate(values, {
 		abortEarly: false,
 	});
