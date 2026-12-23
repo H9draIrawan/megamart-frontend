@@ -1,63 +1,62 @@
-import { useState } from "react";
-import { Eye, Heart, Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import type { Product } from "@/types/product";
+import { formatPrice } from "@/utils/formatData";
+import { PackageCheck, Tag } from "lucide-react";
 
-function ProductInfo() {
-	const [wishlisted, setWishlisted] = useState(false);
+type ProductInfoProps = {
+	product: Product;
+};
+
+function ProductInfo({ product }: ProductInfoProps) {
+	const hasDiscount = product.discount > 0;
+	const discountedPrice = product.price * (1 - product.discount / 100);
+	const inStock = product.stock > 0;
 
 	return (
 		<>
-			<div className="mt-2 flex items-start justify-between gap-4">
-				<h1 className="font-serif text-[29px] leading-tight text-[#242424]">
-					Denim Jacket
-				</h1>
-				<Button
-					type="button"
-					onClick={() => setWishlisted((value) => !value)}
-					aria-label={
-						wishlisted ? "Remove from wishlist" : "Add to wishlist"
-					}
-					aria-pressed={wishlisted}
-					variant="ghost"
-					size="icon"
-					className="mt-1 shrink-0 rounded-full border border-gray-100 shadow-[0_1px_4px_rgba(0,0,0,0.04)]"
-				>
-					<Heart
-						className={`h-4 w-4 ${
-							wishlisted ? "fill-red-500 text-red-500" : "text-gray-700"
-						}`}
-					/>
-				</Button>
-			</div>
-
-			<div className="mt-2 flex items-center gap-1.5">
-				<div className="flex" aria-label="Rated 5 out of 5">
-					{[1, 2, 3, 4, 5].map((star) => (
-						<Star key={star} className="h-3.5 w-3.5 fill-[#222] text-[#222]" />
-					))}
+			<div className="flex items-start justify-between gap-4">
+				<div className="min-w-0">
+					<p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold capitalize text-sky-700">
+						<Tag className="size-3.5" aria-hidden="true" />
+						{product.category}
+					</p>
+					<h1 className="text-2xl font-bold leading-tight tracking-tight text-gray-900 sm:text-3xl">
+						{product.name}
+					</h1>
+					<p className="mt-2 text-sm text-gray-500">SKU: {product.sku}</p>
 				</div>
-				<span className="text-xs text-gray-600">(4)</span>
 			</div>
 
-			<div className="mt-3 flex items-baseline gap-2">
-				<span className="text-[18px] font-semibold">$39.00</span>
-				<span className="text-xs text-gray-400 line-through">$59.00</span>
-				<span className="rounded-full bg-red-500 px-2 py-1 text-[9px] font-bold text-white">
-					SAVE 33%
+			<div className="mt-6 border-y border-gray-100 py-5">
+				<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+					<span className="text-3xl font-bold tracking-tight text-gray-900">
+						{formatPrice(hasDiscount ? discountedPrice : product.price)}
+					</span>
+					{hasDiscount && (
+						<>
+							<span className="text-base text-gray-400 line-through">
+								{formatPrice(product.price)}
+							</span>
+							<span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-bold text-red-600">
+								-{product.discount}%
+							</span>
+						</>
+					)}
+				</div>
+			</div>
+
+			<div className="mt-5 flex items-center gap-2 text-sm">
+				<PackageCheck
+					className={`size-4 ${inStock ? "text-emerald-600" : "text-red-500"}`}
+					aria-hidden="true"
+				/>
+				<span className={inStock ? "text-emerald-700" : "text-red-600"}>
+					{inStock ? `${product.stock} items available` : "Out of stock"}
 				</span>
 			</div>
 
-			<div className="mt-5 flex items-center gap-2 text-[11px] text-gray-500">
-				<Eye className="h-3.5 w-3.5" />
-				<span>24 people are viewing this right now</span>
-			</div>
-
-			<p className="mt-5 text-[10px] text-gray-500">
-				Only <strong className="text-gray-800">9</strong> item(s) left in stock!
+			<p className="mt-6 whitespace-pre-line text-sm leading-7 text-gray-600">
+				{product.description || "No description available."}
 			</p>
-			<div className="mt-2 h-0.5 w-full bg-gray-200">
-				<div className="h-full w-[24%] bg-red-400" />
-			</div>
 		</>
 	);
 }

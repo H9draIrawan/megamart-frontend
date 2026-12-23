@@ -1,24 +1,30 @@
 import { useState } from "react";
-import { Minus, Plus } from "lucide-react";
+import { Minus, Plus, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-function ProductPurchaseControls() {
+type ProductPurchaseControlsProps = {
+	stock: number;
+};
+
+function ProductPurchaseControls({ stock }: ProductPurchaseControlsProps) {
 	const [quantity, setQuantity] = useState(1);
+	const inStock = stock > 0;
 
 	return (
-		<div className="mt-5">
-			<p className="text-xs font-semibold">Quantity</p>
-			<div className="mt-2 grid grid-cols-[92px_1fr] gap-3">
-				<div className="flex h-9 items-center justify-between rounded-md border border-gray-300 px-2">
+		<div className="mt-7">
+			<p className="text-sm font-semibold text-gray-800">Quantity</p>
+			<div className="mt-3 grid grid-cols-[112px_1fr] gap-3">
+				<div className="flex h-12 items-center justify-between rounded-xl border border-gray-200 px-2">
 					<Button
 						type="button"
 						aria-label="Decrease quantity"
 						onClick={() => setQuantity((value) => Math.max(1, value - 1))}
 						variant="ghost"
 						size="icon-sm"
+						disabled={quantity <= 1 || !inStock}
 						className="text-gray-500"
 					>
-						<Minus className="h-3 w-3" />
+						<Minus className="size-3.5" />
 					</Button>
 					<span className="text-xs" aria-live="polite">
 						{quantity}
@@ -26,21 +32,25 @@ function ProductPurchaseControls() {
 					<Button
 						type="button"
 						aria-label="Increase quantity"
-						onClick={() => setQuantity((value) => value + 1)}
+						onClick={() =>
+							setQuantity((value) => Math.min(stock, value + 1))
+						}
 						variant="ghost"
 						size="icon-sm"
+						disabled={!inStock || quantity >= stock}
 						className="text-gray-500"
 					>
-						<Plus className="h-3 w-3" />
+						<Plus className="size-3.5" />
 					</Button>
 				</div>
 				<Button
 					type="button"
-					variant="outline"
+					disabled={!inStock}
 					size="lg"
-					className="border-gray-700 text-xs font-semibold text-gray-800 hover:bg-gray-900 hover:text-white"
+					className="h-12 rounded-xl bg-sky-600 text-sm font-semibold text-white shadow-none hover:bg-sky-700"
 				>
-					Add to cart
+					<ShoppingCart className="size-4" aria-hidden="true" />
+					{inStock ? "Add to cart" : "Out of stock"}
 				</Button>
 			</div>
 		</div>

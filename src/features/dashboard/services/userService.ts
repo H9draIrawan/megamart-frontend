@@ -46,4 +46,10 @@ export const userService = {
 			data,
 		});
 	},
+	updateUserStatus(id: string, data: Record<string, unknown>) {
+		return requestApi("/users/status/" + encodeURI(id), {
+			method: "PATCH",
+			data,
+		});
+	},
 };

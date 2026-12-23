@@ -4,11 +4,13 @@ import type { User, UserData } from "@/types/user";
 import { formatDateTime } from "@/utils/formatData";
 import {
 	ArrowUpDown,
+	Ban,
 	LoaderCircle,
 	Plus,
 	ShieldCheck,
 	SlidersHorizontal,
 	Trash,
+	TrashOff,
 	UserRound,
 } from "lucide-react";
 import { useEffect, useState, type CSSProperties } from "react";
@@ -242,18 +244,84 @@ function ReadUserPage() {
 				header: "Action",
 				render: (user: User) => (
 					<div className="flex items-center gap-1 pr-2">
-						{user.status === "Deleted" && (
+						{user.status === "pending" && (
 							<Button
 								type="button"
-								aria-label={`Delete ${user.username}`}
-								title={`Delete ${user.username}`}
+								aria-label={`Active ${user.username}`}
+								title={`Active ${user.username}`}
+								variant="ghost"
+								size="icon"
+								className="text-emerald-500 hover:bg-emerald-50 hover:text-emerald-600"
+								onClick={async () => {
+									await userService.updateUserStatus(user._id, {
+										status: "active",
+									});
+								}}
+							>
+								<ShieldCheck className="size-5" />
+							</Button>
+						)}
+						{user.status === "active" && (
+							<Button
+								type="button"
+								aria-label={`Suspended ${user.username}`}
+								title={`Suspended ${user.username}`}
 								variant="ghost"
 								size="icon"
 								className="text-rose-500 hover:bg-rose-50 hover:text-rose-600"
+								onClick={async () => {
+									await userService.updateUserStatus(user._id, {
+										status: "suspended",
+									});
+								}}
 							>
-								<Trash className="size-5" />
+								<Ban className="size-5" />
 							</Button>
 						)}
+						{user.status === "suspended" && (
+							<Button
+								type="button"
+								aria-label={`Reactivate ${user.username}`}
+								title={`Reactivate ${user.username}`}
+								variant="ghost"
+								size="icon"
+								className="text-emerald-500 hover:bg-emerald-50 hover:text-emerald-600"
+								onClick={async () => {
+									await userService.updateUserStatus(user._id, {
+										status: "active",
+									});
+								}}
+							>
+								<ShieldCheck className="size-5" />
+							</Button>
+						)}
+						{user.status === "deleted" && (
+							<Button
+								type="button"
+								aria-label={`Undelete ${user.username}`}
+								title={`Undelete ${user.username}`}
+								variant="ghost"
+								size="icon"
+								className="text-slate-500 hover:bg-slate-50 hover:text-slate-600"
+								onClick={async () => {
+									await userService.updateUserStatus(user._id, {
+										status: "active",
+									});
+								}}
+							>
+								<TrashOff className="size-5" />
+							</Button>
+						)}
+						<Button
+							type="button"
+							aria-label={`Delete ${user.username}`}
+							title={`Delete ${user.username}`}
+							variant="ghost"
+							size="icon"
+							className="text-slate-500 hover:bg-slate-50 hover:text-slate-600"
+						>
+							<Trash className="size-5" />
+						</Button>
 					</div>
 				),
 			},
