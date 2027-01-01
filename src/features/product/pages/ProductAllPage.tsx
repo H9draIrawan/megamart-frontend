@@ -1,18 +1,15 @@
 import Footer from "@/layouts/Footer";
 import Header from "@/layouts/Header";
-import type { ProductData } from "@/types/product";
 import { LoaderCircle } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import ProductGrid from "../components/ProductGrid";
 import ProductHeader from "../components/ProductHeader";
 import type { ProductToolbarProps } from "../components/ProductToolbar";
-import { productService } from "../services/productService";
 import ProductToolbar from "../components/ProductToolbar";
 import ProductPagination from "../components/ProductPagination";
+import useProduct from "../hooks/use-product";
 
 function ProductAllPage() {
-	const [loading, setLoading] = useState(true);
-	const [products, setProducts] = useState<ProductData>();
 	const [filter, setFilter] = useState({
 		category: "",
 		sort_by: "createdAt",
@@ -21,30 +18,14 @@ function ProductAllPage() {
 	const [page, setPage] = useState(1);
 	const [limit] = useState(25);
 	const [sort, setSort] = useState("desc");
-
-	useEffect(() => {
-		let isMounted = true;
-
-		const loadedProduct = async () => {
-			try {
-				const result = await productService.getAllProducts(
-					search,
-					filter,
-					page,
-					limit,
-					sort,
-				);
-				setProducts(result.data);
-			} finally {
-				if (isMounted) setLoading(false);
-			}
-		};
-
-		void loadedProduct();
-		return () => {
-			isMounted = false;
-		};
-	}, [search, page, limit, sort, filter]);
+	const { products, isLoading, error } = useProduct.useProducts({
+		search,
+		category: filter.category,
+		sortBy: filter.sort_by,
+		page,
+		limit,
+		sort,
+	});
 
 	const productToolbarProps: ProductToolbarProps = {
 		onSearchSubmit: (value: string) => setSearch(value),
@@ -109,7 +90,7 @@ function ProductAllPage() {
 					showHeader={productToolbarProps.showHeader}
 					showToolbar={productToolbarProps.showToolbar}
 				/>
-				{loading ? (
+				{isLoading ? (
 					<div
 						className="flex min-h-screen items-center justify-center"
 						role="status"
@@ -117,12 +98,14 @@ function ProductAllPage() {
 					>
 						<LoaderCircle className="h-10 w-10 animate-spin text-blue-600" />
 					</div>
+				) : error ? (
+					<div role="alert">Unable to load products: {error.message}</div>
 				) : (
-					<ProductGrid products={products?.data!} />
+					<ProductGrid products={products?.data ?? []} />
 				)}
 				<ProductPagination
 					currentPage={page}
-					totalPages={products?.totalPages!}
+					totalPages={products?.totalPages ?? 0}
 					onPageChange={(value: number) => setPage(value)}
 				/>
 			</main>

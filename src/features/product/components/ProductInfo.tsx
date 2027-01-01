@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { env } from "@/config/env";
-import type { Cart } from "@/types/cart";
+import useCart from "@/hooks/use-cart";
 import type { Product } from "@/types/product";
 import { formatPrice } from "@/utils/formatData";
 import {
@@ -13,18 +13,15 @@ import {
 	ShoppingCart,
 	Tag,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { cartService } from "../services/cartService";
 
 type ProductDetailMainProps = {
 	product: Product;
 };
 
-function ProductDetailMain({ product }: ProductDetailMainProps) {
+function ProductInfo({ product }: ProductDetailMainProps) {
 	const navigate = useNavigate();
-	const [loading, setLoading] = useState(true);
-	const [cart, setCart] = useState<Cart>();
 	const [quantity, setQuantity] = useState(1);
 
 	const hasDiscount = product.discount > 0;
@@ -32,47 +29,12 @@ function ProductDetailMain({ product }: ProductDetailMainProps) {
 	const discountedPrice = hasDiscount
 		? product.price * (1 - product.discount / 100)
 		: product.price;
-	const cartItem = cart?.items.find(
-		(item) => item.fk_product_id._id === product._id,
-	);
 
-	const handleCart = async () => {
-		try {
-			await cartService.addItems({
-				fk_product_id: product._id,
-				quantity,
-			});
-
-			const result = await cartService.getCart();
-			setCart(result.data);
-		} catch (error) {
-			console.error("Failed to update cart", error);
-		}
-	};
-
-	useEffect(() => {
-		let isMounted = true;
-
-		const loadedCart = async () => {
-			try {
-				const result = await cartService.getCart();
-				if (isMounted) {
-					setCart(result.data);
-				}
-			} finally {
-				if (isMounted) setLoading(false);
-			}
-		};
-
-		void loadedCart();
-		return () => {
-			isMounted = false;
-		};
-	}, []);
-
-	useEffect(() => {
-		setQuantity(cartItem?.quantity!);
-	}, [cartItem]);
+	const { cart, isLoading, error } = useCart();
+	const cartItem =
+		cart?.items
+			.map((item) => item.fk_product_id._id)
+			.includes(product._id) ?? false;
 
 	return (
 		<main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
@@ -176,7 +138,7 @@ function ProductDetailMain({ product }: ProductDetailMainProps) {
 									<Plus className="size-3.5" />
 								</Button>
 							</div>
-							{loading ? (
+							{isLoading ? (
 								<div
 									className="flex items-center justify-center"
 									role="status"
@@ -184,13 +146,16 @@ function ProductDetailMain({ product }: ProductDetailMainProps) {
 								>
 									<LoaderCircle className="size-10 animate-spin text-sky-600" />
 								</div>
+							) : error ? (
+								<p className="self-center text-sm text-red-600" role="alert">
+									Unable to load cart: {error.message}
+								</p>
 							) : (
 								<Button
 									type="button"
 									disabled={product.stock < 0}
 									size="lg"
 									className="h-12 w-1/2 rounded-xl bg-sky-600 text-sm font-semibold text-white shadow-none hover:bg-sky-700"
-									onClick={handleCart}
 								>
 									<ShoppingCart className="size-4" aria-hidden="true" />
 									{cartItem ? "Update Cart" : "Add Cart"}
@@ -204,4 +169,4 @@ function ProductDetailMain({ product }: ProductDetailMainProps) {
 	);
 }
 
-export default ProductDetailMain;
+export default ProductInfo;

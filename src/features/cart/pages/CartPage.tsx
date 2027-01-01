@@ -1,38 +1,18 @@
 import Footer from "@/layouts/Footer";
 import Header from "@/layouts/Header";
-import type { Cart } from "@/types/cart";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import CartMain from "../components/CartMain";
-import { cartService } from "../services/cartService";
 import { LoaderCircle } from "lucide-react";
+import useCart from "../../../hooks/use-cart";
 
 function CartPage() {
-	const [loading, setLoading] = useState(true);
-	const [cart, setCart] = useState<Cart>();
+	const { cart, isLoading, error } = useCart();
 	const [instructions, setInstructions] = useState("");
-
-	useEffect(() => {
-		let isMounted = true;
-
-		const loadedCarts = async () => {
-			try {
-				const result = await cartService.getCart();
-				if (isMounted) setCart(result.data);
-			} finally {
-				if (isMounted) setLoading(false);
-			}
-		};
-
-		void loadedCarts();
-		return () => {
-			isMounted = false;
-		};
-	}, []);
 
 	return (
 		<div className="min-h-screen bg-(--bg-primary) text-(--text-primary) transition-colors">
 			<Header />
-			{loading ? (
+			{isLoading ? (
 				<div
 					className="flex min-h-screen items-center justify-center"
 					role="status"
@@ -48,7 +28,7 @@ function CartPage() {
 				/>
 			) : (
 				<div className="mx-auto max-w-7xl px-4 py-8" role="alert">
-					Unable to load your cart.
+					Unable to load your cart{error ? `: ${error.message}` : "."}
 				</div>
 			)}
 

@@ -20,3 +20,12 @@ export interface ProductData {
 	totalCount: number;
 	totalPages: number;
 }
+
+export interface ProductFilter {
+	search?: string;
+	category?: string;
+	sortBy?: string;
+	page?: number;
+	limit?: number;
+	sort?: string;
+}
